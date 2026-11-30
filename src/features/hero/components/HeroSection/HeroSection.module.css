@@ -29,7 +29,18 @@
             rgba(8, 11, 14, 0.55) 50%,
             rgba(8, 11, 14, 0.7));
 
-    opacity: 1;
+opacity: 0;
+animation: overlayFadeIn 2s ease-in-out forwards;
+}
+
+@keyframes overlayFadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
 }
 
 .heroContent {
