@@ -1,3 +1,42 @@
+:root {
+    --scrollbar-width: 8px;
+    --scrollbar-track: var(--color-background);
+    --scrollbar-thumb: var(--color-nebula);
+    --scrollbar-thumb-hover: var(--color-lavender);
+}
+
+/* Firefox */
+html {
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+/* Chrome, Edge, Safari */
+::-webkit-scrollbar {
+    width: var(--scrollbar-width);
+}
+
+::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: var(--radius-full);
+    border: 2px solid var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-thumb-hover);
+}
+
+/* Optional: horizontal scrollbar */
+::-webkit-scrollbar:horizontal {
+    height: var(--scrollbar-width);
+}
+
 body {
     min-width: 320px;
     min-height: 100vh;
