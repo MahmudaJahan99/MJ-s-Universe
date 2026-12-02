@@ -1,0 +1,32 @@
+.rotatingText {
+    display: inline-grid;
+    overflow: hidden;
+    vertical-align: middle;
+    height: 1.2em;
+    line-height: 1.2em;
+}
+
+.word {
+    display: block;
+    line-height: 1.2em;
+    color: var(--color-accent);
+    animation: wordEnter 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes wordEnter {
+    from {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .word {
+        animation: none;
+    }
+}
