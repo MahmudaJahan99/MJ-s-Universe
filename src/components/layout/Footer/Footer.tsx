@@ -30,13 +30,13 @@ const socials = [
   },
   {
     name: "Twitter",
-    url: "YOUR_TWITTER_URL",
+    url: "https://x.com/PlayPause5",
     icon: FaXTwitter,
     color: "#1DA1F2",
   },
   {
     name: "Instagram",
-    url: "YOUR_INSTAGRAM_URL",
+    url: "https://www.instagram.com/mj_without_spiderman/",
     icon: FaInstagram,
     color: "#E1306C",
   },
