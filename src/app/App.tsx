@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import IntroSequence from "../features/hero/components/IntroSequence";
+import IntroSequence from "../features/intro/components/IntroSequence/IntroSequence";
 import Footer from "../components/layout/Footer/Footer";
 
 import styles from "./App.module.css";

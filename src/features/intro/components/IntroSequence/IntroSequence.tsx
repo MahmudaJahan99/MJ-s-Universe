@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import styles from "./IntroSequence.module.css";
-import CosmicButton from "../../../components/layout/ui/CTAButton/CosmicButton";
+import CosmicButton from "../../../../components/layout/ui/CTAButton/CosmicButton";
 
 type IntroSequenceProps = {
   onComplete: () => void;
