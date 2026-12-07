@@ -12,7 +12,7 @@ import { FaXTwitter } from "react-icons/fa6";
 const socials = [
   {
     name: "Facebook",
-    url: "YOUR_FACEBOOK_URL",
+    url: "https://www.facebook.com/MahmudaJahan99",
     icon: FaFacebookF,
     color: "#1877F2",
   },
