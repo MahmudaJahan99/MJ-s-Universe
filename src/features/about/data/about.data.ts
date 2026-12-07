@@ -1,36 +1,22 @@
-import { LuMapPin, LuGraduationCap, LuCode, LuPalette } from "react-icons/lu";
+import { LuMapPin, LuGraduationCap, LuCode } from "react-icons/lu";
 
 export const aboutFacts = [
   {
     id: "location",
-    number: "01",
-    label: "LOCATION",
-    title: "Dhaka",
-    description: "Bangladesh",
+    title: "Location",
+    content: "Dhaka, Bangladesh",
     Icon: LuMapPin,
   },
   {
     id: "education",
-    number: "02",
-    label: "EDUCATION",
-    title: "B.Sc. in CSE",
-    description: "Royal University of Dhaka",
+    title: "Education",
+    content: "B.Sc. in CSE",
     Icon: LuGraduationCap,
   },
   {
-    id: "craft",
-    number: "03",
-    label: "MY CRAFT",
-    title: "Frontend",
-    description: "React · UI Engineering",
+    id: "focus",
+    title: "Passion",
+    content: "Frontend Development",
     Icon: LuCode,
-  },
-  {
-    id: "interests",
-    number: "04",
-    label: "BEYOND CODE",
-    title: "Creativity",
-    description: "Painting · Plants · Curiosity",
-    Icon: LuPalette,
   },
 ];
