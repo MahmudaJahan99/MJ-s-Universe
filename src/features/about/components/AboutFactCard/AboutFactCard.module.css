@@ -1,0 +1,141 @@
+.factCard {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-width: 0;
+    padding: 1.5rem;
+
+    border-radius: var(--radius-md);
+
+    background: color-mix(in srgb,
+            var(--color-lavender) 22%,
+            transparent);
+    color: var(--color-text-primary);
+
+    transition:
+        border-color var(--duration-medium) var(--ease-cinematic),
+        box-shadow var(--duration-medium) var(--ease-cinematic),
+        transform var(--duration-medium) var(--ease-cinematic);
+}
+
+/* Top radial glow */
+.factCard::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    pointer-events: none;
+    border-radius: inherit;
+
+    background: radial-gradient(ellipse 50% 80px at 50% 0%,
+            color-mix(in srgb, var(--color-nebula) 30%, transparent),
+            transparent);
+
+    opacity: 0;
+    transition: opacity var(--duration-medium) var(--ease-cinematic);
+}
+
+/* Top gradient border */
+.factCard::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1;
+
+    height: var(--border-width);
+    pointer-events: none;
+
+    background: linear-gradient(90deg,
+            transparent,
+            var(--color-nebula),
+            var(--color-lavender),
+            var(--color-nebula),
+            transparent);
+
+    opacity: 0;
+    transition: opacity var(--duration-medium) var(--ease-cinematic);
+}
+
+.factCardHeader {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: 1rem;
+}
+
+.factCardIcon {
+    flex-shrink: 0;
+    color: var(--color-lavender);
+}
+
+.factCardTitle {
+    color: var(--color-text-secondary);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.factCardContent {
+    font-family: var(--font-display);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-regular);
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+/* ==================== HOVER EFFECT ==================== */
+@media (hover: hover) {
+    .factCard:hover {
+        border-color: color-mix(in srgb,
+                var(--color-lavender) 35%,
+                var(--color-border));
+
+        box-shadow:
+            0 0 10px color-mix(in srgb, var(--color-nebula) 22%, transparent),
+            0 0 20px color-mix(in srgb, var(--color-nebula) 12%, transparent);
+
+        transform: translateY(-3px);
+    }
+
+    .factCard:hover::before,
+    .factCard:hover::after {
+        opacity: 1;
+    }
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 900px) {
+    .factCard {
+        padding: 1rem;
+    }
+
+    .factCardContent {
+        font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .factCard {
+        padding: 1.25rem;
+    }
+}
+
+/* ==================== REDUCED MOTION ==================== */
+@media (prefers-reduced-motion: reduce) {
+
+    .factCard,
+    .factCard::before,
+    .factCard::after {
+        transition: none;
+        animation: none;
+    }
+
+    .factCard:hover {
+        transform: none;
+    }
+}

@@ -1,5 +1,5 @@
 import type { IconType } from "react-icons";
-import styles from "../AboutSection/AboutSection.module.css";
+import styles from "./AboutFactCard.module.css";
 
 type AboutFactCardProps = {
   title: string;

@@ -1,0 +1,67 @@
+.storyColumn {
+    padding-top: clamp(0.75rem, 2.25vw, 2rem);
+}
+
+.storyTitle {
+    margin-bottom: 2rem;
+
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.5vw, 3.5rem);
+    font-weight: var(--font-weight-regular);
+
+    line-height: 1.1;
+}
+
+.story {
+    max-width: 600px;
+
+    color: var(--color-text-secondary);
+    font-size: 0.95rem;
+    line-height: 2;
+}
+
+.story p+p {
+    margin-top: 1.5rem;
+}
+
+/* Highlighted words */
+.highlight {
+    color: var(--color-lavender);
+    font-weight: 500;
+}
+
+.factsGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+/* Facts */
+.details {
+    margin-top: clamp(2rem, 3.5vw, 3rem);
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 900px) {
+    .factsGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .storyColumn {
+        padding-top: clamp(0.5rem, 2vw, 1.5rem);
+    }
+
+    .factsGrid {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+}
+
+@media (max-width: 360px) {
+    .factsGrid {
+        grid-template-columns: 1fr;
+    }
+}
