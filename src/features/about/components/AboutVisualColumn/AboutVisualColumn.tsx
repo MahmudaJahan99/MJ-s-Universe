@@ -1,6 +1,6 @@
 import { LuGithub, LuLinkedin } from "react-icons/lu";
 
-import styles from "../AboutSection/AboutSection.module.css";
+import styles from "./AboutVisualColumn.module.css";
 
 const AboutVisualColumn = () => {
   return (
