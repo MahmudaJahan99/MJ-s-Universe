@@ -1,3 +1,4 @@
+import { LuGithub, LuLinkedin } from "react-icons/lu";
 import { aboutFacts } from "../../data/about.data";
 import AboutFactCard from "../AboutFactCard/AboutFactCard";
 import styles from "./AboutSection.module.css";
@@ -26,21 +27,47 @@ function AboutSection() {
 
             {/* Social links */}
             <div className={styles.socialLinks}>
-              <a
-                href="https://github.com/MahmudaJahan99"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Explore my GitHub ↗
-              </a>
+              <div className={styles.socialLinkWrapper}>
+                <a
+                  href="https://github.com/MahmudaJahan99"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.socialLink}
+                  aria-label="Explore my GitHub"
+                >
+                  <span className={styles.socialLinkFull}>
+                    Explore my GitHub
+                  </span>
+                  <span className={styles.socialLinkShort} aria-hidden="true">
+                    GitHub
+                  </span>
+                </a>
 
-              <a
-                href="https://linkedin.com/in/mahmuda-jahan-6bb639224"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Connect on LinkedIn ↗
-              </a>
+                <span className={styles.socialIcon} aria-hidden="true">
+                  <LuGithub size={18} />
+                </span>
+              </div>
+
+              <div className={styles.socialLinkWrapper}>
+                <a
+                  href="https://linkedin.com/in/mahmuda-jahan-6bb639224"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.socialLink}
+                  aria-label="Connect on LinkedIn"
+                >
+                  <span className={styles.socialLinkFull}>
+                    Connect on LinkedIn
+                  </span>
+                  <span className={styles.socialLinkShort} aria-hidden="true">
+                    LinkedIn
+                  </span>
+                </a>
+
+                <span className={styles.socialIcon} aria-hidden="true">
+                  <LuLinkedin size={18} />
+                </span>
+              </div>
             </div>
           </div>
 

@@ -79,29 +79,147 @@
     margin-top: 1.5rem;
 }
 
-.socialLinks a {
+/* Individual link wrapper */
+.socialLinkWrapper {
+    position: relative;
+    isolation: isolate;
+    flex: 1 1 145px;
+    min-width: 0;
+}
+
+/* Button */
+.socialLink {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 48px;
+    padding-inline: 0.5rem;
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+
+    background: color-mix(in srgb,
+            var(--color-lavender) 50%,
+            transparent);
     color: var(--color-text-primary);
+
     font-family: var(--font-mono);
-    font-size: var(--font-size-sm);
+    font-size: var(--font-size-xs);
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
 
-    transition: color var(--duration-fast) var(--ease-standard);
+    transition:
+        width var(--duration-medium) var(--ease-cinematic),
+        border-color var(--duration-medium) var(--ease-cinematic),
+        background var(--duration-medium) var(--ease-cinematic),
+        color var(--duration-medium) var(--ease-cinematic);
 }
 
-.socialLinks a:hover,
-.socialLinks a:focus-visible {
-    color: var(--color-champagne);
+.socialLinkFull,
+.socialLinkShort {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    transition: opacity var(--duration-medium) var(--ease-cinematic);
 }
 
-.socialLinks a:focus-visible {
+.socialLinkFull {
+    opacity: 1;
+}
+
+.socialLinkShort {
+    opacity: 0;
+}
+
+/* Hidden diamond-shaped icon */
+.socialIcon {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+    width: 44px;
+    height: 44px;
+    border-top: 1px solid transparent;
+    border-right: 1px solid transparent;
+
+    color: var(--color-lavender);
+    opacity: 0;
+    background: color-mix(in srgb,
+            var(--color-lavender) 25%,
+            transparent);
+    transform: translateY(-50%) rotate(45deg) scale(0.7);
+    transition:
+        right var(--duration-medium) var(--ease-cinematic),
+        opacity var(--duration-medium) var(--ease-cinematic),
+        transform var(--duration-medium) var(--ease-cinematic),
+        border-color var(--duration-medium) var(--ease-cinematic);
+}
+
+.socialIcon svg {
+    transform: rotate(-45deg);
+}
+
+@media (hover: hover) {
+    .socialLinkWrapper:hover .socialLink {
+        width: calc(100% - 48px);
+        border-color: var(--color-lavender);
+        border-right-color: transparent;
+        background: var(--color-void);
+        color: var(--color-lavender);
+        border-radius: 0;
+    }
+
+    .socialLinkWrapper:hover .socialLinkFull {
+        opacity: 0;
+    }
+
+    .socialLinkWrapper:hover .socialLinkShort {
+        opacity: 1;
+    }
+
+    .socialLinkWrapper:hover .socialIcon {
+        right: 25px;
+        opacity: 1;
+        border-color: var(--color-lavender);
+        background: var(--color-void);
+        transform: translateY(-50%) rotate(45deg) scale(1);
+    }
+}
+
+/* Keyboard accessibility */
+.socialLink:focus-visible {
     outline: 2px solid var(--color-lavender);
-    outline-offset: 5px;
+    outline-offset: 4px;
+}
+
+.socialLinkWrapper:focus-within .socialLinkFull {
+    opacity: 0;
+}
+
+.socialLinkWrapper:focus-within .socialLinkShort {
+    opacity: 1;
+}
+
+.socialLinkWrapper:focus-within .socialIcon {
+    right: -16px;
+    opacity: 1;
+    border-color: var(--color-lavender);
+    transform: translateY(-50%) rotate(45deg) scale(1);
 }
 
 /* Right column */
 .storyColumn {
     padding-top: clamp(0.75rem, 2.25vw, 2rem);
-
-
 }
 
 .storyTitle {
@@ -317,7 +435,16 @@
     }
 
     .socialLinks {
-        gap: 1rem;
+        gap: 0.75rem;
+    }
+
+    .socialLink {
+        font-size: 0.68rem;
+    }
+
+    .socialIcon {
+        width: 36px;
+        height: 36px;
     }
 }
 
@@ -333,5 +460,20 @@
 
     .factCard:hover {
         transform: none;
+    }
+
+    .socialLink,
+    .socialIcon {
+        transition: none;
+    }
+
+    .socialLink:hover {
+        width: 100%;
+    }
+
+    .socialLink:hover+.socialIcon,
+    .socialLink:focus-visible+.socialIcon {
+        right: 0;
+        transform: translateY(-50%) rotate(45deg);
     }
 }
