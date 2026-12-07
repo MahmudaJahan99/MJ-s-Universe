@@ -115,10 +115,10 @@
     white-space: nowrap;
 
     transition:
-        width var(--duration-medium) var(--ease-cinematic),
-        border-color var(--duration-medium) var(--ease-cinematic),
-        background var(--duration-medium) var(--ease-cinematic),
-        color var(--duration-medium) var(--ease-cinematic);
+        width var(--duration-medium-alt) var(--ease-cinematic),
+        border-color var(--duration-medium-alt) var(--ease-cinematic),
+        background var(--duration-medium-alt) var(--ease-cinematic),
+        color var(--duration-medium-alt) var(--ease-cinematic);
 }
 
 .socialLinkFull,
@@ -127,7 +127,7 @@
     left: 50%;
     transform: translateX(-50%);
     white-space: nowrap;
-    transition: opacity var(--duration-medium) var(--ease-cinematic);
+    transition: opacity var(--duration-medium-alt) var(--ease-cinematic);
 }
 
 .socialLinkFull {
@@ -159,10 +159,10 @@
             transparent);
     transform: translateY(-50%) rotate(45deg) scale(0.7);
     transition:
-        right var(--duration-medium) var(--ease-cinematic),
-        opacity var(--duration-medium) var(--ease-cinematic),
-        transform var(--duration-medium) var(--ease-cinematic),
-        border-color var(--duration-medium) var(--ease-cinematic);
+        right var(--duration-medium-alt) var(--ease-cinematic),
+        opacity var(--duration-medium-alt) var(--ease-cinematic),
+        transform var(--duration-medium-alt) var(--ease-cinematic),
+        border-color var(--duration-medium-alt) var(--ease-cinematic);
 }
 
 .socialIcon svg {
@@ -194,6 +194,54 @@
         background: var(--color-void);
         transform: translateY(-50%) rotate(45deg) scale(1);
     }
+}
+
+/* Reset hover animation while clicking */
+.socialLinkWrapper:active .socialLink {
+    width: 100%;
+    border-color: var(--color-border);
+    background: color-mix(in srgb, var(--color-lavender) 50%, transparent);
+    color: var(--color-text-primary);
+    border-radius: var(--radius-md);
+}
+
+.socialLinkWrapper:active .socialLinkFull {
+    opacity: 1;
+}
+
+.socialLinkWrapper:active .socialLinkShort {
+    opacity: 0;
+}
+
+.socialLinkWrapper:active .socialIcon {
+    right: 0;
+    opacity: 0;
+    border-color: transparent;
+    transform: translateY(-50%) rotate(45deg) scale(0.7);
+}
+
+/* Return to original appearance after clicking/focusing */
+.socialLinkWrapper:has(.socialLink:focus) .socialLink {
+    width: 100%;
+    border-color: var(--color-border);
+    background: color-mix(in srgb, var(--color-lavender) 50%, transparent);
+    color: var(--color-text-primary);
+    border-radius: var(--radius-md);
+}
+
+.socialLinkWrapper:has(.socialLink:focus) .socialLinkFull {
+    opacity: 1;
+}
+
+.socialLinkWrapper:has(.socialLink:focus) .socialLinkShort {
+    opacity: 0;
+}
+
+.socialLinkWrapper:has(.socialLink:focus) .socialIcon {
+    right: 0;
+    opacity: 0;
+    border-color: transparent;
+    transform: translateY(-50%) rotate(45deg) scale(0.7);
 }
 
 /* Keyboard accessibility */
@@ -425,7 +473,14 @@
 
     .socialLinks {
         flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
         gap: 1rem;
+    }
+
+    .socialLinkWrapper {
+        flex: none;
+        width: 100%;
     }
 }
 
