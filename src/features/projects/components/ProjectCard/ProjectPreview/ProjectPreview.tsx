@@ -1,0 +1,152 @@
+import { useEffect, useState } from "react";
+import type { CSSProperties, FocusEvent } from "react";
+
+import type { ProjectScreenshot } from "../../../types/project.types";
+import styles from "./ProjectPreview.module.css";
+
+interface ProjectPreviewProps {
+  screenshots: ProjectScreenshot[];
+  tagline: string;
+  title: string;
+  liveUrl: string;
+  githubUrl: string;
+}
+
+const ProjectPreview = ({
+  screenshots,
+  tagline,
+  title,
+  liveUrl,
+  githubUrl,
+}: ProjectPreviewProps) => {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isHovered, setIsHovered] = useState(false);
+  const [isFocused, setIsFocused] = useState(false);
+
+  const isActive = isHovered || isFocused;
+
+  // Automatically move through the screenshots while hovered.
+  useEffect(() => {
+    if (!isHovered || screenshots.length <= 1) return;
+
+    const interval = window.setInterval(() => {
+      setActiveIndex((currentIndex) => (currentIndex + 1) % screenshots.length);
+    }, 2500);
+
+    return () => window.clearInterval(interval);
+  }, [isHovered, screenshots.length]);
+
+  // Reset to the first screenshot when interaction ends.
+  useEffect(() => {
+    if (!isActive) {
+      setActiveIndex(0);
+    }
+  }, [isActive]);
+
+  // Handle blur event to determine if the focus has moved outside the component.
+  const handleBlur = (event: FocusEvent<HTMLDivElement>) => {
+    const nextFocusedElement = event.relatedTarget as Node | null;
+
+    if (!event.currentTarget.contains(nextFocusedElement)) {
+      setIsFocused(false);
+    }
+  };
+
+  if (screenshots.length === 0) return null;
+
+  return (
+    <div
+      role="group"
+      aria-label={`${title} screenshot preview`}
+      tabIndex={0}
+      className={`${styles.preview} ${isActive ? styles.active : ""}`}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      onFocusCapture={(event) => {
+        if (event.target.matches(":focus-visible")) setIsFocused(true);
+      }}
+      onBlurCapture={handleBlur}
+    >
+      {/* Brief project introduction */}
+      <div className={styles.previewIntro}>
+        <p className={styles.tagline}>{tagline}</p>
+      </div>
+
+      {/* Vertical screenshot carousel */}
+      <div className={styles.screenshotViewport}>
+        <div
+          className={styles.screenshotTrack}
+          style={
+            {
+              "--slide-count": screenshots.length,
+              height: `${screenshots.length * 100}%`,
+              transform: `translateY(-${(activeIndex / screenshots.length) * 100}%)`,
+            } as CSSProperties
+          }
+        >
+          {screenshots.map((screenshot, index) => (
+            <div
+              key={screenshot.src}
+              className={styles.screenshotSlide}
+              aria-hidden={index !== activeIndex}
+            >
+              <img
+                src={screenshot.src}
+                alt={screenshot.alt}
+                className={styles.screenshot}
+                draggable={false}
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Screenshot navigation */}
+      {isActive && screenshots.length > 1 && (
+        <div className={styles.controls} aria-label="Choose a screenshot">
+          {screenshots.map((screenshot, index) => (
+            <button
+              key={screenshot.src}
+              type="button"
+              className={`${styles.dot} ${
+                activeIndex === index ? styles.activeDot : ""
+              }`}
+              onClick={() => setActiveIndex(index)}
+              aria-label={`Show screenshot ${index + 1} of ${screenshots.length}`}
+              aria-current={activeIndex === index ? "true" : undefined}
+            />
+          ))}
+        </div>
+      )}
+
+      {/* Floating project action */}
+      <div className={styles.actions}>
+        <a
+          href={liveUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={styles.viewProject}
+          tabIndex={isActive ? 0 : -1}
+          aria-label={`View ${title} live demo`}
+        >
+          <span>LIVE DEMO</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+
+        <a
+          href={githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={styles.viewProject}
+          tabIndex={isActive ? 0 : -1}
+          aria-label={`View ${title} on GitHub`}
+        >
+          <span>GITHUB</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  );
+};
+
+export default ProjectPreview;

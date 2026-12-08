@@ -6,6 +6,7 @@ import Footer from "../components/layout/Footer/Footer";
 import styles from "./App.module.css";
 import HeroSection from "../features/hero/components/HeroSection/HeroSection";
 import AboutSection from "../features/about/components/AboutSection/AboutSection";
+import ProjectsSection from "../features/projects/components/ProjectsSection/ProjectsSection";
 
 function App() {
   const [isHeroVisible, setIsHeroVisible] = useState(false);
@@ -20,6 +21,8 @@ function App() {
             <HeroSection />
 
             <AboutSection />
+
+            <ProjectsSection />
           </main>
 
           <Footer />

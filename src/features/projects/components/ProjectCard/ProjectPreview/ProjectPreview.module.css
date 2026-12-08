@@ -1,0 +1,306 @@
+.preview {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  width: 100%;
+  height: 430px;
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+
+  background:
+    radial-gradient(circle at 50% 20%,
+      rgba(109, 92, 115, 0.3),
+      transparent 65%),
+    var(--color-deep-teal);
+
+  transition: border-color var(--duration-fast) var(--ease-standard);
+}
+
+.preview:hover,
+.preview:focus-within {
+  border-color: color-mix(in srgb,
+      var(--color-champagne) 50%,
+      var(--color-void));
+}
+
+/* Project introduction */
+.previewIntro {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  height: 30%;
+  padding: 0.75rem 1.5rem;
+
+  text-align: center;
+
+  transition:
+    transform var(--duration-slow) var(--ease-standard),
+    /* cubic-bezier(0.22, 1, 0.36, 1) */
+    opacity var(--duration-medium) var(--ease-standard);
+}
+
+.tagline {
+  max-width: 32rem;
+  margin: 0;
+
+  color: var(--color-text-primary);
+  font-size: clamp(0.95rem, 1.6vw, 1.2rem);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* Screenshot viewport */
+.screenshotViewport {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  padding: 24px;
+
+  overflow: hidden;
+  box-sizing: border-box;
+
+  transform: translateY(30%);
+
+  transition: transform var(--duration-slow) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Vertical image track */
+.screenshotTrack {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+
+  transition: transform var(--duration-slow) cubic-bezier(0.22, 1, 0.36, 1);
+
+  will-change: transform;
+}
+
+/* Each slide occupies exactly one viewport */
+.screenshotSlide {
+  flex: 0 0 calc(100% / var(--slide-count));
+  height: calc(100% / var(--slide-count));
+  min-height: 0;
+
+  padding-block: 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+
+  /* No black background behind the screenshot */
+  background: transparent;
+  box-sizing: border-box;
+}
+
+/* Preserve the screenshot's original proportions */
+.screenshot {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+  object-position: center;
+
+  user-select: none;
+}
+
+/* Active state */
+.active .screenshotViewport {
+  transform: translateY(0);
+}
+
+.active .previewIntro {
+  transform: translateY(-110%);
+  opacity: 0;
+}
+
+/* Screenshot navigation */
+.controls {
+  position: absolute;
+  top: 50%;
+  right: 19px;
+  z-index: 3;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+
+  padding: 0.4rem;
+
+  border: 1px solid rgba(233, 227, 215, 0.15);
+  border-radius: 999px;
+
+  background: rgba(8, 11, 14, 0.85);
+  backdrop-filter: blur(12px);
+
+  transform: translateY(-50%);
+}
+
+.dot {
+  display: block;
+  flex-shrink: 0;
+
+  width: 7px;
+  height: 7px;
+  padding: 0;
+
+  border: 1px solid var(--color-slate);
+  border-radius: 50%;
+
+  background: transparent;
+  cursor: pointer;
+
+  transition:
+    height 250ms ease,
+    background 250ms ease,
+    border-color 250ms ease,
+    transform 250ms ease;
+}
+
+.dot:hover {
+  border-color: var(--color-champagne);
+  transform: scale(1.25);
+}
+
+.activeDot {
+  height: 22px;
+  border-color: var(--color-champagne);
+  border-radius: 999px;
+  background: var(--color-champagne);
+}
+
+.dot:focus-visible {
+  outline: 2px solid var(--color-champagne);
+  outline-offset: 4px;
+}
+
+.preview:focus-visible {
+  outline: 2px solid var(--color-champagne);
+  outline-offset: 4px;
+}
+
+/* Floating project actions */
+.actions {
+  position: absolute;
+  right: 4.5rem;
+  bottom: 1.5rem;
+  z-index: 3;
+
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+
+  transition:
+    opacity 300ms var(--ease-standard),
+    transform 300ms var(--ease-standard);
+}
+
+.active .actions {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.viewProject {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  padding: 0.75rem 1rem;
+
+  border: 1px solid rgba(214, 185, 135, 0.4);
+  border-radius: 999px;
+
+  color: var(--color-champagne);
+  background: rgba(8, 11, 14, 0.9);
+
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+
+  transition:
+    border-color 200ms var(--ease-standard),
+    color 200ms var(--ease-standard);
+}
+
+.viewProject:hover {
+  border-color: var(--color-champagne);
+  color: var(--color-lavender);
+}
+
+.viewProject:focus-visible {
+  outline: 2px solid var(--color-champagne);
+  outline-offset: 4px;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .preview {
+    height: 350px;
+    border-radius: 1rem;
+  }
+
+  .previewIntro {
+    padding: 0.5rem 1rem;
+  }
+
+  .tagline {
+    font-size: 0.95rem;
+  }
+
+  .screenshotViewport {
+    padding: 12px;
+  }
+
+  .dot {
+    width: 6px;
+    height: 6px;
+  }
+
+  .activeDot {
+    height: 18px;
+  }
+
+  .actions {
+    right: 3.5rem;
+    bottom: 1rem;
+    gap: 0.4rem;
+  }
+
+  .viewProject {
+    padding: 0.6rem 0.8rem;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+
+  .preview,
+  .previewIntro,
+  .screenshotViewport,
+  .screenshotTrack,
+  .dot,
+  .actions,
+  .viewProject {
+    transition: none;
+  }
+}
