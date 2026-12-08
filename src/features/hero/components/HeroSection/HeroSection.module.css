@@ -29,8 +29,8 @@
             rgba(8, 11, 14, 0.55) 50%,
             rgba(8, 11, 14, 0.7));
 
-opacity: 0;
-animation: overlayFadeIn 2s ease-in-out forwards;
+    opacity: 0;
+    animation: overlayFadeIn 2s ease-in-out forwards;
 }
 
 @keyframes overlayFadeIn {
@@ -116,7 +116,7 @@ animation: overlayFadeIn 2s ease-in-out forwards;
         visibility var(--duration-slow);
 }
 
-/* Responsive */
+/* ==================== RESPONSIVE ==================== */
 @media (max-width: 768px) {
     .hero {
         padding-inline: 1.75rem;
@@ -208,7 +208,7 @@ animation: overlayFadeIn 2s ease-in-out forwards;
     }
 }
 
-/* Reduced Motion */
+/* ==================== REDUCED MOTION ==================== */
 @media (prefers-reduced-motion: reduce) {
 
     .heroContent,

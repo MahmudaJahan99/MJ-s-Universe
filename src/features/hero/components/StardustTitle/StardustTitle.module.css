@@ -80,7 +80,7 @@
         0 0 75px rgba(184, 169, 201, 0.08);
 }
 
-/* Accessibility */
+/* ==================== REDUCED MOTION ==================== */
 @media (prefers-reduced-motion: reduce) {
 
     .container,

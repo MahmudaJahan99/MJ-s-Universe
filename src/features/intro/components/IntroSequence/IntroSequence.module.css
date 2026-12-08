@@ -98,6 +98,7 @@
     pointer-events: none;
 }
 
+/* Eyebrow */
 .eyebrow {
     margin-bottom: var(--space-4);
 
@@ -111,6 +112,7 @@
     text-transform: uppercase;
 }
 
+/* Subtitle */
 .subtitle {
     width: min(100%, 560px);
     margin: 0;
@@ -127,6 +129,7 @@
     opacity: 0.85;
 }
 
+/* Question */
 .question {
     margin-block: var(--space-4);
 
@@ -136,13 +139,6 @@
     font-weight: 400;
     font-style: italic;
 }
-
-.skipButton:focus-visible,
-.muteButton:focus-visible {
-    outline: 2px solid var(--color-champagne);
-    outline-offset: 5px;
-}
-
 
 /* Top-right controls */
 .controls {
@@ -196,21 +192,20 @@
         color var(--duration-fast) var(--ease-standard);
 }
 
-
-.skipButton:hover {
+.skipButton:hover,
+.muteButton:hover {
     background-color: var(--color-graphite);
     border-color: var(--color-champagne);
     color: var(--color-champagne);
 }
 
-.muteButton:hover {
-    background: rgba(214, 185, 135, 0.12);
-    border-color: var(--color-champagne);
-    color: var(--color-champagne);
+.skipButton:focus-visible,
+.muteButton:focus-visible {
+    outline: 2px solid var(--color-champagne);
+    outline-offset: 5px;
 }
 
-
-/* Responsive */
+/* ==================== RESPONSIVE ==================== */
 @media (max-width: 768px) {
     .overlay {
         background:
@@ -291,7 +286,6 @@
     }
 }
 
-
 @media (max-height: 650px) {
     .entryScreen {
         padding-block: 5rem 2rem;
@@ -306,7 +300,7 @@
     }
 }
 
-
+/* ==================== REDUCED MOTION ==================== */
 @media (prefers-reduced-motion: reduce) {
     .video {
         transition-duration: 1ms;
