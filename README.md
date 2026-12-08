@@ -1,75 +1,77 @@
-# React + TypeScript + Vite
-
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
-
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
-
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```text
+|   node_modules/
+|   public/
+|   ├── icons/
+|   |   └── logo.png
+|   ├── images/
+|   |   └── mj_editorial.png
+|   ├── videos/
+|   |   ├── universe-birth.mp4
+|   |   └── universe-loop.mp4
+|   src/
+|   ├── app/
+|   |   ├── App.module.css
+|   |   └── App.tsx
+|   ├── assets/
+|   ├── components/
+|   |   └── layout/
+|   |       ├── Footer/
+|   |       |   ├── Footer.module.css
+|   |       |   ├── Footer.tsx
+|   |       |   ├── RotatingText.module.css
+|   |       |   └── RotatingText.tsx
+|   |       └── ui/
+|   |           └── CTAButton/
+|   |               ├── CosmicButton.module.css
+|   |               └── CosmicButton.tsx
+|   ├── features/
+    |   ├── about/
+|   |   |   ├── components/
+|   |   |   |   ├── AboutFactCard/
+|   |   |   |   |   ├── AboutFactCard.module.css
+|   |   |   |   |   └── AboutFactCard.tsx
+|   |   |   |   ├── AboutSection/
+|   |   |   |   |   ├── AboutSection.module.css
+|   |   |   |   |   └── AboutSection.tsx
+|   |   |   |   ├── AboutStoryColumn/
+|   |   |   |   |   ├── AboutStoryColumn.module.css
+|   |   |   |   |   └── AboutStoryColumn.tsx
+|   |   |   |   └── AboutVisualColumn/
+|   |   |   |       ├── AboutVisualColumn.module.css
+|   |   |   |       └── AboutVisualColumn.tsx
+|   |   |   └── data/
+|   |   |       └── about.data.ts
+|   |   ├── hero/
+|   |   |   ├── components/
+|   |   |   |   ├── HeroSection/
+|   |   |   |   |   ├── HeroSection.module.css
+|   |   |   |   |   └── HeroSection.tsx
+|   |   |   |   └── StardustTitle/
+|   |   |   |       ├── StardustTitle.module.css
+|   |   |   |       └── StardustTitle.tsx
+|   |   |   ├── hooks/
+|   |   |   |   └── useHeroReveal.ts
+|   |   |   └── types/
+|   |   |       └── hero.types.ts
+|   |   └── intro/
+|   |       └── components/
+|   |           └── IntroSequence/
+|   |               ├── IntroSequence.module.css
+|   |               └── IntroSequence.tsx
+|   ├── styles/
+|   |   ├── global.css
+|   |   ├── reset.css
+|   |   └── variables.css
+|   ├── index.css
+|   └── main.tsx
+├── .gitignore
+├── eslint.config.js
+├── index.html
+├── package.json
+├── pnpm-locl.yaml
+├── README.md
+├── tsconfig.app.json
+├── tsconfig.json
+├── tsconfig.node.json
+├── vite.config.js
 ```
