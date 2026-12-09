@@ -1,3 +1,5 @@
+export type ProjectSize = "large" | "medium" | "small";
+
 export interface ProjectScreenshot {
   src: string;
   alt: string;
@@ -13,4 +15,5 @@ export interface Project {
   screenshots: ProjectScreenshot[];
   liveUrl: string;
   githubUrl: string;
+  size: ProjectSize;
 }

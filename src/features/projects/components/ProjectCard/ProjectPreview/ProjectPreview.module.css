@@ -4,7 +4,6 @@
   overflow: hidden;
 
   width: 100%;
-  height: 430px;
 
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
@@ -253,6 +252,27 @@
 }
 
 /* Responsive */
+@media (min-width: 1024px) {
+  /* Project 1: a true square */
+  .preview.large {
+    height: auto;
+    aspect-ratio: 1 / 1;
+  }
+
+  /* Projects 2 & 3: fill half of project 1's height each */
+  .preview.medium {
+    height: auto;
+    flex: 1;
+    min-height: 220px;
+  }
+
+  /* Projects 4-6: close to the 768x608 shots (1.26); 4/3 = 1.33 */
+  .preview.small {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+}
+
 @media (max-width: 640px) {
   .preview {
     height: 350px;
@@ -288,6 +308,26 @@
 
   .viewProject {
     padding: 0.6rem 0.8rem;
+  }
+}
+
+/* Tablet: keep previews proportional to their narrower cards */
+@media (min-width: 425px) and (max-width: 1024px) {
+
+  .preview.large,
+  .preview.medium,
+  .preview.small {
+    height: 280px;
+  }
+}
+
+/* Mobile: one-column previews */
+@media (max-width: 424px) {
+
+  .preview.large,
+  .preview.medium,
+  .preview.small {
+    height: 300px;
   }
 }
 

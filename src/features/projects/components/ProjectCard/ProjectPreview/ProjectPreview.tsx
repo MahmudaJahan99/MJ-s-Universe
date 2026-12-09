@@ -1,7 +1,10 @@
 import { useEffect, useState } from "react";
 import type { CSSProperties, FocusEvent } from "react";
+import type {
+  ProjectScreenshot,
+  ProjectSize,
+} from "../../../types/project.types";
 
-import type { ProjectScreenshot } from "../../../types/project.types";
 import styles from "./ProjectPreview.module.css";
 
 interface ProjectPreviewProps {
@@ -10,6 +13,7 @@ interface ProjectPreviewProps {
   title: string;
   liveUrl: string;
   githubUrl: string;
+  size: ProjectSize;
 }
 
 const ProjectPreview = ({
@@ -18,6 +22,7 @@ const ProjectPreview = ({
   title,
   liveUrl,
   githubUrl,
+  size,
 }: ProjectPreviewProps) => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
@@ -59,7 +64,7 @@ const ProjectPreview = ({
       role="group"
       aria-label={`${title} screenshot preview`}
       tabIndex={0}
-      className={`${styles.preview} ${isActive ? styles.active : ""}`}
+      className={`${styles.preview} ${styles[size]} ${isActive ? styles.active : ""}`}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       onFocusCapture={(event) => {

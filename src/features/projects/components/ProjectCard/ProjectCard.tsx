@@ -9,7 +9,7 @@ interface ProjectCardProps {
 
 const ProjectCard = ({ project }: ProjectCardProps) => {
   return (
-    <article className={styles.card}>
+    <article className={`${styles.card}`} data-size={project.size}>
       {/* Project title and category */}
       <header className={styles.header}>
         <h3 className={styles.title}>{project.title}</h3>
@@ -24,6 +24,7 @@ const ProjectCard = ({ project }: ProjectCardProps) => {
         title={project.title}
         liveUrl={project.liveUrl}
         githubUrl={project.githubUrl}
+        size={project.size}
       />
 
       {/* Project details */}
