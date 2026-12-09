@@ -29,8 +29,6 @@ const ProjectCard = ({ project }: ProjectCardProps) => {
 
       {/* Project details */}
       <div className={styles.details}>
-        <p className={styles.description}>{project.description}</p>
-
         {/* Technology pills */}
         <ul className={styles.technologies} aria-label="Technologies used">
           {project.technologies.map((technology) => (

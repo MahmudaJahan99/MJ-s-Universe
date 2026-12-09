@@ -10,7 +10,6 @@ export interface Project {
   title: string;
   category: string;
   tagline: string;
-  description: string;
   technologies: string[];
   screenshots: ProjectScreenshot[];
   liveUrl: string;

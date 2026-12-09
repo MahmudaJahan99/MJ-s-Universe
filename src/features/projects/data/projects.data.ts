@@ -9,17 +9,14 @@ export const projects: Project[] = [
     tagline:
       "A learning space where discovering your next skill feels effortless.",
 
-    description:
-      "A responsive online learning platform frontend featuring course discovery, category-based filtering, pagination, testimonials, and dedicated authentication interfaces. Originally developed as a frontend evaluation assessment, ByteSpace evolved into an independent project focused on accessible interactions, reusable components, maintainable architecture, and performance.",
-
     technologies: [
       "REACT 19",
       "TYPESCRIPT",
-      "TAILWIND CSS 4",
-      "REACT ROUTER 7",
+      "TAILWIND CSS",
+      "REACT ROUTER",
       "MOTION",
       "LUCIDE REACT",
-      "CSS MODULES",
+      "CSS",
       "VITE",
     ],
 
@@ -50,9 +47,6 @@ export const projects: Project[] = [
 
     tagline:
       "A creative digital presence bringing agency storytelling and interactive design together.",
-
-    description:
-      "A responsive single-page digital agency website inspired by the Floka agency template, reimagined with custom layouts, section compositions, and interactive elements. Built with React 19 and Tailwind CSS, the project features animated statistics, a testimonial carousel, accordion-style service listings, and a functional contact form powered by EmailJS. Developed with a reusable component-based architecture and responsive layouts to deliver a polished experience across devices.",
 
     technologies: [
       "REACT 19",
@@ -87,14 +81,11 @@ export const projects: Project[] = [
 
   {
     id: "cara",
-    title: "CARA",
+    title: "Cara",
     category: "ECOMMERCE WEBSITE",
 
     tagline:
       "A modern fashion storefront designed to make online shopping feel effortless.",
-
-    description:
-      "A responsive multi-page ecommerce website template for a fashion and clothing store, built with HTML, CSS, and JavaScript. CARA features curated product collections, promotional banners, seasonal offers, and dedicated shopping and informational pages. The interface brings together responsive product grids, newsletter subscription, app download links, payment gateway badges, and structured navigation to create a complete storefront experience across devices.",
 
     technologies: ["HTML5", "CSS3", "JAVASCRIPT"],
 
@@ -124,9 +115,6 @@ export const projects: Project[] = [
     category: "REACT APP",
 
     tagline: "A little more organized, one completed task at a time.",
-
-    description:
-      "A minimal task management application designed to make everyday planning feel effortless. Taskly features label-based task organization, smart due-date tracking, dedicated task views, filtering, and completion progress indicators. Built with React 19 and Zustand, it includes persistent local storage, undo-delete functionality, dark mode, contextual notifications, and smooth animations for a responsive and intuitive task management experience.",
 
     technologies: [
       "REACT 19",
@@ -160,14 +148,11 @@ export const projects: Project[] = [
 
   {
     id: "nexcalc",
-    title: "NEXCALC",
+    title: "NexCalc",
     category: "REACT APP",
 
     tagline:
       "Precision meets a futuristic interface in a scientific calculator built for curious minds.",
-
-    description:
-      "A futuristic scientific calculator featuring advanced mathematical operations, multiple angle modes, calculation history, and keyboard-driven input. Built with React 19, NEXCALC explores modern state management through useReducer and Context API, alongside custom hooks and reusable component composition. It also features safe expression evaluation with Math.js, persistent calculation history, and fluid interface animations powered by Framer Motion.",
 
     technologies: [
       "REACT 19",
@@ -206,9 +191,6 @@ export const projects: Project[] = [
     category: "WEB APPLICATION",
 
     tagline: "Discover applications worth exploring",
-
-    description:
-      "An app discovery platform where users can explore applications, compare ratings, view detailed information, and manage their installed apps.",
 
     technologies: [
       "REACT 19",
