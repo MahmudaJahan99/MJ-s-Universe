@@ -1,7 +1,7 @@
 .app {
     position: relative;
     min-height: 100vh;
-    background-color: var(--color-background);
+    background-color: var(--color-void);
 }
 
 .main {

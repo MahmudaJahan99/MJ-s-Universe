@@ -12,10 +12,6 @@
     --color-graphite: #25282C;
 
     /* Semantic colors */
-    --color-background: var(--color-void);
-    --color-surface: var(--color-deep-teal);
-    --color-surface-elevated: var(--color-graphite);
-
     --color-text-primary: var(--color-starlight);
     --color-text-secondary: var(--color-slate);
 
@@ -23,7 +19,6 @@
     --color-accent-secondary: var(--color-champagne);
 
     --color-border: rgba(233, 227, 215, 0.12);
-    --color-overlay: rgba(8, 11, 14, 0.55);
 
 
     /* ==================== TYPOGRAPHY ==================== */
@@ -77,7 +72,7 @@
 
     /* ==================== DURATIONS ==================== */
 
-    --duration-fast: 200ms;
+    --duration-fast: 350ms;
     --duration-medium: 400ms;
     --duration-medium-alt: 600ms;
     --duration-slow: 800ms;
