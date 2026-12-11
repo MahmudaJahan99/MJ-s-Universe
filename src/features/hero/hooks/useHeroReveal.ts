@@ -34,10 +34,6 @@ function useHeroReveal() {
       currentStage,
     ),
 
-    isIntroVisible: ["intro", "navigation", "cta", "complete"].includes(
-      currentStage,
-    ),
-
     isNavigationVisible: ["navigation", "complete"].includes(
       currentStage,
     ),

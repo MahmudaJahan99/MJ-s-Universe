@@ -9,7 +9,7 @@
     min-height: 180px;
 
     opacity: 0;
-    transition: opacity 800ms var(--ease-cinematic);
+    transition: opacity var(--duration-slow) var(--ease-cinematic);
 }
 
 .visible {
@@ -24,7 +24,7 @@
     width: 100%;
     height: 100%;
 
-    opacity: 1;
+    opacity: var(--z-background);
     pointer-events: none;
 
     transition: opacity 1400ms var(--ease-cinematic);
@@ -37,19 +37,17 @@
 /* Final typography */
 .fallbackTitle {
     position: relative;
-    z-index: 1;
+    z-index: var(--z-background);
 
     width: max-content;
     max-width: none;
     margin: 0;
 
-    color: var(--color-starlight);
+    color: var(--color-text-primary);
     font-family: var(--font-display);
     font-size: clamp(2rem, 8.5vw, 8rem);
     font-weight: var(--font-weight-regular);
 
-    line-height: 1.1;
-    letter-spacing: 0;
     text-align: center;
     white-space: nowrap;
 
