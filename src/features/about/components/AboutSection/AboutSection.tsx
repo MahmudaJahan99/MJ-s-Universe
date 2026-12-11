@@ -1,5 +1,5 @@
-import AboutStoryColumn from "../AboutStoryColumn/AboutStoryColumn";
 import AboutVisualColumn from "../AboutVisualColumn/AboutVisualColumn";
+import AboutStoryColumn from "../AboutStoryColumn/AboutStoryColumn";
 
 import styles from "./AboutSection.module.css";
 

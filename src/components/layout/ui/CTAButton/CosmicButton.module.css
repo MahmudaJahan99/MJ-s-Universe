@@ -23,15 +23,12 @@
 
     font-family: var(--font-mono);
     font-size: var(--font-size-xs);
-    font-weight: 500;
+    font-weight: var(--font-weight-medium);
     letter-spacing: 0.1em;
     text-transform: uppercase;
 
     white-space: nowrap;
     cursor: pointer;
-
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
 
     transition:
         background var(--duration-medium-alt) var(--ease-standard),
@@ -57,19 +54,13 @@
 
 .button:focus-visible {
     outline: 2px solid var(--color-champagne);
-    outline-offset: 6px;
-}
-
-.button:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-    pointer-events: none;
+    outline-offset: 5px;
 }
 
 /* button content */
 .content {
     position: relative;
-    z-index: 2;
+    z-index: var(--z-content);
 
     transition:
         color var(--duration-medium) var(--ease-standard),
@@ -105,17 +96,7 @@
     50% {
         transform: translateY(6px);
     }
-}
 
-/* VARIANTS */
-.secondary {
-    background: transparent;
-    border-color: var(--color-champagne);
-    color: var(--color-champagne);
-}
-
-.secondary:hover {
-    border-color: var(--color-champagne);
 }
 
 /* Celestial Particles */
@@ -124,7 +105,7 @@
     inset: 0;
     overflow: visible;
     pointer-events: none;
-    z-index: 0;
+    z-index: var(--z-base);
 }
 
 .star {
@@ -186,7 +167,7 @@
     }
 }
 
-/* Reduced Motion */
+/* ==================== REDUCED MOTION ==================== */
 @media (prefers-reduced-motion: reduce) {
     .button:hover .starField .star {
         animation: none;

@@ -6,20 +6,19 @@
 
 /* Tagline */
 .tagline {
-    color: var(--color-champagne);
+    color: var(--color-accent-secondary);
     font-family: var(--font-display);
     font-size: clamp(1.25rem, 2vw, 1.7rem);
     font-weight: var(--font-weight-regular);
     font-style: italic;
-    line-height: 1.4;
 }
 
 /* Portrait */
 .portrait {
     width: min(100%, 400px);
-    margin-top: 0.25rem;
+    margin-top: var(--space-1);
     overflow: hidden;
-    border-radius: 12px;
+    border-radius: var(--radius-md);
 }
 
 .portrait img {
@@ -35,12 +34,13 @@
 /* Social links */
 .socialLinks {
     width: min(100%, 400px);
+    margin-top: var(--space-5);
+
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 1.5rem;
-    margin-top: 1.5rem;
+    gap: var(--space-5);
 }
 
 /* Individual link wrapper */
@@ -54,7 +54,7 @@
 /* Button */
 .socialLink {
     position: relative;
-    z-index: 1;
+    z-index: var(--z-background);
 
     display: flex;
     align-items: center;
@@ -62,7 +62,7 @@
 
     width: 100%;
     height: 48px;
-    padding-inline: 0.5rem;
+    padding-inline: var(--space-2);
 
     border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
@@ -82,7 +82,8 @@
         width var(--duration-medium-alt) var(--ease-cinematic),
         border-color var(--duration-medium-alt) var(--ease-cinematic),
         background var(--duration-medium-alt) var(--ease-cinematic),
-        color var(--duration-medium-alt) var(--ease-cinematic);
+        color var(--duration-medium-alt) var(--ease-cinematic),
+        border-radius var(--duration-medium-alt) var(--ease-cinematic);
 }
 
 .socialLinkFull,
@@ -107,7 +108,7 @@
     position: absolute;
     top: 50%;
     right: 0;
-    z-index: 2;
+    z-index: var(--z-content);
     display: grid;
     place-items: center;
     pointer-events: none;
@@ -116,17 +117,19 @@
     border-top: 1px solid transparent;
     border-right: 1px solid transparent;
 
-    color: var(--color-lavender);
+    color: var(--color-accent-primary);
     opacity: 0;
     background: color-mix(in srgb,
             var(--color-lavender) 25%,
             transparent);
+
     transform: translateY(-50%) rotate(45deg) scale(0.7);
+
     transition:
         right var(--duration-medium-alt) var(--ease-cinematic),
         opacity var(--duration-medium-alt) var(--ease-cinematic),
-        transform var(--duration-medium-alt) var(--ease-cinematic),
-        border-color var(--duration-medium-alt) var(--ease-cinematic);
+        border-color var(--duration-medium-alt) var(--ease-cinematic),
+        transform var(--duration-medium-alt) var(--ease-cinematic);
 }
 
 .socialIcon svg {
@@ -192,7 +195,7 @@
 /* Keyboard accessibility */
 .socialLink:focus-visible {
     outline: 2px solid var(--color-lavender);
-    outline-offset: 4px;
+    outline-offset: 5px;
 }
 
 .socialLinkWrapper:focus-within .socialLinkFull {
@@ -212,19 +215,10 @@
 
 /* ==================== RESPONSIVE ==================== */
 @media (max-width: 640px) {
-    .visualColumn {
-        width: 100%;
-    }
-
-    .portrait {
-        width: min(100%, 420px);
-    }
-
     .socialLinks {
         flex-direction: column;
         align-items: flex-start;
         justify-content: flex-start;
-        gap: 1rem;
     }
 
     .socialLinkWrapper {
@@ -234,14 +228,6 @@
 }
 
 @media (max-width: 360px) {
-    .socialLinks {
-        gap: 0.75rem;
-    }
-
-    .socialLink {
-        font-size: 0.68rem;
-    }
-
     .socialIcon {
         width: 36px;
         height: 36px;
@@ -250,14 +236,12 @@
 
 /* ==================== REDUCED MOTION ==================== */
 @media (prefers-reduced-motion: reduce) {
-    .socialLinks a {
-        transition: none;
-        animation: none;
-    }
 
+    .socialLinks a,
     .socialLink,
     .socialIcon {
         transition: none;
+        animation: none;
     }
 
     .socialLink:hover {

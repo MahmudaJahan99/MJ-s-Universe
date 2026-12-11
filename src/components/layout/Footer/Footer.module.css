@@ -94,7 +94,7 @@
 
 .socials a:hover,
 .socials a:focus-visible {
-    color: var(--color-background);
+    color: var(--color-void);
 }
 
 .socials a:hover::before,

@@ -10,34 +10,46 @@ const AboutStoryColumn = () => {
 
       <div className={styles.story}>
         <p>
-          I'm someone who is endlessly{" "}
-          <span className={styles.highlight}>curious</span> about the world
-          around her. I enjoy the process of turning abstract ideas into
-          tangible experiences — taking something that exists only in
-          imagination and giving it form through code. For me, there's always
-          something new to explore, something to question, and something waiting
-          to be created.
+          I'm someone who is{" "}
+          <span className={styles.highlight}>
+            endlessly curious about the world
+          </span>{" "}
+          around her. I enjoy the process of{" "}
+          <span className={styles.highlight}>
+            turning abstract ideas into tangible experiences
+          </span>{" "}
+          — taking something that exists only in imagination and giving it form
+          through code. For me, there's always something new to explore,
+          something to question, and something waiting to be created.
         </p>
 
         <p>
-          Much like the ever-expanding cosmos, my{" "}
-          <span className={styles.highlight}>curiosity</span> has no particular
-          boundaries. I'm fascinated by{" "}
-          <span className={styles.highlight}>art</span>, the natural world, and
-          the vastness of the cosmos. I love exploring how different forms of
-          creativity influence one another, and how inspiration from seemingly
-          unrelated places can lead to something entirely new. I love seeing
-          ordinary things from{" "}
-          <span className={styles.highlight}>extraordinary perspectives</span>.
+          Much like the ever-expanding cosmos,{" "}
+          <span className={styles.highlight}>
+            my curiosity has no particular boundaries
+          </span>
+          . I'm fascinated by{" "}
+          <span className={styles.highlight}>
+            art, the natural world, and the vastness of the cosmos
+          </span>
+          . I love exploring how different forms of creativity influence one
+          another, and how inspiration from seemingly unrelated places can lead
+          to something entirely new. I love{" "}
+          <span className={styles.highlight}>
+            seeing ordinary things from extraordinary perspectives
+          </span>
+          .
         </p>
 
         <p>
-          My life outside coding is a little more{" "}
-          <span className={styles.highlight}>colorful and a little slower</span>
-          . You'll often find me painting, tending to my plants, gazing at the
-          night sky, and occasionally getting lost in my own thoughts. I find
-          beauty in both the extraordinary and the ordinary, and inspiration
-          often comes from the most unexpected places.
+          My life outside coding is a little more colorful and a little slower .
+          You'll often find me{" "}
+          <span className={styles.highlight}>
+            painting, tending to my plants, gazing at the night sky, and
+            occasionally getting lost in my own thoughts
+          </span>
+          . I find beauty in both the extraordinary and the ordinary, and
+          inspiration often comes from the most unexpected places.
         </p>
       </div>
 
