@@ -5,16 +5,8 @@
 
   width: 100%;
 
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-
-  background:
-    radial-gradient(circle at 50% 20%,
-      rgba(109, 92, 115, 0.3),
-      transparent 65%),
-    var(--color-deep-teal);
-
-  transition: border-color var(--duration-fast) var(--ease-standard);
+  background: var(--preview-bg, var(--color-graphite));
+  border-bottom: 1px solid var(--color-border);
 }
 
 .preview:hover,
@@ -22,6 +14,11 @@
   border-color: color-mix(in srgb,
       var(--color-champagne) 50%,
       var(--color-void));
+}
+
+.preview:focus-visible {
+  outline: 2px solid var(--color-champagne);
+  outline-offset: -2px;
 }
 
 /* Project introduction */
@@ -200,7 +197,7 @@
   bottom: 1.5rem;
   z-index: 3;
 
- display: flex;
+  display: flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
@@ -209,7 +206,7 @@
   max-width: calc(100% - 2rem);
 
   opacity: 0;
- transform: translate(-50%, 8px);
+  transform: translate(-50%, 8px);
   pointer-events: none;
 
   transition:
@@ -257,34 +254,35 @@
   outline-offset: 4px;
 }
 
-/* Responsive */
-@media (min-width: 1024px) {
+.preview.large {
+  height: auto;
+  aspect-ratio: 1 / 1;
+}
 
-  /* Project 1: a true square */
-  .preview.large {
-    height: auto;
-    aspect-ratio: 1 / 1;
-  }
+.preview.medium {
+  height: auto;
+  flex: 1;
+  min-height: 220px;
+}
 
-  /* Projects 2 & 3: fill half of project 1's height each */
-  .preview.medium {
-    height: auto;
-    flex: 1;
-    min-height: 220px;
-  }
+.preview.small {
+  height: auto;
+  aspect-ratio: 4 / 3;
+}
 
-  /* Projects 4-6: close to the 768x608 shots (1.26); 4/3 = 1.33 */
+@media (max-width: 1024px) {
+
+  .preview.large,
+  .preview.medium,
   .preview.small {
-    height: auto;
-    aspect-ratio: 4 / 3;
+    height: var(--preview-height, 280px);
+    aspect-ratio: auto;
+    flex: none;
+    min-height: 0;
   }
 }
 
 @media (max-width: 640px) {
-  .preview {
-    height: 350px;
-    border-radius: 1rem;
-  }
 
   .previewIntro {
     padding: 0.5rem 1rem;
@@ -317,30 +315,9 @@
   }
 }
 
-/* Tablet: keep previews proportional to their narrower cards */
-@media (min-width: 425px) and (max-width: 1024px) {
-
-  .preview.large,
-  .preview.medium,
-  .preview.small {
-    height: 280px;
-  }
-}
-
-/* Mobile: one-column previews */
-@media (max-width: 424px) {
-
-  .preview.large,
-  .preview.medium,
-  .preview.small {
-    height: 300px;
-  }
-}
-
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
 
-  .preview,
   .previewIntro,
   .screenshotViewport,
   .screenshotTrack,

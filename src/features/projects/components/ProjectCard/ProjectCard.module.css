@@ -1,9 +1,30 @@
 .card {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+
     min-width: 0;
     height: 100%;
+    overflow: hidden;
+
+    /* background: #111719; */
+    background: color-mix(in srgb, var(--color-deep-teal) 35%, var(--color-void));
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+}
+
+.card:hover,
+.card:focus-within {
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--color-champagne) 35%, transparent);
+}
+
+.info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    flex-shrink: 0;
+
+    padding: var(--space-5);
 }
 
 /* Project heading */
@@ -35,13 +56,6 @@
     font-size: var(--font-size-xxs);
     font-weight: var(--font-weight-medium);
     letter-spacing: 0.1em;
-}
-
-/* Project details */
-.details {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
 }
 
 /* Technology pills */
@@ -83,10 +97,17 @@
             var(--color-champagne) 50%,
             var(--color-void));
     color: var(--color-champagne);
-    background: var(--color-surface);
+    background: var(--color-deep-teal);
 }
 
 /* Responsive adjustments */
+
+@media (max-width: 768px) {
+    .info {
+        padding: var(--space-4) var(--space-5) var(--space-5);
+    }
+}
+
 @media (max-width: 640px) {
     .header {
         gap: 0.75rem;
@@ -102,9 +123,13 @@
     }
 }
 
-@media (max-width: 380px) {
-    .header {
-        align-items: flex-start;
-        flex-direction: column;
+@media (prefers-reduced-motion: reduce) {
+    .card {
+        transition: none;
+    }
+
+    .card:hover,
+    .card:focus-within {
+        transform: none;
     }
 }

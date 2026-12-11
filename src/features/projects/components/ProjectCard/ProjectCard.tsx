@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { Project } from "../../types/project.types";
 import ProjectPreview from "./ProjectPreview/ProjectPreview";
 
@@ -8,15 +9,16 @@ interface ProjectCardProps {
 }
 
 const ProjectCard = ({ project }: ProjectCardProps) => {
+  const cardStyle = project.previewBackground
+    ? ({ "--preview-bg": project.previewBackground } as CSSProperties)
+    : undefined;
+
   return (
-    <article className={`${styles.card}`} data-size={project.size}>
-      {/* Project title and category */}
-      <header className={styles.header}>
-        <h3 className={styles.title}>{project.title}</h3>
-
-        <span className={styles.category}>{project.category}</span>
-      </header>
-
+    <article
+      className={`${styles.card}`}
+      data-size={project.size}
+      style={cardStyle}
+    >
       {/* Interactive screenshot showcase */}
       <ProjectPreview
         screenshots={project.screenshots}
@@ -28,7 +30,13 @@ const ProjectCard = ({ project }: ProjectCardProps) => {
       />
 
       {/* Project details */}
-      <div className={styles.details}>
+      <div className={styles.info}>
+        {/* Project header */}
+        <header className={styles.header}>
+          <h3 className={styles.title}>{project.title}</h3>
+          <span className={styles.category}>{project.category}</span>
+        </header>
+        
         {/* Technology pills */}
         <ul className={styles.technologies} aria-label="Technologies used">
           {project.technologies.map((technology) => (

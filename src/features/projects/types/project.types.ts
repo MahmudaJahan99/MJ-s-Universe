@@ -15,4 +15,5 @@ export interface Project {
   liveUrl: string;
   githubUrl: string;
   size: ProjectSize;
+  previewBackground?: string;
 }

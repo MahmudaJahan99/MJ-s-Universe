@@ -38,6 +38,7 @@ export const projects: Project[] = [
     liveUrl: "https://byte-space-web-seven.vercel.app/",
     githubUrl: "https://github.com/MahmudaJahan99/Byte-Space",
     size: "large",
+    previewBackground: "radial-gradient(circle at 50% 80%, #19294A 0%, #0E1524 100%)",
   },
 
   {
@@ -77,6 +78,7 @@ export const projects: Project[] = [
     liveUrl: "https://floka-home-replica.vercel.app/",
     githubUrl: "https://github.com/MahmudaJahan99/Floka-agency-clone",
     size: "medium",
+    previewBackground: "radial-gradient(circle at 50% 65%, #1D333C 0%, #101B20 100%)",
   },
 
   {
@@ -107,6 +109,7 @@ export const projects: Project[] = [
     liveUrl: "https://mahmudajahan99.github.io/Cara-Ecommerce-Website/",
     githubUrl: "https://github.com/MahmudaJahan99/Cara-Ecommerce-Website",
     size: "medium",
+    previewBackground: "#132320",
   },
 
   {
@@ -144,6 +147,7 @@ export const projects: Project[] = [
     liveUrl: "https://taskly-done-feels-good.netlify.app/",
     githubUrl: "https://github.com/MahmudaJahan99/Taskly---Done-Feels-Good",
     size: "small",
+    previewBackground: "radial-gradient(circle at 60% 75%, #2E2028 0%, #181217 100%)",
   },
 
   {
@@ -152,7 +156,7 @@ export const projects: Project[] = [
     category: "REACT APP",
 
     tagline:
-      "Precision meets a futuristic interface in a scientific calculator built for curious minds.",
+      "Precision meets a futuristic interface.",
 
     technologies: [
       "REACT 19",
@@ -183,6 +187,7 @@ export const projects: Project[] = [
     liveUrl: "https://mahmudajahan99.github.io/NexCalc/",
     githubUrl: "https://github.com/MahmudaJahan99/NexCalc",
     size: "small",
+    previewBackground: "radial-gradient(circle at 50% 60%, #2A353D 0%, #181E23 100%)",
   },
 
   {
@@ -218,5 +223,6 @@ export const projects: Project[] = [
     liveUrl: "https://applio-bootcamp-assignment.netlify.app/",
     githubUrl: "https://github.com/MahmudaJahan99/applio-app-simplified",
     size: "small",
+    previewBackground: "radial-gradient(circle at 50% 75%, #27233D 0%, #141220 100%)",
   },
 ];
