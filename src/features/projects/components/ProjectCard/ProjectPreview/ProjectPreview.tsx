@@ -95,12 +95,14 @@ const ProjectPreview = ({
               className={styles.screenshotSlide}
               aria-hidden={index !== activeIndex}
             >
-              <img
-                src={screenshot.src}
-                alt={screenshot.alt}
-                className={styles.screenshot}
-                draggable={false}
-              />
+              <div className={styles.screenshotContainer}>
+                <img
+                  src={screenshot.src}
+                  alt={screenshot.alt}
+                  className={styles.screenshot}
+                  draggable={false}
+                />
+              </div>
             </div>
           ))}
         </div>
@@ -135,7 +137,6 @@ const ProjectPreview = ({
           aria-label={`View ${title} live demo`}
         >
           <span>LIVE DEMO</span>
-          <span aria-hidden="true">↗</span>
         </a>
 
         <a
@@ -147,7 +148,6 @@ const ProjectPreview = ({
           aria-label={`View ${title} on GitHub`}
         >
           <span>GITHUB</span>
-          <span aria-hidden="true">↗</span>
         </a>
       </div>
     </div>

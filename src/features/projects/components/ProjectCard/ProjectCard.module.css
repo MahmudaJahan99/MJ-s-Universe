@@ -6,16 +6,24 @@
     height: 100%;
     overflow: hidden;
 
-    /* background: #111719; */
     background: color-mix(in srgb, var(--color-deep-teal) 35%, var(--color-void));
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
+
+    transition:
+        border-color var(--duration-medium) var(--ease-standard),
+        transform var(--duration-medium) var(--ease-standard);
 }
 
-.card:hover,
+.card:hover {
+    transform: translateY(-7px);
+    border-color: var(--color-champagne);
+}
+
 .card:focus-within {
-    transform: translateY(-4px);
-    border-color: color-mix(in srgb, var(--color-champagne) 35%, transparent);
+    transform: translateY(-7px);
+    outline: 2px solid var(--color-champagne);
+    outline-offset: 5px;
 }
 
 .info {
@@ -32,25 +40,23 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
+    gap: var(--space-4);
 }
 
 .title {
     color: var(--color-text-primary);
     font-size: var(--font-size-xl);
-    font-weight: 600;
-    letter-spacing: -0.045em;
-    line-height: 1.1;
+    font-weight: var(--font-weight-semibold);
 }
 
 .category {
     flex-shrink: 0;
-    padding: 0.25rem 0.75rem;
+    padding: var(--space-1) var(--space-3);
 
     border: 1px solid var(--color-border);
     border-radius: var(--radius-full);
 
-    color: var(--color-lavender);
+    color: var(--color-text-secondary);
 
     font-family: var(--font-mono);
     font-size: var(--font-size-xxs);
@@ -62,28 +68,27 @@
 .technologies {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.6rem;
+    gap: var(--space-2);
 
-    margin: 0;
+    margin: var(--space-4) 0 0 0;
     padding: 0;
     list-style: none;
 }
 
 .technologies li {
-    padding: 0.45rem 0.8rem;
+    padding: var(--space-2) var(--space-4);
 
     border: 1px solid var(--color-border);
     border-radius: var(--radius-full);
 
-    color: var(--color-lavender);
+    color: var(--color-text-primary);
     background: color-mix(in srgb,
-            var(--color-lavender) 10%,
+            var(--color-lavender) 25%,
             transparent);
-    /* background: rgba(23, 35, 33, 0.55); */
 
     font-family: var(--font-mono);
     font-size: var(--font-size-xxs);
-    letter-spacing: 0.05em;
+    letter-spacing: 0.1em;
     white-space: nowrap;
 
     transition:
@@ -94,35 +99,20 @@
 
 .technologies li:hover {
     border-color: color-mix(in srgb,
-            var(--color-champagne) 50%,
-            var(--color-void));
-    color: var(--color-champagne);
-    background: var(--color-deep-teal);
+            var(--color-lavender) 25%,
+            transparent);
+    color: var(--color-accent-primary);
+    background: transparent;
 }
 
-/* Responsive adjustments */
-
+/* ==================== RESPONSIVE ==================== */
 @media (max-width: 768px) {
     .info {
-        padding: var(--space-4) var(--space-5) var(--space-5);
+        padding: var(--space-5) var(--space-4);
     }
 }
 
-@media (max-width: 640px) {
-    .header {
-        gap: 0.75rem;
-    }
-
-    .title {
-        font-size: 1.75rem;
-    }
-
-    .category {
-        font-size: 0.55rem;
-        padding: 0.4rem 0.65rem;
-    }
-}
-
+/* ==================== REDUCED MOTION ==================== */
 @media (prefers-reduced-motion: reduce) {
     .card {
         transition: none;
