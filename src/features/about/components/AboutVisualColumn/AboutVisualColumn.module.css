@@ -119,9 +119,6 @@
 
     color: var(--color-accent-primary);
     opacity: 0;
-    background: color-mix(in srgb,
-            var(--color-lavender) 25%,
-            transparent);
 
     transform: translateY(-50%) rotate(45deg) scale(0.7);
 
@@ -169,7 +166,9 @@
 .socialLinkWrapper:has(.socialLink:focus) .socialLink {
     width: 100%;
     border-color: var(--color-border);
-    background: color-mix(in srgb, var(--color-lavender) 50%, transparent);
+    background: color-mix(in srgb,
+            var(--color-lavender) 50%,
+            transparent);
     color: var(--color-text-primary);
     border-radius: var(--radius-md);
 }
