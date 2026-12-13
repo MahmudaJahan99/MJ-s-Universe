@@ -53,11 +53,26 @@
 |   |   |   |   └── useHeroReveal.ts
 |   |   |   └── types/
 |   |   |       └── hero.types.ts
-|   |   └── intro/
-|   |       └── components/
-|   |           └── IntroSequence/
-|   |               ├── IntroSequence.module.css
-|   |               └── IntroSequence.tsx
+|   |   ├── intro/
+|   |   |   └── components/
+|   |   |       └── IntroSequence/
+|   |   |           ├── IntroSequence.module.css
+|   |   |           └── IntroSequence.tsx
+|   |   └── projects/
+|   |   |   ├── components/
+|   |   |   |   ├── ProjectCard/
+|   |   |   |   |   └── ProjectPreview/
+|   |   |   |   |       ├── ProjectPreview.module.css
+|   |   |   |   |       └── ProjectPreview.tsx
+|   |   |   |   |   ├── ProjectCard.module.css
+|   |   |   |   |   └── ProjectCard.tsx
+|   |   |   |   └── ProjectSection/
+|   |   |   |       ├── ProjectSection.module.css
+|   |   |   |       └── ProjectSection.tsx
+|   |   |   ├── data/
+|   |   |   |   └── projects.data.ts
+|   |   |   └── types/
+|   |   |       └── project.types.ts
 |   ├── styles/
 |   |   ├── global.css
 |   |   ├── reset.css
