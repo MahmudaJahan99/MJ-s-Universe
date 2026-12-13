@@ -74,7 +74,9 @@ const ProjectPreview = ({
     >
       {/* Brief project introduction */}
       <div className={styles.previewIntro}>
-        <p className={styles.tagline}>{tagline}</p>
+        <div className={styles.taglineContainer}>
+          <p className={styles.tagline}>{tagline}</p>
+        </div>
       </div>
 
       {/* Vertical screenshot carousel */}

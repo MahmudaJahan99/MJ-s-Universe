@@ -15,18 +15,20 @@
   inset: 0 0 auto;
   z-index: var(--z-overlay);
 
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
   height: 30%;
-  padding: var(--space-6) var(--page-gutter);
-
-  text-align: center;
 
   transition:
     transform var(--duration-slow) var(--ease-standard),
     opacity var(--duration-medium) var(--ease-standard);
+}
+
+.taglineContainer {
+  display: flex;
+  align-items: center;
+
+  text-align: center;
+
+  padding: var(--space-6) var(--page-gutter);
 }
 
 .tagline {
