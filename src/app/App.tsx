@@ -9,13 +9,16 @@ import AboutSection from "../features/about/components/AboutSection/AboutSection
 import ProjectsSection from "../features/projects/components/ProjectsSection/ProjectsSection";
 
 function App() {
-  const [isHeroVisible, setIsHeroVisible] = useState(false);
+  const [isIntroComplete, setIsIntroComplete] = useState(false);
 
   return (
     <div className={styles.app}>
-      <IntroSequence onComplete={() => setIsHeroVisible(true)} />
+      <IntroSequence
+        onComplete={() => setIsIntroComplete(true)}
+        focusTarget="#home"
+      />
 
-      {isHeroVisible && (
+      {isIntroComplete && (
         <>
           <main className={styles.main}>
             <HeroSection />

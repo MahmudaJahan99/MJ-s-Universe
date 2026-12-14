@@ -1,10 +1,17 @@
 import { useEffect, useState } from "react";
 import type { HeroRevealStage } from "../types/hero.types";
+import usePrefersReducedMotion from "./usePrefersReducedMotion";
 
 function useHeroReveal() {
+  const prefersReducedMotion = usePrefersReducedMotion();
   const [currentStage, setCurrentStage] = useState<HeroRevealStage>("idle");
 
   useEffect(() => {
+    if (prefersReducedMotion) {
+      setCurrentStage("complete");
+      return;
+    }
+
     const stages: { stage: HeroRevealStage; delay: number }[] = [
       { stage: "name", delay: 0 },
       { stage: "role", delay: 2400 },
@@ -15,15 +22,11 @@ function useHeroReveal() {
     ];
 
     const timers = stages.map(({ stage, delay }) =>
-      setTimeout(() => {
-        setCurrentStage(stage);
-      }, delay),
+      setTimeout(() => setCurrentStage(stage), delay),
     );
 
-    return () => {
-      timers.forEach(clearTimeout);
-    };
-  }, []);
+    return () => timers.forEach(clearTimeout);
+  }, [prefersReducedMotion]);
 
   return {
     currentStage,
@@ -34,9 +37,7 @@ function useHeroReveal() {
       currentStage,
     ),
 
-    isNavigationVisible: ["navigation", "complete"].includes(
-      currentStage,
-    ),
+    isNavigationVisible: ["navigation", "complete"].includes(currentStage),
 
     isCtaVisible: ["cta", "navigation", "complete"].includes(currentStage),
 

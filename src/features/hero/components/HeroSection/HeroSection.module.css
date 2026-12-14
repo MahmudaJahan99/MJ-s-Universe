@@ -33,6 +33,10 @@
     animation: overlayFadeIn 2s ease-in-out forwards;
 }
 
+.hero:focus-visible {
+    outline: none;
+}
+
 @keyframes overlayFadeIn {
     from {
         opacity: 0;
@@ -108,6 +112,10 @@
 
 /* ==================== REDUCED MOTION ==================== */
 @media (prefers-reduced-motion: reduce) {
+    .hero::before {
+        animation: none;
+        opacity: 1;
+    }
 
     .heroContent,
     .role {

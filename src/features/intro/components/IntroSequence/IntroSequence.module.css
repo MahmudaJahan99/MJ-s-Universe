@@ -140,6 +140,50 @@
     font-style: italic;
 }
 
+/* Skip link on the entry screen */
+.entrySkip {
+    margin-top: var(--space-4);
+    padding: var(--space-2) var(--space-4);
+
+    border: 0;
+    background: transparent;
+    color: var(--color-text-primary);
+    opacity: 0.75;
+
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+
+    cursor: pointer;
+
+    transition:
+        color var(--duration-fast) var(--ease-standard),
+        opacity var(--duration-fast) var(--ease-standard);
+}
+
+.entrySkip:hover {
+    color: var(--color-champagne);
+    opacity: 1;
+}
+
+.entrySkip:focus-visible {
+    outline: 2px solid var(--color-champagne);
+    outline-offset: 5px;
+}
+
+.motionNote {
+    max-width: 420px;
+    margin-top: var(--space-4);
+
+    color: var(--color-text-secondary);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    line-height: 1.6;
+}
+
 /* Top-right controls */
 .controls {
     position: absolute;
@@ -238,7 +282,9 @@
         transition-duration: 1ms;
     }
 
-    .skipButton {
+    .skipButton,
+    .muteButton,
+    .entrySkip {
         transition: none;
     }
 }
