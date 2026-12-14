@@ -3,7 +3,11 @@
 @import "./styles/globals.css";
 
 @media (min-width: 1920px) {
+  :root {
+    --container-width: 1600px; /* use a value larger than your current one */
+  }
+
   html {
-    zoom: 1.5;
+    font-size: 112.5%; /* scales rem-based text and spacing by 1.125 */
   }
 }
