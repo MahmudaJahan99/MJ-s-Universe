@@ -59,7 +59,7 @@
     display: flex;
     justify-content: flex-end;
     align-items: center;
-    gap: var(--space-3);
+    gap: var(--space-2);
 }
 
 .socials a {
@@ -92,8 +92,7 @@
     transition: transform var(--duration-medium) var(--ease-cinematic);
 }
 
-.socials a:hover,
-.socials a:focus-visible {
+.socials a:hover {
     color: var(--color-void);
 }
 
@@ -101,6 +100,16 @@
 .socials a:focus-visible::before {
     transform: scale(1.25);
     animation: social-fill var(--duration-medium) ease-out;
+}
+
+.socials a:focus {
+    outline: none;
+}
+
+.socials a:focus-visible {
+    outline: 2px solid var(--social-color);
+    outline-offset: 5px;
+    color: var(--color-void);
 }
 
 @keyframes social-fill {
