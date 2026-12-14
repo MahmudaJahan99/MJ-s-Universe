@@ -25,7 +25,7 @@
 .taglineContainer {
   display: flex;
   align-items: center;
-
+  justify-content: center;
   text-align: center;
 
   padding: var(--space-6) var(--page-gutter);

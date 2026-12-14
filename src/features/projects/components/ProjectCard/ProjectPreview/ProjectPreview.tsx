@@ -114,6 +114,8 @@ const ProjectPreview = ({
                   alt={screenshot.alt}
                   className={styles.screenshot}
                   draggable={false}
+                  loading="lazy"
+                  decoding="async"
                 />
               </div>
             </div>
