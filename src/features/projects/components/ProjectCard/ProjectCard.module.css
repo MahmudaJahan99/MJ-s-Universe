@@ -6,22 +6,23 @@
     height: 100%;
     overflow: hidden;
 
-    background: color-mix(in srgb, var(--color-deep-teal) 35%, var(--color-void));
+    background: color-mix(in srgb, var(--color-deep-teal) 50%, transparent);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
 
     transition:
         border-color var(--duration-medium) var(--ease-standard),
-        transform var(--duration-medium) var(--ease-standard);
+        box-shadow var(--duration-medium) var(--ease-standard);
 }
 
 .card:hover {
-    transform: translateY(-7px);
     border-color: var(--color-champagne);
+    box-shadow:
+        0 0 8px rgba(214, 185, 135, 0.15),
+        0 0 18px rgba(214, 185, 135, 0.08);
 }
 
 .card:focus-within {
-    transform: translateY(-7px);
     outline: 2px solid var(--color-champagne);
     outline-offset: 5px;
 }
