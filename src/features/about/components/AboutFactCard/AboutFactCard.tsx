@@ -12,7 +12,7 @@ function AboutFactCard({ title, content, Icon }: AboutFactCardProps) {
     <article className={styles.factCard}>
       <div className={styles.factCardHeader}>
         <Icon className={styles.factCardIcon} size={19} aria-hidden="true" />
-        <h3 className={styles.factCardTitle}>{title}</h3>
+        <h4 className={styles.factCardTitle}>{title}</h4>
       </div>
 
       <p className={styles.factCardContent}>{content}</p>
