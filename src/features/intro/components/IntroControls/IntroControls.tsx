@@ -23,7 +23,7 @@ function IntroControls({
         type="button"
         onClick={onSkip}
       >
-        Skip intro
+        Skip
       </button>
 
       {/* Visible text is the accessible name, so no aria-label/aria-pressed */}

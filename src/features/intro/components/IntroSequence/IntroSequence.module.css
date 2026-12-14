@@ -142,31 +142,49 @@
 
 /* Skip link on the entry screen */
 .entrySkip {
-    margin-top: var(--space-4);
-    padding: var(--space-2) var(--space-4);
+    position: relative;
+    overflow: visible;
+    isolation: isolate;
 
-    border: 0;
-    background: transparent;
-    color: var(--color-text-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+
+    padding: var(--space-3) var(--space-6);
+    border: 1px solid transparent;
+    border-radius: var(--radius-full);
+
     opacity: 0.75;
+
+    background: transparent;
+    color: var(--color-champagne);
 
     font-family: var(--font-mono);
     font-size: var(--font-size-xs);
-    letter-spacing: 0.08em;
+    font-weight: var(--font-weight-medium);
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     text-decoration: underline;
     text-underline-offset: 0.3em;
 
+    white-space: nowrap;
     cursor: pointer;
 
     transition:
-        color var(--duration-fast) var(--ease-standard),
-        opacity var(--duration-fast) var(--ease-standard);
+        color var(--duration-medium-alt) var(--ease-standard),
+        opacity var(--duration-medium-alt) var(--ease-standard),
+        border-color var(--duration-medium-alt) var(--ease-standard),
+        box-shadow var(--duration-medium-alt) var(--ease-standard);
 }
 
 .entrySkip:hover {
     color: var(--color-champagne);
     opacity: 1;
+    border: 1px solid var(--color-champagne);
+    box-shadow:
+        0 0 8px rgba(214, 185, 135, 0.15),
+        0 0 18px rgba(214, 185, 135, 0.08);
 }
 
 .entrySkip:focus-visible {
