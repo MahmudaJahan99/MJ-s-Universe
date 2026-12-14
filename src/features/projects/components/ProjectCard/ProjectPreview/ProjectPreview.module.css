@@ -268,6 +268,43 @@
   aspect-ratio: 4 / 3;
 }
 
+/* ==================== TOUCH DEVICES ==================== */
+/* Tagline on top, screenshot in the middle, links at the bottom */
+.touch .screenshotViewport {
+  inset: 30% 0 3.5rem;
+  padding-block: 0;
+  transform: none;
+}
+
+.touch .screenshotSlide {
+  padding: var(--space-2) var(--space-6);
+}
+
+.touch .actions {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  pointer-events: auto;
+}
+
+.touch .viewProject {
+  min-height: 40px;
+}
+
+/* Bigger tap area for the dots without changing their look */
+.touch .controls {
+  gap: 18px;
+}
+
+.touch .dot {
+  position: relative;
+}
+
+.touch .dot::after {
+  content: "";
+  position: absolute;
+  inset: -9px -10px;
+}
+
 /* ==================== RESPONSIVE ==================== */
 @media (max-width: 1024px) {
 

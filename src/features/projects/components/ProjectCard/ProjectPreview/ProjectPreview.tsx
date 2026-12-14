@@ -1,9 +1,12 @@
 import { useEffect, useState } from "react";
+
 import type { CSSProperties, FocusEvent } from "react";
 import type {
   ProjectScreenshot,
   ProjectSize,
 } from "../../../types/project.types";
+
+import { useIsTouch } from "../../../hooks/useIsTouch";
 
 import styles from "./ProjectPreview.module.css";
 
@@ -29,6 +32,8 @@ const ProjectPreview = ({
   const [isFocused, setIsFocused] = useState(false);
 
   const isActive = isHovered || isFocused;
+  const isTouch = useIsTouch();
+  const showControls = isActive || isTouch;
 
   // Automatically move through the screenshots while hovered.
   useEffect(() => {
@@ -64,9 +69,15 @@ const ProjectPreview = ({
       role="group"
       aria-label={`${title} screenshot preview`}
       tabIndex={0}
-      className={`${styles.preview} ${styles[size]} ${isActive ? styles.active : ""}`}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
+      className={`${styles.preview} ${styles[size]} ${
+        isTouch ? styles.touch : isActive ? styles.active : ""
+      }`}
+      onPointerEnter={(event) => {
+        if (event.pointerType === "mouse") setIsHovered(true);
+      }}
+      onPointerLeave={(event) => {
+        if (event.pointerType === "mouse") setIsHovered(false);
+      }}
       onFocusCapture={(event) => {
         if (event.target.matches(":focus-visible")) setIsFocused(true);
       }}
@@ -111,7 +122,7 @@ const ProjectPreview = ({
       </div>
 
       {/* Screenshot navigation */}
-      {isActive && screenshots.length > 1 && (
+      {showControls && screenshots.length > 1 && (
         <div className={styles.controls} aria-label="Choose a screenshot">
           {screenshots.map((screenshot, index) => (
             <button
@@ -135,7 +146,6 @@ const ProjectPreview = ({
           target="_blank"
           rel="noopener noreferrer"
           className={styles.viewProject}
-          tabIndex={isActive ? 0 : -1}
           aria-label={`View ${title} live demo`}
         >
           <span>LIVE DEMO</span>
@@ -146,7 +156,6 @@ const ProjectPreview = ({
           target="_blank"
           rel="noopener noreferrer"
           className={styles.viewProject}
-          tabIndex={isActive ? 0 : -1}
           aria-label={`View ${title} on GitHub`}
         >
           <span>GITHUB</span>
