@@ -1,0 +1,31 @@
+.mapContainer {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  overflow: visible;
+}
+
+/* A very subtle glow behind the entire map */
+.mapContainer::before {
+  content: "";
+  position: absolute;
+  inset: 8% 10%;
+  z-index: -1;
+  pointer-events: none;
+
+  background: radial-gradient(
+    ellipse at center,
+    rgb(109 92 115 / 7%) 0%,
+    rgb(23 35 33 / 4%) 38%,
+    transparent 72%
+  );
+
+  filter: blur(35px);
+}
+
+.skyMap {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
