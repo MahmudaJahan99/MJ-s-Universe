@@ -142,10 +142,7 @@ export const skills: Skill[] = [
     icon: "nextdotjs",
   },
 
-  // ---------------------------------------
-  // BACKEND & DATABASES
-  // ---------------------------------------
-
+  // ---------- BACKEND & DATABASES ----------
   {
     id: "mongodb",
     name: "MongoDB",
@@ -158,7 +155,7 @@ export const skills: Skill[] = [
     name: "SQL",
     category: "backend",
     level: "comfortable",
-    icon: "mysql",
+    icon: "database",
   },
   {
     id: "postgresql",
@@ -175,10 +172,7 @@ export const skills: Skill[] = [
     icon: "prisma",
   },
 
-  // ---------------------------------------
-  // AI-ASSISTED WORKFLOW
-  // ---------------------------------------
-
+  // ---------- AI-ASSISTED WORKFLOW ----------
   {
     id: "chatgpt",
     name: "ChatGPT",
@@ -222,10 +216,7 @@ export const skills: Skill[] = [
     icon: "antigravity",
   },
 
-  // ---------------------------------------
-  // TOOLS & PLATFORMS
-  // ---------------------------------------
-
+  // ---------- TOOLS & PLATFORMS ----------
   {
     id: "git",
     name: "Git",
