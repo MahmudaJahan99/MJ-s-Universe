@@ -1,0 +1,64 @@
+.star {
+    color: var(--color-starlight, #e9e3d7);
+    cursor: default;
+    transition:
+        opacity 250ms ease,
+        filter 250ms ease;
+}
+
+.glow {
+    fill: var(--color-lavender, #b8a9c9);
+    opacity: 0.12;
+    filter: blur(7px);
+    transition: opacity 250ms ease;
+}
+
+.starBody {
+    fill: var(--color-deep-teal, #172321);
+    stroke: var(--color-starlight, #e9e3d7);
+    stroke-width: 1.2;
+}
+
+.star svg {
+    color: var(--color-starlight, #e9e3d7);
+    overflow: visible;
+}
+
+.fallback {
+    fill: var(--color-starlight, #e9e3d7);
+    font-family: var(--font-mono, monospace);
+    font-size: 7px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+}
+
+/* Proficiency-based visual hierarchy */
+
+.core .glow {
+    opacity: 0.35;
+}
+
+.core .starBody {
+    stroke-width: 1.8;
+}
+
+.comfortable .glow {
+    opacity: 0.2;
+}
+
+.familiar .glow {
+    opacity: 0.1;
+}
+
+.familiar .starBody {
+    stroke-width: 0.9;
+    opacity: 0.8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .star,
+    .glow {
+        transition: none;
+    }
+}
