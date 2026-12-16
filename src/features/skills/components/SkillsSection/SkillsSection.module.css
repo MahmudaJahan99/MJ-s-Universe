@@ -1,0 +1,115 @@
+.skillsSection {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  padding: 120px 5vw;
+  overflow: hidden;
+  background: var(--color-void, #080b0e);
+}
+
+/* Distant nebulae and atmospheric glow */
+.skillsSection::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at 22% 42%,
+      rgb(109 92 115 / 9%) 0%,
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 78% 48%,
+      rgb(23 35 33 / 30%) 0%,
+      transparent 42%
+    ),
+    radial-gradient(
+      ellipse at 50% 100%,
+      rgb(109 92 115 / 5%) 0%,
+      transparent 45%
+    );
+}
+
+/* Distant stars */
+.skillsSection::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background-image:
+    radial-gradient(1px 1px at 8% 18%, rgb(233 227 215 / 55%) 50%, transparent 100%),
+    radial-gradient(1px 1px at 17% 72%, rgb(233 227 215 / 35%) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 28% 28%, rgb(233 227 215 / 45%) 50%, transparent 100%),
+    radial-gradient(1px 1px at 39% 84%, rgb(233 227 215 / 35%) 50%, transparent 100%),
+    radial-gradient(1px 1px at 48% 15%, rgb(233 227 215 / 45%) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 59% 68%, rgb(233 227 215 / 40%) 50%, transparent 100%),
+    radial-gradient(1px 1px at 69% 23%, rgb(233 227 215 / 35%) 50%, transparent 100%),
+    radial-gradient(1px 1px at 81% 82%, rgb(233 227 215 / 50%) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 92% 38%, rgb(233 227 215 / 40%) 50%, transparent 100%);
+
+  opacity: 0.55;
+}
+
+/* Section heading */
+.sectionHeader {
+  position: relative;
+  z-index: 1;
+  max-width: 680px;
+  margin: 0 auto 48px;
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 18px;
+  color: var(--color-champagne, #d6b987);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+}
+
+.sectionHeader h2 {
+  margin: 0;
+  color: var(--color-starlight, #e9e3d7);
+  font-family: var(--font-display, serif);
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  font-weight: 400;
+}
+
+.sectionHeader p {
+  max-width: 520px;
+  margin: 18px auto 0;
+  color: var(--color-slate, #84918e);
+  font-family: var(--font-body, sans-serif);
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+/* Keep the sky map above the atmospheric layers */
+.sectionHeader,
+.sectionHeader ~ * {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 640px) {
+  .skillsSection {
+    padding: 88px 16px;
+  }
+
+  .sectionHeader {
+    margin-bottom: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skillsSection::before,
+  .skillsSection::after {
+    animation: none;
+  }
+}
