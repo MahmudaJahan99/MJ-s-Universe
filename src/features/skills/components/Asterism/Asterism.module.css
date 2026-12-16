@@ -1,0 +1,48 @@
+.asterism {
+    overflow: visible;
+}
+
+/* Constellation identity */
+
+.identity {
+    pointer-events: none;
+}
+
+.category {
+    fill: var(--color-champagne, #d6b987);
+    font-family: var(--font-mono, monospace);
+    font-size: 8px;
+    font-weight: 500;
+    letter-spacing: 1.6px;
+}
+
+.name {
+    fill: var(--color-starlight, #e9e3d7);
+    font-family: var(--font-display, serif);
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: 0.2px;
+}
+
+.subtitle {
+    fill: var(--color-slate, #84918e);
+    font-family: var(--font-body, sans-serif);
+    font-size: 8px;
+    font-weight: 400;
+    letter-spacing: 0.15px;
+}
+
+/* Constellation connections */
+
+.connections line {
+    stroke: var(--color-slate, #84918e);
+    stroke-width: 1.1;
+    stroke-opacity: 0.48;
+    stroke-linecap: round;
+}
+
+/* Star arrangement */
+
+.stars {
+    overflow: visible;
+}
