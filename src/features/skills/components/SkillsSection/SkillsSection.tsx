@@ -6,20 +6,16 @@ const SkillsSection = () => {
   return (
     <section
       id="skills"
-      className={styles.skillsSection}
+      className={styles.skills}
       aria-labelledby="skills-title"
     >
-      <div className={styles.sectionHeader}>
-        <span className={styles.eyebrow}>THE CONSTELLATION OF MY CRAFT</span>
-
-        <h2 id="skills-title">My Skills</h2>
-
-        <p>
-          Every technology is a star. Together, they form the universe of tools
-          and knowledge I use to build.
-        </p>
+      <div className={styles.container}>
+        <h2 id="skills-title" className={styles.sectionTitle}>
+          FUNDAMENTAL SKILLS OF MY UNIVERSE
+        </h2>
       </div>
 
+      {/* Star field */}
       <SkyMap />
     </section>
   );
