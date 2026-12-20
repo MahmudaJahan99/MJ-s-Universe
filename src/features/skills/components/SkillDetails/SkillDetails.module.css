@@ -1,0 +1,224 @@
+/* ==================== DETAILS PANEL ==================== */
+.skillDetails {
+    position: relative;
+
+    width: min(100%, 560px);
+    min-height: 112px;
+    margin: var(--page-gutter) auto;
+
+    overflow: hidden;
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+
+    background:
+        radial-gradient(ellipse 50% 80px at 50% 0%,
+            color-mix(in srgb, var(--color-nebula) 18%, transparent),
+            transparent);
+
+    opacity: 0;
+    transform: translateY(10px);
+    visibility: hidden;
+
+    transition:
+        opacity var(--duration-fast) var(--ease-standard),
+        transform var(--duration-fast) var(--ease-standard),
+        visibility var(--duration-fast) var(--ease-standard);
+}
+
+.skillDetailsVisible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* ==================== PANEL LAYOUT ==================== */
+.detailsLayout {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    align-items: stretch;
+    min-height: inherit;
+}
+
+/* Vertical constellation title */
+.constellationLabel {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 240px;
+    overflow: hidden;
+
+    background: var(--color-champagne);
+    color: var(--color-void);
+}
+
+.constellationLabel span {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+
+    width: max-content;
+
+    font-family: var(--font-mono);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+
+    transform: translate(-50%, -50%) rotate(-90deg);
+}
+
+/* ==================== MAIN INFORMATION ==================== */
+.detailsMain {
+    min-width: 0;
+    padding: var(--space-5);
+}
+
+/* Header */
+
+.detailsHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: var(--space-2);
+}
+
+.detailsSubtitle {
+    margin: 0;
+
+    color: var(--color-text-primary);
+    font-family: var(--font-display);
+    font-size: clamp(0.8125rem, 1.2vw, 1.125rem);
+    font-weight: var(--font-weight-regular);
+    font-style: italic;
+
+    border-bottom: 2px solid var(--color-border);
+}
+
+/* Close button */
+.closeButton {
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
+
+    width: 24px;
+    height: 24px;
+    padding: 0;
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+
+    background: transparent;
+    color: var(--color-text-secondary);
+
+    font-family: var(--font-body);
+    font-size: clamp(0.8125rem, 1.2vw, 1.125rem);
+    font-weight: var(--font-weight-regular);
+
+
+    cursor: pointer;
+
+    transition:
+        color var(--duration-fast) var(--ease-standard),
+        border-color var(--duration-fast) var(--ease-standard);
+}
+
+.closeButton:hover,
+.closeButton:focus-visible {
+    color: var(--color-champagne);
+    border-color: var(--color-champagne);
+}
+
+.closeButton:focus-visible {
+    outline: 2px solid var(--color-champagne);
+    outline-offset: 5px;
+}
+
+/* ==================== INFORMATION ROWS ==================== */
+.detailsRows {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+}
+
+.detailRow {
+    display: grid;
+    grid-template-columns: minmax(110px, 0.35fr) minmax(0, 1fr);
+    gap: var(--space-1);
+
+    padding: var(--space-3) 0;
+
+    border-bottom: 1px solid var(--color-border);
+}
+
+.detailRow:last-child {
+    border-bottom: none;
+}
+
+.detailRow dt {
+    color: var(--color-text-secondary);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    text-transform: uppercase;
+}
+
+.detailRow dd {
+    margin: 0;
+
+    color: var(--color-text-primary);
+    font-family: var(--font-body);
+    font-size: var(--font-size-xs);
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 900px) {
+    .detailsMain {
+        padding: var(--space-4);
+    }
+}
+
+@media (max-width: 640px) {
+    .skillDetails {
+        margin-top: 24px;
+    }
+
+    .detailsLayout {
+        grid-template-columns: 44px minmax(0, 1fr);
+    }
+
+    .constellationLabel {
+        min-height: 260px;
+    }
+
+    .constellationLabel span {
+        font-size: var(--font-size-xs);
+    }
+
+    .detailsMain {
+        padding: var(--space-4);
+    }
+
+    .detailsHeader {
+        gap: var(--space-2);
+        margin-bottom: var(--space-3);
+    }
+
+    .detailRow {
+        grid-template-columns: 1fr;
+        gap: var(--space-1);
+    }
+}
+
+/* ==================== REDUCED MOTION ==================== */
+@media (prefers-reduced-motion: reduce) {
+
+    .skillDetails,
+    .closeButton {
+        transition: none;
+    }
+}
