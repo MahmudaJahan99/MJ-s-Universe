@@ -1,41 +1,52 @@
 .star {
-    color: var(--color-starlight, #e9e3d7);
-    cursor: default;
+    color: var(--color-text-primary);
+    cursor: pointer;
+    outline: none;
+
     transition:
-        opacity 250ms ease,
-        filter 250ms ease;
+        opacity var(--duration-fast) var(--ease-standard),
+        filter var(--duration-fast) var(--ease-standard);
 }
 
 .glow {
-    fill: var(--color-lavender, #b8a9c9);
-    opacity: 0.12;
-    filter: blur(7px);
-    transition: opacity 250ms ease;
+    fill: var(--color-champagne);
+    opacity: 0.1;
+    filter: blur(8px);
+
+    transition:
+        opacity var(--duration-fast) var(--ease-standard),
+        filter var(--duration-fast) var(--ease-standard);
 }
 
 .starBody {
-    fill: var(--color-deep-teal, #172321);
-    stroke: var(--color-starlight, #e9e3d7);
+    fill: var(--color-deep-teal);
+    stroke: var(--color-starlight);
     stroke-width: 1.2;
+
+    transition:
+        stroke var(--duration-fast) var(--ease-standard),
+        stroke-width var(--duration-fast) var(--ease-standard),
+        fill var(--duration-fast) var(--ease-standard);
 }
 
 .star svg {
-    color: var(--color-starlight, #e9e3d7);
+    color: var(--color-text-primary);
     overflow: visible;
+    pointer-events: none;
 }
 
 .fallback {
-    fill: var(--color-starlight, #e9e3d7);
+    fill: var(--color-starlight);
     font-family: var(--font-mono, monospace);
     font-size: 7px;
     font-weight: 600;
     letter-spacing: -0.3px;
+    pointer-events: none;
 }
 
-/* Proficiency-based visual hierarchy */
-
+/* Proficiency levels */
 .core .glow {
-    opacity: 0.35;
+    opacity: 0.4;
 }
 
 .core .starBody {
@@ -46,19 +57,63 @@
     opacity: 0.2;
 }
 
+.comfortable .starBody {
+    stroke-width: 1.2;
+}
+
 .familiar .glow {
     opacity: 0.1;
 }
 
 .familiar .starBody {
     stroke-width: 0.9;
-    opacity: 0.8;
+}
+
+/* Hover */
+.star:hover .glow {
+    opacity: 0.5;
+}
+
+.star:hover .starBody {
+    stroke: var(--color-champagne);
+    stroke-width: 1.8;
+}
+
+/* Keyboard focus */
+.star:focus-visible .starBody {
+    stroke: var(--color-champagne);
+    stroke-width: 2.5;
+}
+
+.star:focus-visible .glow {
+    opacity: 0.6;
+}
+
+/* Selected state */
+.selected .glow {
+    opacity: 0.7;
+}
+
+.selected .starBody {
+    /* fill: var(--color-nebula); */
+    stroke: var(--color-champagne);
+    stroke-width: 2;
+}
+
+.selected svg {
+    color: var(--color-text-primary);
+}
+
+.selected .fallback {
+    fill: var(--color-starlight);
 }
 
 @media (prefers-reduced-motion: reduce) {
 
     .star,
-    .glow {
+    .glow,
+    .starBody {
         transition: none;
     }
+
 }

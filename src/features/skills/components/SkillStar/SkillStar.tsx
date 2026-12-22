@@ -1,3 +1,5 @@
+import type { KeyboardEvent } from "react";
+
 import type { Skill } from "../../types/skills.types";
 import type { PositionedStar } from "../../utils/buildSkyMapData";
 
@@ -8,6 +10,8 @@ import styles from "./SkillStar.module.css";
 interface SkillStarProps {
   star: PositionedStar;
   skill: Skill;
+  isSelected: boolean;
+  onSelect: (skillId: string) => void;
 }
 
 const fallbackMarks: Record<string, string> = {
@@ -16,10 +20,11 @@ const fallbackMarks: Record<string, string> = {
   antigravity: "A",
 };
 
-const SkillStar = ({ star, skill }: SkillStarProps) => {
+const SkillStar = ({ star, skill, isSelected, onSelect }: SkillStarProps) => {
   const icon = skillIconMap[skill.icon as keyof typeof skillIconMap];
 
-  const fallback = fallbackMarks[skill.id] ?? skill.name.slice(0, 2);
+  const fallback =
+    fallbackMarks[skill.id] ?? skill.name.slice(0, 2).toUpperCase();
 
   const levelClass = {
     core: styles.core,
@@ -27,22 +32,44 @@ const SkillStar = ({ star, skill }: SkillStarProps) => {
     familiar: styles.familiar,
   }[skill.level];
 
+  const handleKeyDown = (event: KeyboardEvent<SVGGElement>) => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      onSelect(skill.id);
+    }
+
+    if (event.key === " ") {
+      event.preventDefault();
+    }
+  };
+
+  const handleKeyUp = (event: KeyboardEvent<SVGGElement>) => {
+    if (event.key === " ") {
+      event.preventDefault();
+      onSelect(skill.id);
+    }
+  };
+
   return (
     <g
-      className={`${styles.star} ${levelClass}`}
+      className={`${styles.star} ${levelClass} ${
+        isSelected ? styles.selected : ""
+      }`}
       transform={`translate(${star.x} ${star.y})`}
-      role="img"
-      aria-label={`${skill.name}, ${skill.level} level`}
+      role="button"
+      tabIndex={0}
+      aria-label={`${skill.name}, ${skill.level} proficiency`}
+      aria-pressed={isSelected}
+      onClick={() => onSelect(skill.id)}
+      onKeyDown={handleKeyDown}
+      onKeyUp={handleKeyUp}
     >
       <title>{skill.name}</title>
 
-      {/* Outer atmospheric glow */}
       <circle className={styles.glow} r="21" />
-
-      {/* Star body */}
       <circle className={styles.starBody} r="15" />
 
-      {/* Technology logo or fallback mark */}
+      {/* Icon */}
       {icon ? (
         <svg
           x="-7"
@@ -51,6 +78,7 @@ const SkillStar = ({ star, skill }: SkillStarProps) => {
           height="14"
           viewBox="0 0 24 24"
           aria-hidden="true"
+          focusable="false"
         >
           <path d={icon.path} fill="currentColor" />
         </svg>
@@ -59,6 +87,7 @@ const SkillStar = ({ star, skill }: SkillStarProps) => {
           className={styles.fallback}
           textAnchor="middle"
           dominantBaseline="central"
+          aria-hidden="true"
         >
           {fallback}
         </text>
