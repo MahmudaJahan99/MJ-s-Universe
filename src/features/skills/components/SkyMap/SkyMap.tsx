@@ -82,7 +82,7 @@ const SkyMap = () => {
       >
         <svg
           className={styles.skyMap}
-          viewBox={`0 0 ${skyMapDimensions.width} ${skyMapDimensions.height}`}
+         viewBox={`${skyMapDimensions.x} ${skyMapDimensions.y} ${skyMapDimensions.width} ${skyMapDimensions.height}`}
           preserveAspectRatio="xMidYMid meet"
           role="group"
           aria-labelledby="skills-map-title skills-map-description"

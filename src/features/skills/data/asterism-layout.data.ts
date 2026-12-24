@@ -3,8 +3,10 @@ import type { ProjectionFrame } from "../utils/projectAsterism";
 
 // Overall SVG dimensions for the overview sky map.
 export const skyMapDimensions = {
-  width: 1200,
-  height: 700,
+  x: 86,
+  y: 33,
+  width: 972,
+  height: 577,
 };
 
 /**

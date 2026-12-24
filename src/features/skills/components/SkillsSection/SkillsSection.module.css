@@ -74,6 +74,12 @@
   opacity: 0.65;
 }
 
+.container {
+  width: 100%;
+  max-width: var(--container-width);
+  margin-inline: auto;
+}
+
 /* Keep actual content above background layers */
 .container,
 .skills>* {

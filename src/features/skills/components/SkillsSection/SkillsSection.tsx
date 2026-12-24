@@ -13,10 +13,10 @@ const SkillsSection = () => {
         <h2 id="skills-title" className={styles.sectionTitle}>
           FUNDAMENTAL SKILLS OF MY UNIVERSE
         </h2>
-      </div>
 
-      {/* Star field */}
-      <SkyMap />
+        {/* Star field */}
+        <SkyMap />
+      </div>
     </section>
   );
 };
