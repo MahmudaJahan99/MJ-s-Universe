@@ -21,7 +21,6 @@ export interface Skill {
 export interface SkillCategoryInfo {
   id: SkillCategory;
   title: string;
-  subtitle: string;
 }
 
 export interface SkillLevelInfo {

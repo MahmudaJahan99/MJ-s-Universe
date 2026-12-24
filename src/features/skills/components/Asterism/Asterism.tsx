@@ -1,3 +1,5 @@
+import type { KeyboardEvent } from "react";
+
 import type { Skill, SkillCategory } from "../../types/skills.types";
 import type { PositionedAsterism } from "../../utils/buildSkyMapData";
 
@@ -8,6 +10,10 @@ import styles from "./Asterism.module.css";
 interface AsterismProps {
   asterism: PositionedAsterism;
   skillsById: Record<string, Skill>;
+  selectedSkillId: string | null;
+  selectedCategoryId: SkillCategory | null;
+  onSelectSkill: (skillId: string) => void;
+  onSelectCategory: (categoryId: SkillCategory) => void;
 }
 
 const categoryLabels: Record<SkillCategory, string> = {
@@ -18,23 +24,53 @@ const categoryLabels: Record<SkillCategory, string> = {
   tools: "TOOLS & PLATFORMS",
 };
 
-const Asterism = ({ asterism, skillsById }: AsterismProps) => {
+const Asterism = ({
+  asterism,
+  skillsById,
+  selectedSkillId,
+  selectedCategoryId,
+  onSelectSkill,
+  onSelectCategory,
+}: AsterismProps) => {
+  if (asterism.stars.length === 0) return null;
+
   // Find the boundaries of this constellation's star pattern.
   const starXPositions = asterism.stars.map((star) => star.x);
   const starYPositions = asterism.stars.map((star) => star.y);
 
-  if (asterism.stars.length === 0) return null;
-
   const minX = Math.min(...starXPositions);
   const maxX = Math.max(...starXPositions);
   const minY = Math.min(...starYPositions);
+  const maxY = Math.max(...starYPositions);
 
   // Center the label above the star pattern.
   const labelX = (minX + maxX) / 2;
   const labelY = minY - 42;
 
+  const handleKeyDown = (event: KeyboardEvent<SVGRectElement>) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      onSelectCategory(asterism.id);
+    }
+  };
+
   return (
     <g className={styles.asterism}>
+      {/* Clickable area behind the label, lines and stars */}
+      <rect
+        className={styles.hitArea}
+        x={minX - 24}
+        y={labelY - 14}
+        width={maxX - minX + 48}
+        height={maxY - labelY + 38}
+        role="button"
+        tabIndex={0}
+        aria-label={`${categoryLabels[asterism.id]}, ${asterism.name}`}
+        aria-pressed={selectedCategoryId === asterism.id}
+        onClick={() => onSelectCategory(asterism.id)}
+        onKeyDown={handleKeyDown}
+      />
+
       <g className={styles.identity}>
         <text
           className={styles.category}
@@ -52,15 +88,6 @@ const Asterism = ({ asterism, skillsById }: AsterismProps) => {
           textAnchor="middle"
         >
           {asterism.name}
-        </text>
-
-        <text
-          className={styles.subtitle}
-          x={labelX}
-          y={labelY + 31}
-          textAnchor="middle"
-        >
-          {asterism.subtitle}
         </text>
       </g>
 
@@ -82,7 +109,15 @@ const Asterism = ({ asterism, skillsById }: AsterismProps) => {
 
           if (!skill) return null;
 
-          return <SkillStar key={star.id} star={star} skill={skill} />;
+          return (
+            <SkillStar
+              key={star.id}
+              star={star}
+              skill={skill}
+              isSelected={selectedSkillId === skill.id}
+              onSelect={onSelectSkill}
+            />
+          );
         })}
       </g>
     </g>

@@ -93,6 +93,7 @@ const SkyMap = () => {
             Five astronomical star patterns representing programming languages,
             frontend development, backend technologies, AI-assisted workflow,
             and development tools. Select a constellation or individual star to
+            view its details.
           </desc>
 
           {positionedAsterisms.map((asterism) => (

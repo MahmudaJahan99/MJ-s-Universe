@@ -29,7 +29,6 @@ export interface AsterismDefinition {
   id: SkillCategory;
   name: string;
   parentConstellation: string;
-  subtitle: string;
 
   stars: AstronomicalStar[];
   connections: StarConnection[];

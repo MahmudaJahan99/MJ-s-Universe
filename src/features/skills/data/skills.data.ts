@@ -9,27 +9,22 @@ export const skillCategories: SkillCategoryInfo[] = [
   {
     id: "languages",
     title: "Programming Languages",
-    subtitle: "The languages behind my code.",
   },
   {
     id: "frontend",
     title: "Frontend Development",
-    subtitle: "Building interactive user experiences.",
   },
   {
     id: "backend",
     title: "Backend & Databases",
-    subtitle: "Working with data and backend technologies.",
   },
   {
     id: "ai-workflow",
     title: "AI-Assisted Workflow",
-    subtitle: "AI tools that support my development process.",
   },
   {
     id: "tools",
     title: "Tools & Platforms",
-    subtitle: "Tools I use throughout development.",
   },
 ];
 

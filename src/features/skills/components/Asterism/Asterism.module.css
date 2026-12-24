@@ -24,14 +24,6 @@
     letter-spacing: 0.2px;
 }
 
-.subtitle {
-    fill: var(--color-slate, #84918e);
-    font-family: var(--font-body, sans-serif);
-    font-size: 8px;
-    font-weight: 400;
-    letter-spacing: 0.15px;
-}
-
 /* Constellation connections */
 
 .connections line {
@@ -45,4 +37,19 @@
 
 .stars {
     overflow: visible;
+}
+
+.hitArea {
+    fill: transparent;
+    cursor: pointer;
+    outline: none;
+}
+
+.hitArea:focus-visible {
+    stroke: var(--color-champagne);
+    stroke-width: 1;
+}
+
+.connections {
+    pointer-events: none;
 }
