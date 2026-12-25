@@ -10,7 +10,7 @@ const DURATION = 0.7;
 const STAGGER = 0.1;
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-/** Transform that makes an element resting at `resting` appear at `box`. */
+// Calculates the translation and scale needed to move an element from its resting position to a target position
 const getOffset = (box: ScreenRect, resting: ScreenRect) => ({
   x: box.left + box.width / 2 - (resting.left + resting.width / 2),
   y: box.top + box.height / 2 - (resting.top + resting.height / 2),
@@ -19,9 +19,7 @@ const getOffset = (box: ScreenRect, resting: ScreenRect) => ({
 
 interface ConstellationModalProps {
   label: string;
-  /** Where the constellation was on the sky map when it was clicked. */
   origin: ScreenRect;
-  /** Measures that position again, in case the window was resized. */
   getOrigin: () => ScreenRect | null;
   constellation: ReactNode;
   details: ReactNode;
@@ -38,21 +36,33 @@ const ConstellationModal = ({
 }: ConstellationModalProps) => {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const figureRef = useRef<HTMLDivElement>(null);
+
+  // Stores the active animation controls so they can be stopped or replaced when needed
   const controlsRef = useRef<ReturnType<typeof animate> | null>(null);
+
+  // Detects whether the user prefers reduced motion
   const reduceMotion = useReducedMotion();
+
+  // Tracks whether the modal is currently closing to prevent repeated close requests
   const [isClosing, setIsClosing] = useState(false);
 
+  // Opens the modal and animates the constellation from its original position
   useLayoutEffect(() => {
     const dialog = dialogRef.current;
     const figure = figureRef.current;
+
     if (!dialog || !figure) return;
 
+    // Opens the native dialog as a modal
     dialog.showModal();
 
     if (!reduceMotion) {
+      // Calculates the initial position and scale relative to the modal's resting position
       const { x, y, scale } = getOffset(origin, figure.getBoundingClientRect());
 
+      // Places the constellation at its original position before starting the entrance animation
       figure.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
+
       controlsRef.current = animate(
         figure,
         { x: [x, 0], y: [y, 0], scale: [scale, 1] },
@@ -61,43 +71,53 @@ const ConstellationModal = ({
     }
 
     return () => {
+      // Stops any ongoing animation and resets the figure before closing the dialog
       controlsRef.current?.stop();
       figure.style.transform = "";
       dialog.close();
     };
   }, [origin, reduceMotion]);
 
-  // Every way of closing goes through here. State is only cleared
-  // (which unmounts the modal) after the exit animation finishes.
+  // Handles all modal closing requests and waits for the exit animation before unmounting
   const requestClose = async () => {
     if (isClosing) return;
+
     setIsClosing(true);
 
     const dialog = dialogRef.current;
     const figure = figureRef.current;
     const destination = getOrigin();
 
+    // Closes immediately if the required elements or original position are unavailable
     if (!dialog || !figure || !destination) {
       onClose();
       return;
     }
 
+    // Uses a simple fade-out when reduced motion is preferred
     if (reduceMotion) {
       await animate(dialog, { opacity: 0 }, { duration: 0.2 });
       onClose();
       return;
     }
 
-    // Back may be pressed mid-opening, so start from where it is now.
+    // Gets the constellation's current position in case the opening animation is still running
     const current = figure.getBoundingClientRect();
+
+    // Stops the opening animation before calculating the closing animation
     controlsRef.current?.stop();
+
+    // Resets the transform to measure the figure's original resting position
     figure.style.transform = "none";
     const resting = figure.getBoundingClientRect();
 
+    // Calculates the starting and destination positions for the closing animation
     const from = getOffset(current, resting);
     const to = getOffset(destination, resting);
 
+    // Places the constellation at its current visual position before animating it back
     figure.style.transform = `translate(${from.x}px, ${from.y}px) scale(${from.scale})`;
+
     controlsRef.current = animate(
       figure,
       {
@@ -108,6 +128,7 @@ const ConstellationModal = ({
       { duration: DURATION, delay: STAGGER, ease: EASE },
     );
 
+    // Unmounts the modal after the closing animation finishes
     await controlsRef.current;
     onClose();
   };
@@ -117,16 +138,17 @@ const ConstellationModal = ({
       ref={dialogRef}
       className={styles.modal}
       aria-label={label}
-      // Escape
+      // Prevents the browser's default Escape behavior so the exit animation can run
       onCancel={(event) => {
         event.preventDefault();
         void requestClose();
       }}
-      // Safety net: some browsers force-close on a repeated Escape.
+      // Handles unexpected dialog closures as a fallback
       onClose={(event) => {
         if (!event.currentTarget.open) onClose();
       }}
     >
+      {/* Modal backdrop with a fade-in and fade-out transition */}
       <motion.div
         className={styles.backdrop}
         aria-hidden="true"
@@ -135,7 +157,7 @@ const ConstellationModal = ({
         transition={{ duration: DURATION, delay: isClosing ? STAGGER : 0 }}
       />
 
-      {/* First focusable element, so it receives focus on open */}
+      {/* First focusable element, so it receives focus when the modal open */}
       <motion.button
         type="button"
         className={styles.backButton}
@@ -146,6 +168,7 @@ const ConstellationModal = ({
         <span aria-hidden="true">←</span> Back
       </motion.button>
 
+      {/* Prevents further interaction with the modal content while it is closing */}
       <div className={styles.layout} inert={isClosing}>
         <div className={styles.constellation}>
           <div
@@ -157,7 +180,7 @@ const ConstellationModal = ({
           </div>
         </div>
 
-        {/* Reverse order: the card leaves first, then the constellation */}
+        {/* Animates the details card in and out, leaving before the constellation */}
         <motion.div
           className={styles.details}
           initial={reduceMotion ? { opacity: 0 } : { x: "100%" }}

@@ -3,7 +3,7 @@
   min-width: 0;
 }
 
-/* Map hint */
+/* Displays a hint when the map becomes horizontally scrollable */
 .mapHint {
   display: none;
   align-items: center;
@@ -39,7 +39,6 @@
   height: auto;
   overflow: visible;
 }
-
 
 /* ==================== RESPONSIVE ==================== */
 @media (max-width: 900px) {

@@ -13,6 +13,7 @@ const StarTooltip = ({ star, skill }: StarTooltipProps) => {
   const width = Math.max(skill.name.length * 7 + 24, 92);
 
   return (
+    // Positions the tooltip above the associated star
     <g transform={`translate(${star.x} ${star.y - 24})`} aria-hidden="true">
       <g className={styles.tooltip}>
         <rect
@@ -23,6 +24,7 @@ const StarTooltip = ({ star, skill }: StarTooltipProps) => {
           height={36}
           rx={6}
         />
+        {/* Skill name and proficiency level */}
         <text className={styles.name} y={-20} textAnchor="middle">
           {skill.name}
         </text>

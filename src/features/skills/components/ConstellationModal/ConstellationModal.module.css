@@ -1,3 +1,4 @@
+/* Main modal container covering the entire viewport */
 .modal {
     width: 100%;
     height: 100dvh;
@@ -9,25 +10,21 @@
     overflow: hidden;
     overscroll-behavior: contain;
 
+    /* Cosmic background with a subtle teal glow and nebula gradient */
     color: var(--color-text-primary);
-    background:
-        radial-gradient(ellipse at 20% 50%,
-            color-mix(in srgb, var(--color-deep-teal) 70%, transparent),
-            transparent 60%),
-        linear-gradient(135deg,
-            var(--color-void) 45%,
-            color-mix(in srgb, var(--color-nebula) 30%, var(--color-void)));
+    background: transparent;
 }
 
 .modal::backdrop {
     background: transparent;
 }
 
-/* Stop the page behind the modal from scrolling */
+/* Prevents the page behind the modal from scrolling */
 :global(html):has(.modal[open]) {
     overflow: hidden;
 }
 
+/* Animated background layer covering the entire modal */
 .backdrop {
     position: absolute;
     inset: 0;
@@ -40,16 +37,69 @@
             color-mix(in srgb, var(--color-nebula) 30%, var(--color-void)));
 }
 
+/* Back button positioned above the modal content */
+.backButton {
+    position: absolute;
+
+    top: clamp(1rem, 4vw, 3rem);
+    left: clamp(1rem, 4vw, 3rem);
+    z-index: var(--z-content);
+
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+
+    padding: var(--space-2) var(--space-4);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+
+    background: var(--color-void);
+    color: var(--color-text-primary);
+
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+
+    white-space: nowrap;
+    cursor: pointer;
+
+    transition:
+        background var(--duration-fast) var(--ease-standard),
+        border-color var(--duration-fast) var(--ease-standard),
+        color var(--duration-fast) var(--ease-standard);
+}
+
+.backButton:hover {
+    background-color: var(--color-graphite);
+    border-color: var(--color-champagne);
+    color: var(--color-champagne);
+}
+
+.backButton:active {
+    transform: scale(0.97);
+}
+
+.backButton:focus-visible {
+    outline: 2px solid var(--color-champagne);
+    outline-offset: 5px;
+}
+
+/* Main layout containing the constellation and its details panel */
 .layout {
     position: relative;
     display: grid;
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-    /* 40% / 60% */
+
     height: 100%;
     overflow: hidden auto;
     overscroll-behavior: contain;
 }
 
+/* Centers the constellation and details within their respective sections */
 .constellation,
 .details {
     display: flex;
@@ -58,43 +108,20 @@
     padding: var(--space-5);
 }
 
+/* Container for the constellation's animated figure */
 .figure {
     max-width: 100%;
 }
 
-.figure svg {
+/* Makes the constellation SVG responsive while preserving its aspect ratio */
+.figure>svg {
     display: block;
     width: 100%;
     height: auto;
     overflow: visible;
 }
 
-/* Append to the end of ConstellationModal.module.css */
-.backButton {
-    position: absolute;
-    top: var(--space-4);
-    left: var(--space-4);
-    z-index: 1;
-
-    padding: var(--space-2) var(--space-4);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-full);
-    background: var(--color-void);
-    color: var(--color-text-primary);
-    font-family: var(--font-mono);
-    font-size: var(--font-size-xs);
-    cursor: pointer;
-}
-
-.backButton:hover {
-    border-color: var(--color-champagne);
-}
-
-.backButton:focus-visible {
-    outline: 2px solid var(--color-champagne);
-    outline-offset: 3px;
-}
-
+/* ==================== RESPONSIVE ==================== */
 @media (max-width: 900px) {
     .layout {
         grid-template-columns: minmax(0, 1fr);

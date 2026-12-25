@@ -31,10 +31,12 @@ const SkyMap = () => {
   const [selection, setSelection] = useState<Selection | null>(null);
   const mapRef = useRef<SVGSVGElement>(null);
 
+  // Derives the currently selected category and skill
   const selectedSkillId = selection?.skillId ?? null;
   const selectedCategoryId = selection?.categoryId ?? null;
   const selectedSkill = selectedSkillId ? skillsById[selectedSkillId] : null;
 
+  // Selected constellation and its associated skills
   const selectedAsterism = positionedAsterisms.find(
     (asterism) => asterism.id === selectedCategoryId,
   );
@@ -43,10 +45,12 @@ const SkyMap = () => {
     (skill) => skill.category === selectedCategoryId,
   );
 
+  // Calculates the viewBox to display the selected constellation
   const viewBox = selectedAsterism
     ? getAsterismViewBox(selectedAsterism)
     : null;
 
+  // Measures a constellation's position on the original sky map
   const measureAsterism = (categoryId: SkillCategory) => {
     const asterism = positionedAsterisms.find((item) => item.id === categoryId);
     const svg = mapRef.current;
@@ -55,6 +59,7 @@ const SkyMap = () => {
     return getScreenRect(svg, getAsterismViewBox(asterism));
   };
 
+  // Opens a constellation or updates the selected skill
   const select = (categoryId: SkillCategory, skillId: string | null) => {
     // Already open: change the highlighted skill, keep the origin.
     if (selection) {
@@ -68,10 +73,12 @@ const SkyMap = () => {
     setSelection({ categoryId, skillId, origin });
   };
 
+  // Opens a constellation without selecting a skill
   const handleSelectCategory = (categoryId: SkillCategory) => {
     select(categoryId, null);
   };
 
+  // Selects a skill and opens its category if needed
   const handleSelectSkill = (skillId: string) => {
     const skill = skillsById[skillId];
     if (!skill) return;
@@ -79,6 +86,7 @@ const SkyMap = () => {
     select(skill.category, skillId);
   };
 
+  // Closes the constellation modal
   const handleClearSelection = () => setSelection(null);
 
   // Shared by the overview map and the modal
@@ -98,7 +106,7 @@ const SkyMap = () => {
         Explore the sky map
       </p>
 
-      {/* Map container */}
+      {/* Scrollable overview map */}
       <div
         className={styles.mapContainer}
         role="region"
@@ -122,6 +130,7 @@ const SkyMap = () => {
             view its details.
           </desc>
 
+          {/* Hides the selected constellation from the overview map */}
           {positionedAsterisms.map((asterism) => (
             <g
               key={asterism.id}
@@ -133,6 +142,7 @@ const SkyMap = () => {
         </svg>
       </div>
 
+      {/* Selected constellation and its details */}
       {selection && selectedAsterism && viewBox && (
         <ConstellationModal
           label={`${selectedAsterism.name} details`}

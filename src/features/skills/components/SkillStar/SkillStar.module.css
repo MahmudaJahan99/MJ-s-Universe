@@ -69,7 +69,7 @@
     stroke-width: 0.9;
 }
 
-/* Hover */
+/* Star hover effects */
 .star:hover .glow {
     opacity: 0.5;
 }
@@ -79,7 +79,7 @@
     stroke-width: 1.8;
 }
 
-/* Keyboard focus */
+/* Keyboard focus effects */
 .star:focus-visible .starBody {
     stroke: var(--color-champagne);
     stroke-width: 2.5;
@@ -95,17 +95,8 @@
 }
 
 .selected .starBody {
-    /* fill: var(--color-nebula); */
     stroke: var(--color-champagne);
     stroke-width: 2;
-}
-
-.selected svg {
-    color: var(--color-text-primary);
-}
-
-.selected .fallback {
-    fill: var(--color-starlight);
 }
 
 @media (prefers-reduced-motion: reduce) {

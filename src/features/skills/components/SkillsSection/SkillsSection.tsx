@@ -2,6 +2,7 @@ import SkyMap from "../SkyMap/SkyMap";
 
 import styles from "./SkillsSection.module.css";
 
+// Decorative background stars
 const backgroundStars = [
   { x: 8, y: 18, size: 1.5, color: "#E9E3D7", duration: 4, delay: 0 },
   { x: 17, y: 72, size: 2, color: "#B8A9C9", duration: 5.5, delay: 2.1 },
@@ -24,6 +25,7 @@ const SkillsSection = () => {
       className={styles.skills}
       aria-labelledby="skills-title"
     >
+      {/* Decorative background stars with positions and animations */}
       <div className={styles.starField} aria-hidden="true">
         {backgroundStars.map((star) => (
           <span
@@ -47,7 +49,7 @@ const SkillsSection = () => {
           FUNDAMENTAL SKILLS OF MY UNIVERSE
         </h2>
 
-        {/* Star field */}
+        {/* Interactive sky map */}
         <SkyMap />
       </div>
     </section>

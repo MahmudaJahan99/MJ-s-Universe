@@ -1,8 +1,10 @@
+/* Tooltip container */
 .tooltip {
     pointer-events: none;
     animation: appear var(--duration-fast) var(--ease-standard);
 }
 
+/* Tooltip background and border */
 .box {
     fill: var(--color-void);
     fill-opacity: 0.94;
@@ -10,6 +12,7 @@
     stroke-opacity: 0.6;
 }
 
+/* Skill name */
 .name {
     fill: var(--color-starlight);
     font-family: var(--font-display);
@@ -17,6 +20,7 @@
     font-size: 13px;
 }
 
+/* Proficiency level */
 .level {
     fill: var(--color-champagne);
     font-family: var(--font-mono);
@@ -32,6 +36,7 @@
     }
 }
 
+/* ==================== REDUCED MOTION ==================== */
 @media (prefers-reduced-motion: reduce) {
     .tooltip {
         animation: none;

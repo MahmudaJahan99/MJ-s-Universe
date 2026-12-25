@@ -15,6 +15,7 @@ interface SkillStarProps {
   onHighlightChange: (isHighlighted: boolean) => void;
 }
 
+// Fallback labels for skills without an icon
 const fallbackMarks: Record<string, string> = {
   sql: "SQL",
   grok: "G",
@@ -25,24 +26,30 @@ const SkillStar = ({
   star,
   skill,
   isSelected,
+  onSelect,
   onHighlightChange,
 }: SkillStarProps) => {
+  // Skill icon
   const icon = skillIconMap[skill.icon as keyof typeof skillIconMap];
 
+  // Fallback label if no icon is available
   const fallback =
     fallbackMarks[skill.id] ?? skill.name.slice(0, 2).toUpperCase();
 
+  // Maps proficiency levels to their corresponding styles
   const levelClass = {
     core: styles.core,
     comfortable: styles.comfortable,
     familiar: styles.familiar,
   }[skill.level];
 
+  // Selects the skill and clears its highlight
   const select = () => {
     onHighlightChange(false);
-    select();
+    onSelect(skill.id);
   };
 
+  // Handles keyboard selection
   const handleKeyDown = (event: KeyboardEvent<SVGGElement>) => {
     if (event.key === "Enter") {
       event.preventDefault();
@@ -82,10 +89,11 @@ const SkillStar = ({
       }}
       onBlur={() => onHighlightChange(false)}
     >
+      {/* Star glow */}
       <circle className={styles.glow} r="21" />
       <circle className={styles.starBody} r="15" />
 
-      {/* Icon */}
+      {/* Skill icon */}
       {icon ? (
         <svg
           x="-7"

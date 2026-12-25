@@ -6,7 +6,7 @@
   padding: var(--page-gutter);
 }
 
-/* Atmospheric nebula */
+/* Animated nebula */
 .skills::before {
   content: "";
   position: absolute;
@@ -15,11 +15,11 @@
   pointer-events: none;
 
   background:
-  linear-gradient(to bottom,
-            rgba(8, 11, 14, 0.35),
-            rgba(8, 11, 14, 0.55) 50%,
-            rgba(8, 11, 14, 0.7)),
-   url("/images/skills_nebula.jpeg") center / cover no-repeat;
+    linear-gradient(to bottom,
+      rgba(8, 11, 14, 0.35),
+      rgba(8, 11, 14, 0.55) 50%,
+      rgba(8, 11, 14, 0.7)),
+    url("/images/skills_nebula.jpeg") center / cover no-repeat;
 
   animation: nebulaDrift 20s ease-in-out infinite alternate;
 }
@@ -34,7 +34,8 @@
   }
 }
 
-.skills > .starField {
+/* Decorative stars */
+.starField {
   position: absolute;
   inset: 0;
   z-index: -1;
@@ -49,11 +50,9 @@
 }
 
 @keyframes twinkle {
-  50% { opacity: 0.2; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .backgroundStar { animation: none; }
+  50% {
+    opacity: 0.5;
+  }
 }
 
 .container {
@@ -63,7 +62,6 @@
 }
 
 /* Keep actual content above background layers */
-.container,
 .skills>* {
   position: relative;
   z-index: var(--z-background);
@@ -85,7 +83,10 @@
 
 /* ==================== REDUCED MOTION ==================== */
 @media (prefers-reduced-motion: reduce) {
-  .skills::before {
+
+  .skills::before,
+  .backgroundStar {
     animation: none;
   }
+
 }

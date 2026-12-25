@@ -19,6 +19,7 @@ interface AsterismProps {
   onSelectCategory: (categoryId: SkillCategory) => void;
 }
 
+// Maps each skill category ID to its display label
 const categoryLabels: Record<SkillCategory, string> = {
   languages: "PROGRAMMING LANGUAGES",
   frontend: "FRONTEND DEVELOPMENT",
@@ -35,26 +36,32 @@ const Asterism = ({
   onSelectSkill,
   onSelectCategory,
 }: AsterismProps) => {
+  // Tracks the currently hovered or focused star to display its tooltip
   const [highlightedId, setHighlightedId] = useState<string | null>(null);
+
+  // Finds the highlighted star within the current asterism
   const highlightedStar = asterism.stars.find(
     (star) => star.id === highlightedId,
   );
 
+  // Skip rendering if the asterism has no stars
   if (asterism.stars.length === 0) return null;
 
-  // Find the boundaries of this constellation's star pattern.
+  // Extract all horizontal and vertical star coordinates to calculate the asterism's boundaries
   const starXPositions = asterism.stars.map((star) => star.x);
   const starYPositions = asterism.stars.map((star) => star.y);
 
+  // Determine the minimum and maximum coordinates of the star pattern
   const minX = Math.min(...starXPositions);
   const maxX = Math.max(...starXPositions);
   const minY = Math.min(...starYPositions);
   const maxY = Math.max(...starYPositions);
 
-  // Center the label above the star pattern.
+  // Position the category label above the center of the star pattern
   const labelX = (minX + maxX) / 2;
   const labelY = minY - 42;
 
+  // Allows the category's clickable area to be activated using 'Enter' or 'Space'
   const handleKeyDown = (event: KeyboardEvent<SVGRectElement>) => {
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
@@ -79,6 +86,7 @@ const Asterism = ({
         onKeyDown={handleKeyDown}
       />
 
+      {/* Category's label and name */}
       <g className={styles.identity}>
         <text
           className={styles.category}
@@ -94,6 +102,7 @@ const Asterism = ({
         </text>
       </g>
 
+      {/* Connecting lines between the stars in the asterism */}
       <g className={styles.connections}>
         {asterism.connections.map((connection) => (
           <line
@@ -106,6 +115,7 @@ const Asterism = ({
         ))}
       </g>
 
+      {/* Renders individual skill stars and their associated tooltip */}
       <g className={styles.stars}>
         {asterism.stars.map((star) => {
           const skill = skillsById[star.skillId];
@@ -124,6 +134,7 @@ const Asterism = ({
           );
         })}
 
+        {/* Displays a tooltip for the currently highlighted star */}
         {highlightedStar && skillsById[highlightedStar.skillId] && (
           <StarTooltip
             star={highlightedStar}

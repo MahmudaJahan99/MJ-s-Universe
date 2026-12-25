@@ -12,6 +12,7 @@ interface SkillDetailsProps {
   onSelectSkill: (skillId: string) => void;
 }
 
+// Maps each skill category ID to its display name
 const categoryNames: Record<SkillCategory, string> = {
   languages: "Programming Languages",
   frontend: "Frontend Development",
@@ -20,19 +21,25 @@ const categoryNames: Record<SkillCategory, string> = {
   tools: "Tools & Platforms",
 };
 
+// Short description of each skill category
 const categoryDescriptions: Record<SkillCategory, string> = {
   languages:
-    "The programming languages that form the foundation of my development work.",
+    "The programming languages that shape how I think, solve problems, and bring ideas to life through code. They form the foundation of my development journey.",
+
   frontend:
-    "The technologies I use to build responsive, interactive, and engaging user interfaces.",
+    "The technologies and frameworks I use to transform ideas and designs into responsive, interactive, and engaging user experiences, with a focus on usability and visual detail.",
+
   backend:
-    "The databases and backend technologies I am exploring to build more complete applications.",
+    "The technologies and databases I use to explore application logic, data management, and server-side development, expanding my understanding of how complete applications work.",
+
   "ai-workflow":
-    "AI-powered tools that support my research, problem-solving, and development workflow.",
+    "AI-powered tools that complement my development process, helping me explore ideas, research solutions, streamline repetitive tasks, and approach technical challenges more efficiently.",
+
   tools:
-    "The development, design, and deployment tools I use throughout the product-building process.",
+    "The development, design, and deployment tools that support my workflow, from writing and managing code to building, testing, and bringing projects to life.",
 };
 
+// Retrieves the proficiency level associated with a skill
 const getLevel = (skill: Skill) =>
   skillLevels.find((level) => level.id === skill.level);
 
@@ -42,6 +49,7 @@ const SkillDetails = ({
   selectedSkill,
   onSelectSkill,
 }: SkillDetailsProps) => {
+  // Finds the star associated with the currently selected skill
   const selectedStar = asterism.stars.find(
     (star) => star.skillId === selectedSkill?.id,
   );
@@ -49,28 +57,32 @@ const SkillDetails = ({
   return (
     <div className={styles.skillDetails}>
       <div className={styles.detailsLayout}>
+        {/* Constellation's name */}
         <div className={styles.constellationLabel}>
           <span>{asterism.name}</span>
         </div>
 
         <div className={styles.detailsMain}>
-          <div className={styles.detailsHeader}>
-            <h3 className={styles.detailsSubtitle}>
-              {categoryNames[asterism.id]}
-            </h3>
-          </div>
+          {/* Category's heading */}
+          <h3 className={styles.detailsHeader}>{categoryNames[asterism.id]}</h3>
 
+          {/* Provides an overview of the selected skill category */}
           <p className={styles.overview}>{categoryDescriptions[asterism.id]}</p>
 
-          {/* Only this region is announced when the selection changes */}
+          {/* Only this region is announced when the selected skill changes */}
           <div className={styles.selectedPanel} aria-live="polite">
             {selectedSkill ? (
               <>
+                {/* Information about the currently selected skill */}
                 <h4 className={styles.selectedName}>{selectedSkill.name}</h4>
                 <p>{getLevel(selectedSkill)?.description}</p>
+
+                {/* Displays additional details when a skill description is available */}
                 {selectedSkill.description && (
                   <p>{selectedSkill.description}</p>
                 )}
+
+                {/* Astronomical information about the associated star */}
                 {selectedStar && (
                   <p className={styles.starFacts}>
                     Star: {selectedStar.name} ({selectedStar.designation}),
@@ -83,6 +95,7 @@ const SkillDetails = ({
             )}
           </div>
 
+          {/* Lists all skills belonging to the selected category */}
           <ul className={styles.skillList}>
             {categorySkills.map((skill) => (
               <li key={skill.id}>
@@ -93,19 +106,13 @@ const SkillDetails = ({
                   onClick={() => onSelectSkill(skill.id)}
                 >
                   <span>{skill.name}</span>
+
+                  {/* Displays the proficiency level associated with each skill */}
                   <span className={styles.level}>{getLevel(skill)?.title}</span>
                 </button>
               </li>
             ))}
           </ul>
-
-          <p className={styles.source}>
-            Star data:{" "}
-            <a href={asterism.source.url} target="_blank" rel="noreferrer">
-              {asterism.source.name}
-            </a>
-            {asterism.source.license && `, ${asterism.source.license}`}
-          </p>
         </div>
       </div>
     </div>

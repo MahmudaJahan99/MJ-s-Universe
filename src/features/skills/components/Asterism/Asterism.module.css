@@ -1,44 +1,9 @@
+/* Main SVG group representing an individual skill category */
 .asterism {
     overflow: visible;
 }
 
-/* Constellation identity */
-
-.identity {
-    pointer-events: none;
-}
-
-.category {
-    fill: var(--color-champagne, #d6b987);
-    font-family: var(--font-mono, monospace);
-    font-size: 8px;
-    font-weight: 500;
-    letter-spacing: 1.6px;
-}
-
-.name {
-    fill: var(--color-starlight, #e9e3d7);
-    font-family: var(--font-display, serif);
-    font-size: 16px;
-    font-weight: 400;
-    letter-spacing: 0.2px;
-}
-
-/* Constellation connections */
-
-.connections line {
-    stroke: var(--color-slate, #84918e);
-    stroke-width: 1.1;
-    stroke-opacity: 0.48;
-    stroke-linecap: round;
-}
-
-/* Star arrangement */
-
-.stars {
-    overflow: visible;
-}
-
+/* Invisible clickable area covering the entire asterism */
 .hitArea {
     fill: transparent;
     cursor: pointer;
@@ -50,6 +15,37 @@
     stroke-width: 1;
 }
 
-.connections {
+.identity {
     pointer-events: none;
+}
+
+/* Skill category */
+.category {
+    fill: var(--color-champagne, #d6b987);
+    font-family: var(--font-mono, monospace);
+    font-size: 8px;
+    font-weight: 500;
+    letter-spacing: 1.6px;
+}
+
+/* Name of the asterism */
+.name {
+    fill: var(--color-starlight, #e9e3d7);
+    font-family: var(--font-display, serif);
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: 0.2px;
+}
+
+/* Connecting lines */
+.connections line {
+    stroke: var(--color-slate, #84918e);
+    stroke-width: 1.1;
+    stroke-opacity: 0.48;
+    stroke-linecap: round;
+}
+
+/* Container for individual skill stars and their tooltips */
+.stars {
+    overflow: visible;
 }
