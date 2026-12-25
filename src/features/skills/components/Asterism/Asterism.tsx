@@ -1,9 +1,12 @@
+import { useState } from "react";
+
 import type { KeyboardEvent } from "react";
 
 import type { Skill, SkillCategory } from "../../types/skills.types";
 import type { PositionedAsterism } from "../../utils/buildSkyMapData";
 
 import SkillStar from "../SkillStar/SkillStar";
+import StarTooltip from "../StarTooltip/StarTooltip";
 
 import styles from "./Asterism.module.css";
 
@@ -32,6 +35,11 @@ const Asterism = ({
   onSelectSkill,
   onSelectCategory,
 }: AsterismProps) => {
+  const [highlightedId, setHighlightedId] = useState<string | null>(null);
+  const highlightedStar = asterism.stars.find(
+    (star) => star.id === highlightedId,
+  );
+
   if (asterism.stars.length === 0) return null;
 
   // Find the boundaries of this constellation's star pattern.
@@ -81,12 +89,7 @@ const Asterism = ({
           {categoryLabels[asterism.id]}
         </text>
 
-        <text
-          className={styles.name}
-          x={labelX}
-          y={labelY}
-          textAnchor="middle"
-        >
+        <text className={styles.name} x={labelX} y={labelY} textAnchor="middle">
           {asterism.name}
         </text>
       </g>
@@ -116,9 +119,17 @@ const Asterism = ({
               skill={skill}
               isSelected={selectedSkillId === skill.id}
               onSelect={onSelectSkill}
+              onHighlightChange={(on) => setHighlightedId(on ? star.id : null)}
             />
           );
         })}
+
+        {highlightedStar && skillsById[highlightedStar.skillId] && (
+          <StarTooltip
+            star={highlightedStar}
+            skill={skillsById[highlightedStar.skillId]}
+          />
+        )}
       </g>
     </g>
   );

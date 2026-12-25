@@ -1,0 +1,39 @@
+.tooltip {
+    pointer-events: none;
+    animation: appear var(--duration-fast) var(--ease-standard);
+}
+
+.box {
+    fill: var(--color-void);
+    fill-opacity: 0.94;
+    stroke: var(--color-champagne);
+    stroke-opacity: 0.6;
+}
+
+.name {
+    fill: var(--color-starlight);
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 13px;
+}
+
+.level {
+    fill: var(--color-champagne);
+    font-family: var(--font-mono);
+    font-size: 7px;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tooltip {
+        animation: none;
+    }
+}

@@ -12,6 +12,7 @@ interface SkillStarProps {
   skill: Skill;
   isSelected: boolean;
   onSelect: (skillId: string) => void;
+  onHighlightChange: (isHighlighted: boolean) => void;
 }
 
 const fallbackMarks: Record<string, string> = {
@@ -20,7 +21,12 @@ const fallbackMarks: Record<string, string> = {
   antigravity: "A",
 };
 
-const SkillStar = ({ star, skill, isSelected, onSelect }: SkillStarProps) => {
+const SkillStar = ({
+  star,
+  skill,
+  isSelected,
+  onHighlightChange,
+}: SkillStarProps) => {
   const icon = skillIconMap[skill.icon as keyof typeof skillIconMap];
 
   const fallback =
@@ -32,10 +38,15 @@ const SkillStar = ({ star, skill, isSelected, onSelect }: SkillStarProps) => {
     familiar: styles.familiar,
   }[skill.level];
 
+  const select = () => {
+    onHighlightChange(false);
+    select();
+  };
+
   const handleKeyDown = (event: KeyboardEvent<SVGGElement>) => {
     if (event.key === "Enter") {
       event.preventDefault();
-      onSelect(skill.id);
+      select();
     }
 
     if (event.key === " ") {
@@ -46,7 +57,7 @@ const SkillStar = ({ star, skill, isSelected, onSelect }: SkillStarProps) => {
   const handleKeyUp = (event: KeyboardEvent<SVGGElement>) => {
     if (event.key === " ") {
       event.preventDefault();
-      onSelect(skill.id);
+      select();
     }
   };
 
@@ -60,12 +71,17 @@ const SkillStar = ({ star, skill, isSelected, onSelect }: SkillStarProps) => {
       tabIndex={0}
       aria-label={`${skill.name}, ${skill.level} proficiency`}
       aria-pressed={isSelected}
-      onClick={() => onSelect(skill.id)}
+      onClick={() => select()}
       onKeyDown={handleKeyDown}
       onKeyUp={handleKeyUp}
+      onPointerEnter={() => onHighlightChange(true)}
+      onPointerLeave={() => onHighlightChange(false)}
+      onFocus={(event) => {
+        if (event.currentTarget.matches(":focus-visible"))
+          onHighlightChange(true);
+      }}
+      onBlur={() => onHighlightChange(false)}
     >
-      <title>{skill.name}</title>
-
       <circle className={styles.glow} r="21" />
       <circle className={styles.starBody} r="15" />
 
