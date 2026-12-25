@@ -154,7 +154,6 @@ const SkyMap = () => {
               categorySkills={categorySkills}
               selectedSkill={selectedSkill}
               onSelectSkill={handleSelectSkill}
-              onClose={handleClearSelection}
             />
           }
         />
