@@ -75,7 +75,7 @@ const Asterism = ({
         <text
           className={styles.category}
           x={labelX}
-          y={labelY}
+          y={labelY + 15}
           textAnchor="middle"
         >
           {categoryLabels[asterism.id]}
@@ -84,7 +84,7 @@ const Asterism = ({
         <text
           className={styles.name}
           x={labelX}
-          y={labelY + 17}
+          y={labelY}
           textAnchor="middle"
         >
           {asterism.name}

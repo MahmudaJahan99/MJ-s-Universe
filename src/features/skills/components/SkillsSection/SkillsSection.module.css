@@ -4,39 +4,19 @@
   overflow: hidden;
 
   padding: var(--page-gutter);
-
-  background:
-    linear-gradient(180deg,
-      rgb(8 11 14 / 35%) 0%,
-      rgb(8 11 14 / 55%) 50%,
-      rgb(8 11 14 / 45%) 100%),
-
-    linear-gradient(115deg,
-      rgb(109 92 115 / 16%),
-      rgb(23 35 33 / 25%)),
-
-    url("/images/skills_nebula.jpeg");
-
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-
 }
 
 /* Atmospheric nebula */
 .skills::before {
   content: "";
   position: absolute;
-  inset: -5%;
+  inset: 0;
   z-index: -1;
   pointer-events: none;
 
-  background:
-    linear-gradient(rgb(8 11 14 / 45%),
-      rgb(8 11 14 / 50%)),
-    url("/images/skills-nebula.webp") center / cover no-repeat;
+  background: url("/images/skills-nebula.webp") center / cover no-repeat;
 
-  animation: nebulaDrift 40s ease-in-out infinite alternate;
+  animation: nebulaDrift 20s ease-in-out infinite alternate;
 }
 
 @keyframes nebulaDrift {
@@ -45,7 +25,7 @@
   }
 
   to {
-    transform: scale(1.08);
+    transform: scale(1.2);
   }
 }
 

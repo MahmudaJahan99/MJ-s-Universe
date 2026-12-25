@@ -44,7 +44,7 @@ export const buildSkyMapData = (): PositionedAsterism[] => {
     const frame = asterismFrames[asterism.id];
 
     // Calculate the SVG position of each star.
-    const projectedStars = projectAsterism(asterism.stars, frame);
+    const projectedStars = projectAsterism(asterism.stars, frame, { padding: 32 });
 
     // Preserve the original star data and add x/y coordinates.
     const positionedStars: PositionedStar[] = asterism.stars.map((star) => {

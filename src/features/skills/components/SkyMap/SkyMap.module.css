@@ -28,28 +28,6 @@
   overflow: visible;
 }
 
-.mapContainer::before {
-  content: "";
-  position: absolute;
-  inset: 8% 10%;
-  z-index: -1;
-  pointer-events: none;
-
-  background:
-    radial-gradient(ellipse at 50% 45%,
-      rgba(8, 11, 14, 0.02) 0%,
-      rgba(8, 11, 14, 0.08) 45%,
-      rgba(8, 11, 14, 0.42) 100%),
-    linear-gradient(180deg,
-      rgba(8, 11, 14, 0.35) 0%,
-      rgba(8, 11, 14, 0.05) 35%,
-      rgba(8, 11, 14, 0.18) 65%,
-      rgba(8, 11, 14, 0.55) 100%),
-    rgba(8, 11, 14, 0.08);
-
-  filter: blur(35px);
-}
-
 .mapContainer:focus-visible {
   outline: 2px solid var(--color-champagne);
   outline-offset: 5px;
