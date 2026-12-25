@@ -47,6 +47,14 @@ const SkyMap = () => {
     ? getAsterismViewBox(selectedAsterism)
     : null;
 
+  const measureAsterism = (categoryId: SkillCategory) => {
+    const asterism = positionedAsterisms.find((item) => item.id === categoryId);
+    const svg = mapRef.current;
+    if (!asterism || !svg) return null;
+
+    return getScreenRect(svg, getAsterismViewBox(asterism));
+  };
+
   const select = (categoryId: SkillCategory, skillId: string | null) => {
     // Already open: change the highlighted skill, keep the origin.
     if (selection) {
@@ -54,12 +62,7 @@ const SkyMap = () => {
       return;
     }
 
-    const asterism = positionedAsterisms.find((item) => item.id === categoryId);
-    const svg = mapRef.current;
-    if (!asterism || !svg) return;
-
-    // Measure now, while the map is still in its normal position.
-    const origin = getScreenRect(svg, getAsterismViewBox(asterism));
+    const origin = measureAsterism(categoryId);
     if (!origin) return;
 
     setSelection({ categoryId, skillId, origin });
@@ -134,6 +137,7 @@ const SkyMap = () => {
         <ConstellationModal
           label={`${selectedAsterism.name} details`}
           origin={selection.origin}
+          getOrigin={() => measureAsterism(selection.categoryId)}
           onClose={handleClearSelection}
           constellation={
             <svg

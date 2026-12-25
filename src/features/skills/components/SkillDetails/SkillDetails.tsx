@@ -10,7 +10,6 @@ interface SkillDetailsProps {
   categorySkills: Skill[];
   selectedSkill: Skill | null;
   onSelectSkill: (skillId: string) => void;
-  onClose: () => void;
 }
 
 const categoryNames: Record<SkillCategory, string> = {
@@ -42,7 +41,6 @@ const SkillDetails = ({
   categorySkills,
   selectedSkill,
   onSelectSkill,
-  onClose,
 }: SkillDetailsProps) => {
   const selectedStar = asterism.stars.find(
     (star) => star.skillId === selectedSkill?.id,
@@ -60,15 +58,6 @@ const SkillDetails = ({
             <h3 className={styles.detailsSubtitle}>
               {categoryNames[asterism.id]}
             </h3>
-
-            <button
-              className={styles.closeButton}
-              type="button"
-              onClick={onClose}
-              aria-label="Close constellation details"
-            >
-              ×
-            </button>
           </div>
 
           <p className={styles.overview}>{categoryDescriptions[asterism.id]}</p>

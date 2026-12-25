@@ -6,7 +6,7 @@
     margin: 0;
     padding: 0;
     border: 0;
-     overflow: hidden;
+    overflow: hidden;
     overscroll-behavior: contain;
 
     color: var(--color-text-primary);
@@ -20,7 +20,7 @@
 }
 
 .modal::backdrop {
-  background: transparent;
+    background: transparent;
 }
 
 /* Stop the page behind the modal from scrolling */
@@ -29,24 +29,25 @@
 }
 
 .backdrop {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse at 20% 50%,
-      color-mix(in srgb, var(--color-deep-teal) 70%, transparent),
-      transparent 60%),
-    linear-gradient(135deg,
-      var(--color-void) 45%,
-      color-mix(in srgb, var(--color-nebula) 30%, var(--color-void)));
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 20% 50%,
+            color-mix(in srgb, var(--color-deep-teal) 70%, transparent),
+            transparent 60%),
+        linear-gradient(135deg,
+            var(--color-void) 45%,
+            color-mix(in srgb, var(--color-nebula) 30%, var(--color-void)));
 }
 
 .layout {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); /* 40% / 60% */
-  height: 100%;
-  overflow: hidden auto;
-  overscroll-behavior: contain;
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    /* 40% / 60% */
+    height: 100%;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
 }
 
 .constellation,
@@ -58,19 +59,49 @@
 }
 
 .figure {
-  max-width: 100%;
+    max-width: 100%;
 }
 
 .figure svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+/* Append to the end of ConstellationModal.module.css */
+.backButton {
+    position: absolute;
+    top: var(--space-4);
+    left: var(--space-4);
+    z-index: 1;
+
+    padding: var(--space-2) var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    background: var(--color-void);
+    color: var(--color-text-primary);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    cursor: pointer;
+}
+
+.backButton:hover {
+    border-color: var(--color-champagne);
+}
+
+.backButton:focus-visible {
+    outline: 2px solid var(--color-champagne);
+    outline-offset: 3px;
 }
 
 @media (max-width: 900px) {
     .layout {
         grid-template-columns: minmax(0, 1fr);
         align-content: start;
+    }
+
+    .constellation {
+        padding-top: 72px;
     }
 }

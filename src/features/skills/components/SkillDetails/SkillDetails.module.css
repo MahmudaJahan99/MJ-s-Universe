@@ -85,45 +85,6 @@
     border-bottom: 2px solid var(--color-border);
 }
 
-/* Close button */
-.closeButton {
-    display: grid;
-    flex: 0 0 auto;
-    place-items: center;
-
-    width: 24px;
-    height: 24px;
-    padding: 0;
-
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-full);
-
-    background: transparent;
-    color: var(--color-text-secondary);
-
-    font-family: var(--font-body);
-    font-size: clamp(0.8125rem, 1.2vw, 1.125rem);
-    font-weight: var(--font-weight-regular);
-
-
-    cursor: pointer;
-
-    transition:
-        color var(--duration-fast) var(--ease-standard),
-        border-color var(--duration-fast) var(--ease-standard);
-}
-
-.closeButton:hover,
-.closeButton:focus-visible {
-    color: var(--color-champagne);
-    border-color: var(--color-champagne);
-}
-
-.closeButton:focus-visible {
-    outline: 2px solid var(--color-champagne);
-    outline-offset: 5px;
-}
-
 /* ==================== INFORMATION ROWS ==================== */
 .detailsRows {
     display: flex;
@@ -261,12 +222,5 @@
     .detailRow {
         grid-template-columns: 1fr;
         gap: var(--space-1);
-    }
-}
-
-/* ==================== REDUCED MOTION ==================== */
-@media (prefers-reduced-motion: reduce) {
-    .closeButton {
-        transition: none;
     }
 }
