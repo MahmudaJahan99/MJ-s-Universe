@@ -14,7 +14,12 @@
   z-index: -1;
   pointer-events: none;
 
-  background: url("/images/skills-nebula.webp") center / cover no-repeat;
+  background:
+  linear-gradient(to bottom,
+            rgba(8, 11, 14, 0.35),
+            rgba(8, 11, 14, 0.55) 50%,
+            rgba(8, 11, 14, 0.7)),
+   url("/images/skills_nebula.jpeg") center / cover no-repeat;
 
   animation: nebulaDrift 20s ease-in-out infinite alternate;
 }
@@ -29,29 +34,26 @@
   }
 }
 
-/* Star field */
-.skills::after {
-  content: "";
+.skills > .starField {
   position: absolute;
   inset: 0;
-  z-index: var(--z-base);
+  z-index: -1;
   pointer-events: none;
+}
 
-  background-image:
-    radial-gradient(1.5px 1.5px at 8% 18%, #E9E3D7 50%, transparent 100%),
-    radial-gradient(2px 2px at 17% 72%, #B8A9C9 50%, transparent 100%),
-    radial-gradient(1px 1px at 28% 28%, #E9E3D7 50%, transparent 100%),
-    radial-gradient(2px 2px at 39% 84%, #D6B987 50%, transparent 100%),
-    radial-gradient(1.5px 1.5px at 48% 15%, #E9E3D7 50%, transparent 100%),
-    radial-gradient(2px 2px at 59% 68%, #B8A9C9 50%, transparent 100%),
-    radial-gradient(1px 1px at 69% 23%, #E9E3D7 50%, transparent 100%),
-    radial-gradient(2px 2px at 81% 82%, #D6B987 50%, transparent 100%),
-    radial-gradient(1.5px 1.5px at 92% 38%, #E9E3D7 50%, transparent 100%),
-    radial-gradient(1px 1px at 13% 48%, #E9E3D7 50%, transparent 100%),
-    radial-gradient(1px 1px at 74% 52%, #E9E3D7 50%, transparent 100%),
-    radial-gradient(1.5px 1.5px at 55% 92%, #B8A9C9 50%, transparent 100%);
+.backgroundStar {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.7;
+  animation: twinkle ease-in-out infinite;
+}
 
-  opacity: 0.65;
+@keyframes twinkle {
+  50% { opacity: 0.2; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backgroundStar { animation: none; }
 }
 
 .container {
