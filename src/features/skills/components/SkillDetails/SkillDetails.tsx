@@ -1,13 +1,15 @@
 import type { Skill, SkillCategory } from "../../types/skills.types";
 import type { PositionedAsterism } from "../../utils/buildSkyMapData";
 
+import { skillLevels } from "../../data/skills.data";
+
 import styles from "./SkillDetails.module.css";
 
 interface SkillDetailsProps {
-  selectedCategory: PositionedAsterism | null;
-  selectedCategoryId: SkillCategory | null;
+  asterism: PositionedAsterism;
+  categorySkills: Skill[];
   selectedSkill: Skill | null;
-  categorySkillCount: number;
+  onSelectSkill: (skillId: string) => void;
   onClose: () => void;
 }
 
@@ -32,86 +34,91 @@ const categoryDescriptions: Record<SkillCategory, string> = {
     "The development, design, and deployment tools I use throughout the product-building process.",
 };
 
-const levelNames: Record<Skill["level"], string> = {
-  core: "Core",
-  comfortable: "Comfortable",
-  familiar: "Familiar",
-};
+const getLevel = (skill: Skill) =>
+  skillLevels.find((level) => level.id === skill.level);
 
 const SkillDetails = ({
-  selectedCategory,
-  selectedCategoryId,
+  asterism,
+  categorySkills,
   selectedSkill,
-  categorySkillCount,
+  onSelectSkill,
   onClose,
 }: SkillDetailsProps) => {
-  const isVisible = Boolean(selectedCategory && selectedCategoryId);
+  const selectedStar = asterism.stars.find(
+    (star) => star.skillId === selectedSkill?.id,
+  );
 
   return (
-    <div
-      className={`${styles.skillDetails} ${
-        isVisible ? styles.skillDetailsVisible : ""
-      }`}
-      aria-live="polite"
-      aria-atomic="true"
-    >
-      {selectedCategory && selectedCategoryId && (
-        <div className={styles.detailsLayout}>
-          <div className={styles.constellationLabel}>
-            <span>{selectedCategory.name}</span>
-          </div>
-
-          <div className={styles.detailsMain}>
-            <div className={styles.detailsHeader}>
-              <h3 className={styles.detailsSubtitle}>
-                {categoryNames[selectedCategoryId]}
-              </h3>
-
-              <button
-                className={styles.closeButton}
-                type="button"
-                onClick={onClose}
-                aria-label="Close constellation details"
-              >
-                ×
-              </button>
-            </div>
-
-            <dl className={styles.detailsRows}>
-              <div className={styles.detailRow}>
-                <dt>Overview</dt>
-                <dd>{categoryDescriptions[selectedCategoryId]}</dd>
-              </div>
-
-              <div className={styles.detailRow}>
-                <dt>Technologies</dt>
-                <dd>{categorySkillCount} technologies</dd>
-              </div>
-
-              <div className={styles.detailRow}>
-                <dt>Selected star</dt>
-                <dd>{selectedSkill?.name ?? "—"}</dd>
-              </div>
-
-              {selectedSkill && (
-                <>
-                  <div className={styles.detailRow}>
-                    <dt>Proficiency</dt>
-                    <dd>{levelNames[selectedSkill.level]}</dd>
-                  </div>
-
-                  {selectedSkill.description && (
-                    <div className={styles.detailRow}>
-                      <dt>Description</dt>
-                      <dd>{selectedSkill.description}</dd>
-                    </div>
-                  )}
-                </>
-              )}
-            </dl>
-          </div>
+    <div className={styles.skillDetails}>
+      <div className={styles.detailsLayout}>
+        <div className={styles.constellationLabel}>
+          <span>{asterism.name}</span>
         </div>
-      )}
+
+        <div className={styles.detailsMain}>
+          <div className={styles.detailsHeader}>
+            <h3 className={styles.detailsSubtitle}>
+              {categoryNames[asterism.id]}
+            </h3>
+
+            <button
+              className={styles.closeButton}
+              type="button"
+              onClick={onClose}
+              aria-label="Close constellation details"
+            >
+              ×
+            </button>
+          </div>
+
+          <p className={styles.overview}>{categoryDescriptions[asterism.id]}</p>
+
+          {/* Only this region is announced when the selection changes */}
+          <div className={styles.selectedPanel} aria-live="polite">
+            {selectedSkill ? (
+              <>
+                <h4 className={styles.selectedName}>{selectedSkill.name}</h4>
+                <p>{getLevel(selectedSkill)?.description}</p>
+                {selectedSkill.description && (
+                  <p>{selectedSkill.description}</p>
+                )}
+                {selectedStar && (
+                  <p className={styles.starFacts}>
+                    Star: {selectedStar.name} ({selectedStar.designation}),
+                    magnitude {selectedStar.magnitude}
+                  </p>
+                )}
+              </>
+            ) : (
+              <p>Select a star or a skill to see more about it.</p>
+            )}
+          </div>
+
+          <ul className={styles.skillList}>
+            {categorySkills.map((skill) => (
+              <li key={skill.id}>
+                <button
+                  type="button"
+                  className={styles.skillButton}
+                  aria-pressed={selectedSkill?.id === skill.id}
+                  onClick={() => onSelectSkill(skill.id)}
+                >
+                  <span>{skill.name}</span>
+                  <span className={styles.level}>{getLevel(skill)?.title}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+
+          <p className={styles.source}>
+            Star data:{" "}
+            <a href={asterism.source.url} target="_blank" rel="noreferrer">
+              {asterism.source.name}
+            </a>
+            {asterism.source.license && `, ${asterism.source.license}`}
+          </p>
+        </div>
+      </div>
     </div>
   );
 };

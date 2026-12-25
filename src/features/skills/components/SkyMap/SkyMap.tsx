@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import type { Skill, SkillCategory } from "../../types/skills.types";
 
@@ -7,8 +7,11 @@ import { skyMapDimensions } from "../../data/asterism-layout.data";
 
 import Asterism from "../Asterism/Asterism";
 import SkillDetails from "../SkillDetails/SkillDetails";
+import ConstellationModal from "../ConstellationModal/ConstellationModal";
 
 import { buildSkyMapData } from "../../utils/buildSkyMapData";
+import { getAsterismViewBox } from "../../utils/getAsterismViewBox";
+import { getScreenRect, type ScreenRect } from "../../utils/getScreenRect";
 
 import styles from "./SkyMap.module.css";
 
@@ -18,51 +21,70 @@ const skillsById: Record<string, Skill> = Object.fromEntries(
   skills.map((skill) => [skill.id, skill]),
 );
 
+interface Selection {
+  categoryId: SkillCategory;
+  skillId: string | null;
+  origin: ScreenRect;
+}
+
 const SkyMap = () => {
-  const [selectedCategoryId, setSelectedCategoryId] =
-    useState<SkillCategory | null>(null);
+  const [selection, setSelection] = useState<Selection | null>(null);
+  const mapRef = useRef<SVGSVGElement>(null);
 
-  const [selectedSkillId, setSelectedSkillId] = useState<string | null>(null);
-
+  const selectedSkillId = selection?.skillId ?? null;
+  const selectedCategoryId = selection?.categoryId ?? null;
   const selectedSkill = selectedSkillId ? skillsById[selectedSkillId] : null;
 
-  const selectedCategory = selectedCategoryId
-    ? positionedAsterisms.find((asterism) => asterism.id === selectedCategoryId)
+  const selectedAsterism = positionedAsterisms.find(
+    (asterism) => asterism.id === selectedCategoryId,
+  );
+
+  const categorySkills = skills.filter(
+    (skill) => skill.category === selectedCategoryId,
+  );
+
+  const viewBox = selectedAsterism
+    ? getAsterismViewBox(selectedAsterism)
     : null;
 
-  const categorySkills = selectedCategoryId
-    ? skills.filter((skill) => skill.category === selectedCategoryId)
-    : [];
-
-  // Handlers for selecting categories and skills
-  const handleSelectCategory = (categoryId: SkillCategory) => {
-    setSelectedCategoryId((currentId) =>
-      currentId === categoryId ? null : categoryId,
-    );
-
-    setSelectedSkillId(null);
-  };
-
-  // Handler for selecting a skill
-  const handleSelectSkill = (skillId: string) => {
-    const skill = skillsById[skillId];
-
-    if (!skill) return;
-
-    if (selectedSkillId === skillId) {
-      setSelectedSkillId(null);
-      setSelectedCategoryId(null);
+  const select = (categoryId: SkillCategory, skillId: string | null) => {
+    // Already open: change the highlighted skill, keep the origin.
+    if (selection) {
+      setSelection({ ...selection, skillId });
       return;
     }
 
-    setSelectedSkillId(skillId);
-    setSelectedCategoryId(skill.category);
+    const asterism = positionedAsterisms.find((item) => item.id === categoryId);
+    const svg = mapRef.current;
+    if (!asterism || !svg) return;
+
+    // Measure now, while the map is still in its normal position.
+    const origin = getScreenRect(svg, getAsterismViewBox(asterism));
+    if (!origin) return;
+
+    setSelection({ categoryId, skillId, origin });
   };
 
-  // Handler for clearing the current selection
-  const handleClearSelection = () => {
-    setSelectedCategoryId(null);
-    setSelectedSkillId(null);
+  const handleSelectCategory = (categoryId: SkillCategory) => {
+    select(categoryId, null);
+  };
+
+  const handleSelectSkill = (skillId: string) => {
+    const skill = skillsById[skillId];
+    if (!skill) return;
+
+    select(skill.category, skillId);
+  };
+
+  const handleClearSelection = () => setSelection(null);
+
+  // Shared by the overview map and the modal
+  const asterismProps = {
+    skillsById,
+    selectedSkillId,
+    selectedCategoryId,
+    onSelectSkill: handleSelectSkill,
+    onSelectCategory: handleSelectCategory,
   };
 
   return (
@@ -81,8 +103,9 @@ const SkyMap = () => {
         tabIndex={0}
       >
         <svg
+          ref={mapRef}
           className={styles.skyMap}
-         viewBox={`${skyMapDimensions.x} ${skyMapDimensions.y} ${skyMapDimensions.width} ${skyMapDimensions.height}`}
+          viewBox={`${skyMapDimensions.x} ${skyMapDimensions.y} ${skyMapDimensions.width} ${skyMapDimensions.height}`}
           preserveAspectRatio="xMidYMid meet"
           role="group"
           aria-labelledby="skills-map-title skills-map-description"
@@ -97,27 +120,41 @@ const SkyMap = () => {
           </desc>
 
           {positionedAsterisms.map((asterism) => (
-            <Asterism
+            <g
               key={asterism.id}
-              asterism={asterism}
-              skillsById={skillsById}
-              selectedSkillId={selectedSkillId}
-              selectedCategoryId={selectedCategoryId}
-              onSelectSkill={handleSelectSkill}
-              onSelectCategory={handleSelectCategory}
-            />
+              opacity={asterism.id === selectedCategoryId ? 0 : 1}
+            >
+              <Asterism asterism={asterism} {...asterismProps} />
+            </g>
           ))}
         </svg>
       </div>
 
-      {/* Selected constellation / skill details */}
-      <SkillDetails
-        selectedCategory={selectedCategory ?? null}
-        selectedCategoryId={selectedCategoryId}
-        selectedSkill={selectedSkill ?? null}
-        categorySkillCount={categorySkills.length}
-        onClose={handleClearSelection}
-      />
+      {selection && selectedAsterism && viewBox && (
+        <ConstellationModal
+          label={`${selectedAsterism.name} details`}
+          origin={selection.origin}
+          onClose={handleClearSelection}
+          constellation={
+            <svg
+              viewBox={`${viewBox.x} ${viewBox.y} ${viewBox.width} ${viewBox.height}`}
+              role="group"
+              aria-label={selectedAsterism.name}
+            >
+              <Asterism asterism={selectedAsterism} {...asterismProps} />
+            </svg>
+          }
+          details={
+            <SkillDetails
+              asterism={selectedAsterism}
+              categorySkills={categorySkills}
+              selectedSkill={selectedSkill}
+              onSelectSkill={handleSelectSkill}
+              onClose={handleClearSelection}
+            />
+          }
+        />
+      )}
     </div>
   );
 };
