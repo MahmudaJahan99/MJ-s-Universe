@@ -4,6 +4,7 @@ import type { KeyboardEvent } from "react";
 
 import type { Skill, SkillCategory } from "../../types/skills.types";
 import type { PositionedAsterism } from "../../utils/buildSkyMapData";
+import type { Box } from "../../utils/getLabelPlacement";
 
 import SkillStar from "../SkillStar/SkillStar";
 import StarTooltip from "../StarTooltip/StarTooltip";
@@ -12,6 +13,7 @@ import styles from "./Asterism.module.css";
 
 interface AsterismProps {
   asterism: PositionedAsterism;
+  bounds: Box;
   skillsById: Record<string, Skill>;
   selectedSkillId: string | null;
   selectedCategoryId: SkillCategory | null;
@@ -28,8 +30,12 @@ const categoryLabels: Record<SkillCategory, string> = {
   tools: "TOOLS & PLATFORMS",
 };
 
+const STAR_RADIUS = 17;
+const TITLE_WIDTH = 150;
+
 const Asterism = ({
   asterism,
+  bounds,
   skillsById,
   selectedSkillId,
   selectedCategoryId,
@@ -43,6 +49,9 @@ const Asterism = ({
   const highlightedStar = asterism.stars.find(
     (star) => star.id === highlightedId,
   );
+  const highlightedSkill = highlightedStar
+    ? skillsById[highlightedStar.skillId]
+    : undefined;
 
   // Skip rendering if the asterism has no stars
   if (asterism.stars.length === 0) return null;
@@ -60,6 +69,24 @@ const Asterism = ({
   // Position the category label above the center of the star pattern
   const labelX = (minX + maxX) / 2;
   const labelY = minY - 42;
+
+  // Things a star's label should avoid covering
+  const obstacles: Box[] = [
+    ...asterism.stars
+      .filter((star) => star.id !== highlightedId)
+      .map((star) => ({
+        x: star.x - STAR_RADIUS,
+        y: star.y - STAR_RADIUS,
+        width: STAR_RADIUS * 2,
+        height: STAR_RADIUS * 2,
+      })),
+    {
+      x: labelX - TITLE_WIDTH / 2,
+      y: labelY - 13,
+      width: TITLE_WIDTH,
+      height: 32,
+    },
+  ];
 
   // Allows the category's clickable area to be activated using 'Enter' or 'Space'
   const handleKeyDown = (event: KeyboardEvent<SVGRectElement>) => {
@@ -135,10 +162,13 @@ const Asterism = ({
         })}
 
         {/* Displays a tooltip for the currently highlighted star */}
-        {highlightedStar && skillsById[highlightedStar.skillId] && (
+        {highlightedStar && highlightedSkill && (
           <StarTooltip
+            key={highlightedStar.id}
             star={highlightedStar}
-            skill={skillsById[highlightedStar.skillId]}
+            skill={highlightedSkill}
+            bounds={bounds}
+            obstacles={obstacles}
           />
         )}
       </g>

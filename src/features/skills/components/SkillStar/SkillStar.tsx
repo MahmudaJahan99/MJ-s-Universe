@@ -82,7 +82,10 @@ const SkillStar = ({
       onKeyDown={handleKeyDown}
       onKeyUp={handleKeyUp}
       onPointerEnter={() => onHighlightChange(true)}
-      onPointerLeave={() => onHighlightChange(false)}
+      onPointerLeave={(event) => {
+        if (!event.currentTarget.matches(":focus-visible"))
+          onHighlightChange(false);
+      }}
       onFocus={(event) => {
         if (event.currentTarget.matches(":focus-visible"))
           onHighlightChange(true);

@@ -48,7 +48,7 @@ const SkyMap = () => {
   );
 
   // Selected constellation and its associated skills
-const selectedAsterism = positionedAsterisms[selectedIndex];
+  const selectedAsterism = positionedAsterisms[selectedIndex];
 
   const categorySkills = skills.filter(
     (skill) => skill.category === selectedCategoryId,
@@ -91,7 +91,7 @@ const selectedAsterism = positionedAsterisms[selectedIndex];
     setSelection({ categoryId, skillId, origin, direction: 1 });
   };
 
-    const handleNavigate = (direction: Direction) => {
+  const handleNavigate = (direction: Direction) => {
     setSelection((current) => {
       if (!current) return current;
 
@@ -170,7 +170,11 @@ const selectedAsterism = positionedAsterisms[selectedIndex];
               data-asterism={asterism.id}
               opacity={asterism.id === selectedCategoryId ? 0 : 1}
             >
-              <Asterism asterism={asterism} {...asterismProps} />
+              <Asterism
+                asterism={asterism}
+                bounds={skyMapDimensions}
+                {...asterismProps}
+              />
             </g>
           ))}
         </svg>
@@ -194,7 +198,11 @@ const selectedAsterism = positionedAsterisms[selectedIndex];
               role="group"
               aria-label={selectedAsterism.name}
             >
-              <Asterism asterism={selectedAsterism} {...asterismProps} />
+              <Asterism
+                asterism={selectedAsterism}
+                bounds={viewBox}
+                {...asterismProps}
+              />
             </svg>
           }
           details={

@@ -1,44 +1,42 @@
-/* Tooltip container */
 .tooltip {
     pointer-events: none;
-    animation: appear var(--duration-fast) var(--ease-standard);
 }
 
-/* Tooltip background and border */
-.box {
-    fill: var(--color-void);
-    fill-opacity: 0.94;
-    stroke: var(--color-champagne);
-    stroke-opacity: 0.6;
+.connector {
+    stroke: var(--color-champagne, #d6b987);
+    stroke-width: 0.8;
+    stroke-opacity: 0.8;
+    stroke-linecap: round;
 }
 
-/* Skill name */
-.name {
-    fill: var(--color-starlight);
-    font-family: var(--font-display);
-    font-style: italic;
-    font-size: 13px;
-}
-
-/* Proficiency level */
+/* A dark outline keeps text readable over constellation lines */
+.name,
 .level {
-    fill: var(--color-champagne);
-    font-family: var(--font-mono);
+    paint-order: stroke;
+    stroke: var(--color-void, #080b0e);
+    stroke-width: 3;
+    stroke-linejoin: round;
+}
+
+.name {
+    fill: var(--color-starlight, #e9e3d7);
+    font-family: var(--font-display, "Cormorant Garamond", serif);
+    font-size: 14px;
+}
+
+.level {
+    fill: var(--color-champagne, #d6b987);
+    font-family: var(--font-mono, "IBM Plex Mono", monospace);
     font-size: 7px;
-    letter-spacing: 1.4px;
+    letter-spacing: 1.2px;
     text-transform: uppercase;
 }
 
-@keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(4px);
-    }
+.filled {
+    fill: var(--color-champagne, #d6b987);
 }
 
-/* ==================== REDUCED MOTION ==================== */
-@media (prefers-reduced-motion: reduce) {
-    .tooltip {
-        animation: none;
-    }
+.empty {
+    fill: var(--color-champagne, #d6b987);
+    opacity: 0.25;
 }
