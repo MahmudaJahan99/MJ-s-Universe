@@ -5,23 +5,20 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from "react";
-import {
-  animate,
-  AnimatePresence,
-  motion,
-  useReducedMotion,
-} from "framer-motion";
+import { animate, AnimatePresence, motion } from "framer-motion";
 
 import type { ScreenRect } from "../../utils/getScreenRect";
 
+import useModalAnimation, {
+  MODAL_DURATION,
+  MODAL_STAGGER,
+  MODAL_EASE,
+} from "../../hooks/useModalAnimation";
+
 import styles from "./ConstellationModal.module.css";
 
-const MODAL_SCALE = 1.2;
-const DURATION = 0.7;
 const PAGE_DURATION = 0.25;
 const PAGE_OFFSET = 80;
-const STAGGER = 0.1;
-const EASE = [0.22, 1, 0.36, 1] as const;
 
 /** 1 = next, -1 = previous */
 export type Direction = 1 | -1;
@@ -32,13 +29,6 @@ const pageVariants = {
   center: { x: 0, opacity: 1 },
   exit: (direction: number) => ({ x: direction * -PAGE_OFFSET, opacity: 0 }),
 };
-
-// Calculates the translation and scale needed to move an element from its resting position to a target position
-const getOffset = (box: ScreenRect, resting: ScreenRect) => ({
-  x: box.left + box.width / 2 - (resting.left + resting.width / 2),
-  y: box.top + box.height / 2 - (resting.top + resting.height / 2),
-  scale: box.width / resting.width,
-});
 
 interface ConstellationModalProps {
   label: string;
@@ -68,19 +58,16 @@ const ConstellationModal = ({
   onClose,
 }: ConstellationModalProps) => {
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const figureRef = useRef<HTMLDivElement>(null);
   const layoutRef = useRef<HTMLDivElement>(null);
   const previousRef = useRef<HTMLButtonElement>(null);
   const nextRef = useRef<HTMLButtonElement>(null);
-
-  // Stores the active animation controls so they can be stopped or replaced when needed
-  const controlsRef = useRef<ReturnType<typeof animate> | null>(null);
-
-  // Detects whether the user prefers reduced motion
-  const reduceMotion = useReducedMotion();
+  const closeNotifiedRef = useRef(false);
 
   // Tracks whether the modal is currently closing to prevent repeated close requests
   const [isClosing, setIsClosing] = useState(false);
+
+  const { figureRef, reduceMotion, animateOpen, animateClose, modalScale } =
+    useModalAnimation();
 
   const pageDirection = reduceMotion ? 0 : direction;
   const pageProps = {
@@ -96,32 +83,19 @@ const ConstellationModal = ({
   // Opens the modal and animates the constellation from its original position
   useLayoutEffect(() => {
     const dialog = dialogRef.current;
-    const figure = figureRef.current;
 
-    if (!dialog || !figure) return;
+    if (!dialog) return;
 
-    // Opens the native dialog as a modal
+    closeNotifiedRef.current = false;
+
     dialog.showModal();
 
-    if (!reduceMotion) {
-      const { x, y, scale } = getOffset(origin, figure.getBoundingClientRect());
-
-      figure.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
-
-      controlsRef.current = animate(
-        figure,
-        { x: [x, 0], y: [y, 0], scale: [scale, 1] },
-        { duration: DURATION, ease: EASE },
-      );
-    }
+    animateOpen(origin);
 
     return () => {
-      // Stops any ongoing animation and resets the figure before closing the dialog
-      controlsRef.current?.stop();
-      figure.style.transform = "";
       dialog.close();
     };
-  }, [origin, reduceMotion]);
+  }, [origin, animateOpen]);
 
   const navigate = (step: Direction) => {
     if (isClosing) return;
@@ -131,6 +105,14 @@ const ConstellationModal = ({
     }
 
     onNavigate(step);
+  };
+
+  // Notifies the parent only once when the modal closes
+  const notifyClose = () => {
+    if (closeNotifiedRef.current) return;
+
+    closeNotifiedRef.current = true;
+    onClose();
   };
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDialogElement>) => {
@@ -149,52 +131,22 @@ const ConstellationModal = ({
     setIsClosing(true);
 
     const dialog = dialogRef.current;
-    const figure = figureRef.current;
     const destination = getOrigin();
 
     // Closes immediately if the required elements or original position are unavailable
-    if (!dialog || !figure || !destination) {
-      onClose();
+    if (!dialog || !destination) {
+      notifyClose();
       return;
     }
 
-    // Uses a simple fade-out when reduced motion is preferred
-    if (reduceMotion) {
+    // Animates the constellation back to its original position
+    const animated = await animateClose(destination);
+
+    if (!animated) {
       await animate(dialog, { opacity: 0 }, { duration: 0.2 });
-      onClose();
-      return;
     }
 
-    // Gets the constellation's current position in case the opening animation is still running
-    const current = figure.getBoundingClientRect();
-
-    // Stops the opening animation before calculating the closing animation
-    controlsRef.current?.stop();
-
-    // Resets the transform to measure the figure's original resting position
-    figure.style.transform = "none";
-    const resting = figure.getBoundingClientRect();
-
-    // Calculates the starting and destination positions for the closing animation
-    const from = getOffset(current, resting);
-    const to = getOffset(destination, resting);
-
-    // Places the constellation at its current visual position before animating it back
-    figure.style.transform = `translate(${from.x}px, ${from.y}px) scale(${from.scale})`;
-
-    controlsRef.current = animate(
-      figure,
-      {
-        x: [from.x, to.x],
-        y: [from.y, to.y],
-        scale: [from.scale, to.scale],
-      },
-      { duration: DURATION, delay: STAGGER, ease: EASE },
-    );
-
-    // Unmounts the modal after the closing animation finishes
-    await controlsRef.current;
-    onClose();
+    notifyClose();
   };
 
   return (
@@ -209,8 +161,8 @@ const ConstellationModal = ({
         void requestClose();
       }}
       // Handles unexpected dialog closures as a fallback
-      onClose={(event) => {
-        if (!event.currentTarget.open) onClose();
+      onClose={() => {
+        if (!dialogRef.current?.open) notifyClose();
       }}
     >
       {/* Modal backdrop with a fade-in and fade-out transition */}
@@ -219,7 +171,10 @@ const ConstellationModal = ({
         aria-hidden="true"
         initial={{ opacity: 0 }}
         animate={{ opacity: isClosing ? 0 : 1 }}
-        transition={{ duration: DURATION, delay: isClosing ? STAGGER : 0 }}
+        transition={{
+          duration: MODAL_DURATION,
+          delay: isClosing ? MODAL_STAGGER : 0,
+        }}
       />
 
       {/* First focusable element, so it receives focus when the modal open */}
@@ -239,7 +194,7 @@ const ConstellationModal = ({
           <div
             ref={figureRef}
             className={styles.figure}
-            style={{ width: origin.width * MODAL_SCALE }}
+            style={{ width: origin.width * modalScale }}
           >
             <AnimatePresence
               mode="wait"
@@ -262,9 +217,9 @@ const ConstellationModal = ({
             reduceMotion ? { opacity: 1 } : { x: isClosing ? "100%" : 0 }
           }
           transition={{
-            duration: DURATION,
-            delay: isClosing ? 0 : STAGGER,
-            ease: EASE,
+            duration: MODAL_DURATION,
+            delay: isClosing ? 0 : MODAL_STAGGER,
+            ease: MODAL_EASE,
           }}
         >
           <AnimatePresence mode="wait" initial={false} custom={pageDirection}>
