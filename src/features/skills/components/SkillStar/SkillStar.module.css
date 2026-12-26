@@ -109,10 +109,6 @@
 }
 
 /* Selected state */
-.selected .glow {
-    opacity: 0.7;
-}
-
 .selected .starBody {
     stroke: var(--color-champagne);
     stroke-width: 2;
@@ -120,6 +116,17 @@
 
 .star.selected .glow {
     opacity: 0.7;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 900px) {
+    .name {
+        font-size: 16px;
+    }
+
+    .level {
+        font-size: 9px;
+    }
 }
 
 /* ==================== REDUCED MOTION ==================== */
