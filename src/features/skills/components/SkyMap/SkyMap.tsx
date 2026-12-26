@@ -7,16 +7,22 @@ import { skyMapDimensions } from "../../data/asterism-layout.data";
 
 import Asterism from "../Asterism/Asterism";
 import SkillDetails from "../SkillDetails/SkillDetails";
-import ConstellationModal from "../ConstellationModal/ConstellationModal";
+import ConstellationModal, {
+  type Direction,
+} from "../ConstellationModal/ConstellationModal";
 
 import { buildSkyMapData } from "../../utils/buildSkyMapData";
-import { getAsterismViewBox } from "../../utils/getAsterismViewBox";
+import {
+  getAsterismViewBox,
+  getFrameSize,
+} from "../../utils/getAsterismViewBox";
 import { getScreenRect, type ScreenRect } from "../../utils/getScreenRect";
 
 import styles from "./SkyMap.module.css";
 
 // Lookup table for skills by their ID for quick access
 const positionedAsterisms = buildSkyMapData();
+const frameSize = getFrameSize(positionedAsterisms);
 const skillsById: Record<string, Skill> = Object.fromEntries(
   skills.map((skill) => [skill.id, skill]),
 );
@@ -25,6 +31,7 @@ interface Selection {
   categoryId: SkillCategory;
   skillId: string | null;
   origin: ScreenRect;
+  direction: Direction;
 }
 
 const SkyMap = () => {
@@ -36,10 +43,12 @@ const SkyMap = () => {
   const selectedCategoryId = selection?.categoryId ?? null;
   const selectedSkill = selectedSkillId ? skillsById[selectedSkillId] : null;
 
-  // Selected constellation and its associated skills
-  const selectedAsterism = positionedAsterisms.find(
+  const selectedIndex = positionedAsterisms.findIndex(
     (asterism) => asterism.id === selectedCategoryId,
   );
+
+  // Selected constellation and its associated skills
+const selectedAsterism = positionedAsterisms[selectedIndex];
 
   const categorySkills = skills.filter(
     (skill) => skill.category === selectedCategoryId,
@@ -47,7 +56,7 @@ const SkyMap = () => {
 
   // Calculates the viewBox to display the selected constellation
   const viewBox = selectedAsterism
-    ? getAsterismViewBox(selectedAsterism)
+    ? getAsterismViewBox(selectedAsterism, frameSize)
     : null;
 
   // Measures a constellation's position on the original sky map
@@ -56,12 +65,21 @@ const SkyMap = () => {
     const svg = mapRef.current;
     if (!asterism || !svg) return null;
 
-    return getScreenRect(svg, getAsterismViewBox(asterism));
+    return getScreenRect(svg, getAsterismViewBox(asterism, frameSize));
+  };
+
+  // Where the Back animation should land: the constellation being viewed
+  const getReturnPosition = (categoryId: SkillCategory) => {
+    mapRef.current
+      ?.querySelector(`[data-asterism="${categoryId}"]`)
+      ?.scrollIntoView({ block: "nearest", inline: "nearest" });
+
+    return measureAsterism(categoryId);
   };
 
   // Opens a constellation or updates the selected skill
   const select = (categoryId: SkillCategory, skillId: string | null) => {
-    // Already open: change the highlighted skill, keep the origin.
+    // Already open: change the highlighted skill, keep everything else.
     if (selection) {
       setSelection({ ...selection, skillId });
       return;
@@ -70,7 +88,22 @@ const SkyMap = () => {
     const origin = measureAsterism(categoryId);
     if (!origin) return;
 
-    setSelection({ categoryId, skillId, origin });
+    setSelection({ categoryId, skillId, origin, direction: 1 });
+  };
+
+    const handleNavigate = (direction: Direction) => {
+    setSelection((current) => {
+      if (!current) return current;
+
+      const index = positionedAsterisms.findIndex(
+        (asterism) => asterism.id === current.categoryId,
+      );
+      // Adding the length keeps the result positive, so the list loops
+      const count = positionedAsterisms.length;
+      const next = positionedAsterisms[(index + direction + count) % count];
+
+      return { ...current, categoryId: next.id, skillId: null, direction };
+    });
   };
 
   // Opens a constellation without selecting a skill
@@ -134,6 +167,7 @@ const SkyMap = () => {
           {positionedAsterisms.map((asterism) => (
             <g
               key={asterism.id}
+              data-asterism={asterism.id}
               opacity={asterism.id === selectedCategoryId ? 0 : 1}
             >
               <Asterism asterism={asterism} {...asterismProps} />
@@ -147,7 +181,12 @@ const SkyMap = () => {
         <ConstellationModal
           label={`${selectedAsterism.name} details`}
           origin={selection.origin}
-          getOrigin={() => measureAsterism(selection.categoryId)}
+          getOrigin={() => getReturnPosition(selection.categoryId)}
+          pageKey={selection.categoryId}
+          position={selectedIndex + 1}
+          total={positionedAsterisms.length}
+          direction={selection.direction}
+          onNavigate={handleNavigate}
           onClose={handleClearSelection}
           constellation={
             <svg

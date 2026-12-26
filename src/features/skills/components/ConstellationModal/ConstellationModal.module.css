@@ -113,12 +113,74 @@
     max-width: 100%;
 }
 
-/* Makes the constellation SVG responsive while preserving its aspect ratio */
-.figure>svg {
+/* ==================== NAVIGATION ==================== */
+.page {
+    width: 100%;
+}
+
+.page>svg {
     display: block;
     width: 100%;
     height: auto;
     overflow: visible;
+}
+
+/* Keeps content clear of the pager */
+.layout {
+    box-sizing: border-box;
+    padding-bottom: 72px;
+}
+
+/* Positions the pagination controls below the content */
+.pager {
+    position: absolute;
+    bottom: var(--space-4);
+    left: 50%;
+    transform-origin: center;
+    translate: -50% 0;
+
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+}
+
+/* Pagination navigation buttons */
+.pagerButton {
+    width: 44px;
+    height: 44px;
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    background: var(--color-void);
+    color: var(--color-text-primary);
+    cursor: pointer;
+}
+
+.pagerButton:hover {
+    border-color: var(--color-champagne);
+    color: var(--color-champagne);
+}
+
+.pagerButton:focus-visible {
+    outline: 2px solid var(--color-champagne);
+    outline-offset: 3px;
+}
+
+/* Current page indicator */
+.counter {
+    color: var(--color-text-secondary);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+}
+
+/* Visually hidden content for screen readers */
+.srOnly {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
 
 /* ==================== RESPONSIVE ==================== */
