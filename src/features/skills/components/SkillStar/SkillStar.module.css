@@ -8,6 +8,18 @@
         filter var(--duration-fast) var(--ease-standard);
 }
 
+.halo {
+    fill: var(--color-champagne, #d6b987);
+    opacity: 0;
+    filter: blur(6px);
+    transform: scale(0.8);
+    pointer-events: none;
+
+    transition:
+        opacity 350ms var(--ease-standard),
+        transform 350ms var(--ease-standard);
+}
+
 .glow {
     fill: var(--color-champagne);
     opacity: 0.1;
@@ -27,6 +39,33 @@
         stroke var(--duration-fast) var(--ease-standard),
         stroke-width var(--duration-fast) var(--ease-standard),
         fill var(--duration-fast) var(--ease-standard);
+}
+
+/* Star hover effects */
+.star:is(:hover, :focus-visible) {
+    filter: brightness(1.15);
+}
+
+.star:is(:hover, :focus-visible) .halo {
+    opacity: 0.35;
+    transform: scale(1.4);
+}
+
+.star:hover .glow {
+    opacity: 0.5;
+}
+
+.star:focus-visible .glow {
+    opacity: 0.6;
+}
+
+.star:is(:hover, :focus-visible) .starBody {
+    stroke: var(--color-champagne);
+    stroke-width: 1.8;
+}
+
+.star:focus-visible .starBody {
+    stroke-width: 2.5;
 }
 
 .star svg {
@@ -69,26 +108,6 @@
     stroke-width: 0.9;
 }
 
-/* Star hover effects */
-.star:hover .glow {
-    opacity: 0.5;
-}
-
-.star:hover .starBody {
-    stroke: var(--color-champagne);
-    stroke-width: 1.8;
-}
-
-/* Keyboard focus effects */
-.star:focus-visible .starBody {
-    stroke: var(--color-champagne);
-    stroke-width: 2.5;
-}
-
-.star:focus-visible .glow {
-    opacity: 0.6;
-}
-
 /* Selected state */
 .selected .glow {
     opacity: 0.7;
@@ -99,12 +118,18 @@
     stroke-width: 2;
 }
 
+/* ==================== REDUCED MOTION ==================== */
 @media (prefers-reduced-motion: reduce) {
 
     .star,
     .glow,
     .starBody {
         transition: none;
+    }
+
+    .halo {
+        transform: scale(1.4);
+        transition: opacity 150ms linear;
     }
 
 }

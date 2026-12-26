@@ -78,7 +78,7 @@ const SkillStar = ({
       tabIndex={0}
       aria-label={`${skill.name}, ${skill.level} proficiency`}
       aria-pressed={isSelected}
-      onClick={() => select()}
+      onClick={select}
       onKeyDown={handleKeyDown}
       onKeyUp={handleKeyUp}
       onPointerEnter={() => onHighlightChange(true)}
@@ -93,6 +93,7 @@ const SkillStar = ({
       onBlur={() => onHighlightChange(false)}
     >
       {/* Star glow */}
+      <circle className={styles.halo} r="21" />
       <circle className={styles.glow} r="21" />
       <circle className={styles.starBody} r="15" />
 
