@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 
 import type { Skill, SkillLevel } from "../../types/skills.types";
 import type { PositionedStar } from "../../utils/buildSkyMapData";
@@ -16,6 +17,34 @@ const LABEL_HEIGHT = 32;
 const SEGMENT_WIDTH = 8;
 const SEGMENT_STEP = 11; // segment + gap
 const INDICATOR_WIDTH = 30;
+
+// Entering: line first, then text. Leaving: text first, then line.
+const lineVariants = {
+  hidden: { pathLength: 0, opacity: 0 },
+  visible: {
+    pathLength: 1,
+    opacity: 1,
+    transition: { duration: 0.25, ease: "easeOut" as const },
+  },
+  exit: {
+    pathLength: 0,
+    opacity: 0,
+    transition: { duration: 0.2, delay: 0.08, ease: "easeIn" as const },
+  },
+};
+
+const textVariants = {
+  hidden: { opacity: 0 },
+  visible: { opacity: 1, transition: { duration: 0.2, delay: 0.15 } },
+  exit: { opacity: 0, transition: { duration: 0.12 } },
+};
+
+// Reduced motion: a plain fade, with no drawing effect
+const fadeVariants = {
+  hidden: { opacity: 0 },
+  visible: { opacity: 1, transition: { duration: 0.15 } },
+  exit: { opacity: 0, transition: { duration: 0.15 } },
+};
 
 // How many of the three segments each level fills
 const levelRank: Record<SkillLevel, number> = {
@@ -41,6 +70,7 @@ const StarTooltip = ({ star, skill, bounds, obstacles }: StarTooltipProps) => {
   const nameRef = useRef<SVGTextElement>(null);
   const levelRef = useRef<SVGTextElement>(null);
   const [width, setWidth] = useState<number | null>(null);
+  const reduceMotion = useReducedMotion();
 
   // Measure the real text before the browser paints
   useLayoutEffect(() => {
@@ -86,49 +116,59 @@ const StarTooltip = ({ star, skill, bounds, obstacles }: StarTooltipProps) => {
 
   return (
     // The star's aria-label already announces this information
-    <g
+    <motion.g
       className={styles.tooltip}
       visibility={width === null ? "hidden" : "visible"}
       aria-hidden="true"
+      initial="hidden"
+      animate="visible"
+      exit="exit"
     >
-      <line className={styles.connector} {...connector} />
+      <motion.line
+        className={styles.connector}
+        {...connector}
+        variants={reduceMotion ? fadeVariants : lineVariants}
+      />
 
+      {/* The outer group positions; the inner one animates */}
       <g transform={`translate(${box.x} ${box.y})`}>
-        <text
-          ref={nameRef}
-          className={styles.name}
-          x={align.textX}
-          y={12}
-          textAnchor={align.anchor}
-        >
-          {skill.name}
-        </text>
+        <motion.g variants={reduceMotion ? fadeVariants : textVariants}>
+          <text
+            ref={nameRef}
+            className={styles.name}
+            x={align.textX}
+            y={12}
+            textAnchor={align.anchor}
+          >
+            {skill.name}
+          </text>
 
-        <text
-          ref={levelRef}
-          className={styles.level}
-          x={align.textX}
-          y={23}
-          textAnchor={align.anchor}
-        >
-          {skillLevels.find((level) => level.id === skill.level)?.title}
-        </text>
+          <text
+            ref={levelRef}
+            className={styles.level}
+            x={align.textX}
+            y={23}
+            textAnchor={align.anchor}
+          >
+            {skillLevels.find((level) => level.id === skill.level)?.title}
+          </text>
 
-        {[0, 1, 2].map((index) => (
-          <rect
-            key={index}
-            className={
-              index < levelRank[skill.level] ? styles.filled : styles.empty
-            }
-            x={align.indicatorX + index * SEGMENT_STEP}
-            y={28}
-            width={SEGMENT_WIDTH}
-            height={2}
-            rx={1}
-          />
-        ))}
+          {[0, 1, 2].map((index) => (
+            <rect
+              key={index}
+              className={
+                index < levelRank[skill.level] ? styles.filled : styles.empty
+              }
+              x={align.indicatorX + index * SEGMENT_STEP}
+              y={28}
+              width={SEGMENT_WIDTH}
+              height={2}
+              rx={1}
+            />
+          ))}
+        </motion.g>
       </g>
-    </g>
+    </motion.g>
   );
 };
 

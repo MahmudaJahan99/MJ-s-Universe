@@ -2,6 +2,8 @@ import { useState } from "react";
 
 import type { KeyboardEvent } from "react";
 
+import { AnimatePresence } from "framer-motion";
+
 import type { Skill, SkillCategory } from "../../types/skills.types";
 import type { PositionedAsterism } from "../../utils/buildSkyMapData";
 import type { Box } from "../../utils/getLabelPlacement";
@@ -162,15 +164,17 @@ const Asterism = ({
         })}
 
         {/* Displays a tooltip for the currently highlighted star */}
-        {highlightedStar && highlightedSkill && (
-          <StarTooltip
-            key={highlightedStar.id}
-            star={highlightedStar}
-            skill={highlightedSkill}
-            bounds={bounds}
-            obstacles={obstacles}
-          />
-        )}
+        <AnimatePresence>
+          {highlightedStar && highlightedSkill && (
+            <StarTooltip
+              key={highlightedStar.id}
+              star={highlightedStar}
+              skill={highlightedSkill}
+              bounds={bounds}
+              obstacles={obstacles}
+            />
+          )}
+        </AnimatePresence>
       </g>
     </g>
   );
