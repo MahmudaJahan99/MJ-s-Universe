@@ -15,6 +15,8 @@ import useModalAnimation, {
   MODAL_EASE,
 } from "../../hooks/useModalAnimation";
 
+import ConstellationPager from "./ConstellationPager";
+
 import styles from "./ConstellationModal.module.css";
 
 const PAGE_DURATION = 0.25;
@@ -62,6 +64,7 @@ const ConstellationModal = ({
   const previousRef = useRef<HTMLButtonElement>(null);
   const nextRef = useRef<HTMLButtonElement>(null);
   const closeNotifiedRef = useRef(false);
+  const isCleaningUpRef = useRef(false);
 
   // Tracks whether the modal is currently closing to prevent repeated close requests
   const [isClosing, setIsClosing] = useState(false);
@@ -86,6 +89,7 @@ const ConstellationModal = ({
 
     if (!dialog) return;
 
+    isCleaningUpRef.current = false;
     closeNotifiedRef.current = false;
 
     dialog.showModal();
@@ -93,6 +97,7 @@ const ConstellationModal = ({
     animateOpen(origin);
 
     return () => {
+      isCleaningUpRef.current = true;
       dialog.close();
     };
   }, [origin, animateOpen]);
@@ -184,6 +189,7 @@ const ConstellationModal = ({
         onClick={() => void requestClose()}
         initial={{ opacity: 0 }}
         animate={{ opacity: isClosing ? 0 : 1 }}
+        aria-label="Close constellation details"
       >
         <span aria-hidden="true">←</span> Back
       </motion.button>
@@ -230,37 +236,15 @@ const ConstellationModal = ({
         </motion.div>
       </div>
 
-      <motion.nav
-        className={styles.pager}
-        aria-label="Constellations"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: isClosing ? 0 : 1 }}
-      >
-        <button
-          ref={previousRef}
-          type="button"
-          className={styles.pagerButton}
-          aria-label="Previous constellation"
-          onClick={() => navigate(-1)}
-        >
-          ←
-        </button>
-
-        <span className={styles.counter} aria-live="polite" aria-atomic="true">
-          {position} / {total}
-          <span className={styles.srOnly}> {label}</span>
-        </span>
-
-        <button
-          ref={nextRef}
-          type="button"
-          className={styles.pagerButton}
-          aria-label="Next constellation"
-          onClick={() => navigate(1)}
-        >
-          →
-        </button>
-      </motion.nav>
+      <ConstellationPager
+        position={position}
+        total={total}
+        label={label}
+        isClosing={isClosing}
+        previousRef={previousRef}
+        nextRef={nextRef}
+        onNavigate={navigate}
+      />
     </dialog>
   );
 };
