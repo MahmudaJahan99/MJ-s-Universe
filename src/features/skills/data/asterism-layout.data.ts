@@ -44,7 +44,7 @@ export const asterismFrames: Record<SkillCategory, ProjectionFrame> = {
   },
 
   tools: {
-    x: 850,
+    x: 780,
     y: 390,
     width: 270,
     height: 220,

@@ -118,6 +118,10 @@
     stroke-width: 2;
 }
 
+.star.selected .glow {
+    opacity: 0.7;
+}
+
 /* ==================== REDUCED MOTION ==================== */
 @media (prefers-reduced-motion: reduce) {
 
