@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-import type { CSSProperties, FocusEvent } from "react";
+import type { CSSProperties, FocusEvent, PointerEvent } from "react";
 import type {
   ProjectScreenshot,
   ProjectSize,
@@ -46,12 +46,14 @@ const ProjectPreview = ({
     return () => window.clearInterval(interval);
   }, [isHovered, screenshots.length]);
 
-  // Reset to the first screenshot when interaction ends.
-  useEffect(() => {
-    if (!isActive) {
-      setActiveIndex(0);
-    }
-  }, [isActive]);
+  // Go back to the first screenshot when the mouse leaves,
+  // unless the keyboard is still focused here.
+  const handlePointerLeave = (event: PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType !== "mouse") return;
+
+    setIsHovered(false);
+    if (!isFocused) setActiveIndex(0);
+  };
 
   // Handle blur event to determine if the focus has moved outside the component.
   const handleBlur = (event: FocusEvent<HTMLDivElement>) => {
@@ -59,6 +61,7 @@ const ProjectPreview = ({
 
     if (!event.currentTarget.contains(nextFocusedElement)) {
       setIsFocused(false);
+      if (isFocused && !isHovered) setActiveIndex(0);
     }
   };
 
@@ -75,9 +78,7 @@ const ProjectPreview = ({
       onPointerEnter={(event) => {
         if (event.pointerType === "mouse") setIsHovered(true);
       }}
-      onPointerLeave={(event) => {
-        if (event.pointerType === "mouse") setIsHovered(false);
-      }}
+      onPointerLeave={handlePointerLeave}
       onFocusCapture={(event) => {
         if (event.target.matches(":focus-visible")) setIsFocused(true);
       }}

@@ -4,13 +4,15 @@ import usePrefersReducedMotion from "./usePrefersReducedMotion";
 
 function useHeroReveal() {
   const prefersReducedMotion = usePrefersReducedMotion();
-  const [currentStage, setCurrentStage] = useState<HeroRevealStage>("idle");
+  const [timedStage, setTimedStage] = useState<HeroRevealStage>("idle");
+
+  // Calculated during render, so no effect has to "correct" it afterwards
+  const currentStage: HeroRevealStage = prefersReducedMotion
+    ? "complete"
+    : timedStage;
 
   useEffect(() => {
-    if (prefersReducedMotion) {
-      setCurrentStage("complete");
-      return;
-    }
+    if (prefersReducedMotion) return;
 
     const stages: { stage: HeroRevealStage; delay: number }[] = [
       { stage: "name", delay: 0 },
@@ -22,7 +24,7 @@ function useHeroReveal() {
     ];
 
     const timers = stages.map(({ stage, delay }) =>
-      setTimeout(() => setCurrentStage(stage), delay),
+      setTimeout(() => setTimedStage(stage), delay),
     );
 
     return () => timers.forEach(clearTimeout);

@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
+import usePrefersReducedMotion from "../../hooks/usePrefersReducedMotion";
+
 import type {
   Particle,
   ParticleTarget,
@@ -14,37 +16,25 @@ function StardustTitle({ text, isVisible }: StardustTitleProps) {
   const particlesRef = useRef<Particle[]>([]);
   const titleRef = useRef<HTMLHeadingElement>(null);
 
-  const [isHardened, setIsHardened] = useState(false);
+  const prefersReducedMotion = usePrefersReducedMotion();
+  const [hasTimerElapsed, setHasTimerElapsed] = useState(false);
+
+  const isHardened = hasTimerElapsed || (isVisible && prefersReducedMotion);
 
   // -------------------- PARTICLE HARDENING --------------------
   useEffect(() => {
-    if (!isVisible) return;
+    if (!isVisible || prefersReducedMotion) return;
 
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-
-    if (prefersReducedMotion) {
-      setIsHardened(true);
-      return;
-    }
-
-    const timer = window.setTimeout(() => {
-      setIsHardened(true);
-    }, 2400);
+    const timer = window.setTimeout(() => setHasTimerElapsed(true), 2400);
 
     return () => window.clearTimeout(timer);
-  }, [isVisible, text]);
+  }, [isVisible, prefersReducedMotion, text]);
 
   // -------------------- CANVAS AND PARTICLE ANIMATION --------------------
   useEffect(() => {
     const canvas = canvasRef.current;
 
     if (!canvas || !isVisible) return;
-
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
 
     // Show static typography instead of animating particles.
     if (prefersReducedMotion) {
@@ -205,7 +195,7 @@ function StardustTitle({ text, isVisible }: StardustTitleProps) {
       particlesRef.current = [];
       visibleContext.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight);
     };
-  }, [text, isVisible]);
+  }, [text, isVisible, prefersReducedMotion]);
 
   // -------------------- RENDER --------------------
   return (
