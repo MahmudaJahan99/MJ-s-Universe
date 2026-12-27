@@ -56,15 +56,10 @@
 }
 
 .container {
+  position: relative;
   width: 100%;
   max-width: var(--container-width);
   margin-inline: auto;
-}
-
-/* Keep actual content above background layers */
-.skills>* {
-  position: relative;
-  z-index: var(--z-background);
 }
 
 /* Section heading */
