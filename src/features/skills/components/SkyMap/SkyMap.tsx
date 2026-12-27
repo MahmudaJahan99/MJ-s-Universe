@@ -146,7 +146,6 @@ const SkyMap = () => {
         className={styles.mapContainer}
         role="region"
         aria-label="Scrollable skills constellation map"
-        tabIndex={0}
       >
         <svg
           ref={mapRef}

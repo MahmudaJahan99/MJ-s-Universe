@@ -28,12 +28,6 @@
   overflow: visible;
 }
 
-.mapContainer:focus-visible {
-  outline: 2px solid var(--color-champagne);
-  outline-offset: 5px;
-  border-radius: var(--radius-lg);
-}
-
 .skyMap {
   display: block;
   width: 100%;
