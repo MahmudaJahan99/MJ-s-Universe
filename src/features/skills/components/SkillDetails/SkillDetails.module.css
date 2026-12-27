@@ -1,0 +1,182 @@
+/* Main container for the selected constellation's skill information */
+.skillDetails {
+    width: min(100%, 560px);
+    min-height: 112px;
+    margin: 0 auto;
+
+    overflow: hidden;
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+
+    background:
+        radial-gradient(ellipse 50% 80px at 50% 0%,
+            color-mix(in srgb, var(--color-nebula) 18%, transparent),
+            transparent);
+}
+
+/* Grid layout separating the vertical title from the main content */
+.detailsLayout {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    align-items: stretch;
+    min-height: inherit;
+}
+
+/* Vertical constellation label */
+.constellationLabel {
+    position: relative;
+
+    min-height: 240px;
+    overflow: hidden;
+
+    background: var(--color-champagne);
+    color: var(--color-void);
+}
+
+.constellationLabel span {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+
+    width: max-content;
+
+    font-family: var(--font-mono);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+
+    transform: translate(-50%, -50%) rotate(-90deg);
+}
+
+/* Main content area */
+.detailsMain {
+    min-width: 0;
+    padding: var(--space-5);
+}
+
+/* Selected category's title */
+.detailsHeader {
+    margin: 0;
+    margin-bottom: var(--space-2);
+
+    color: var(--color-text-primary);
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 2vw, 1.7rem);
+    font-weight: var(--font-weight-regular);
+    font-style: italic;
+}
+
+/* Shared typography for the category overview and selected skill information */
+.overview,
+.selectedPanel {
+    color: var(--color-text-secondary);
+    font-family: var(--font-body);
+    font-size: var(--font-size-xs);
+}
+
+/* Currently selected skill panel */
+.selectedPanel {
+    margin-block: var(--space-4);
+    padding: var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-void);
+}
+
+/* Selected skill name */
+.selectedName {
+    margin: 0;
+    color: var(--color-champagne);
+    font-family: var(--font-display);
+    font-size: var(--font-size-sm);
+}
+
+/* Facts about star */
+.starFacts {
+    margin-top: var(--space-3);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-xxs);
+}
+
+/* Responsive grid displaying all skills in the selected category */
+.skillList {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Individual skill buttons displaying the skill name and proficiency level */
+.skillButton {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+
+    width: 100%;
+    padding: var(--space-2) var(--space-4);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+
+    background: transparent;
+    color: var(--color-text-primary);
+
+    font-family: var(--font-body);
+    font-size: var(--font-size-xs);
+    letter-spacing: 0.08em;
+
+    white-space: nowrap;
+    cursor: pointer;
+
+    transition:
+        background var(--duration-fast) var(--ease-standard),
+        border-color var(--duration-fast) var(--ease-standard),
+        color var(--duration-fast) var(--ease-standard);
+}
+
+.skillButton:hover,
+.skillButton[aria-pressed="true"] {
+    background-color: var(--color-graphite);
+    border-color: var(--color-champagne);
+    color: var(--color-champagne);
+}
+
+.skillButton:active {
+    transform: scale(0.97);
+}
+
+.skillButton:focus-visible {
+    outline: 2px solid var(--color-champagne);
+    outline-offset: 5px;
+}
+
+.level {
+    color: var(--color-text-secondary);
+    letter-spacing: initial;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 640px) {
+    .detailsLayout {
+        grid-template-columns: 44px minmax(0, 1fr);
+    }
+
+    .detailsHeader {
+        gap: var(--space-2);
+        margin-bottom: var(--space-3);
+    }
+}
+
+/* ==================== REDUCED MOTION ==================== */
+@media (prefers-reduced-motion: reduce) {
+    .skillButton {
+        transition: none;
+    }
+}

@@ -58,12 +58,12 @@
 |   |   |       └── IntroSequence/
 |   |   |           ├── IntroSequence.module.css
 |   |   |           └── IntroSequence.tsx
-|   |   └── projects/
+|   |   ├── projects/
 |   |   |   ├── components/
 |   |   |   |   ├── ProjectCard/
-|   |   |   |   |   └── ProjectPreview/
-|   |   |   |   |       ├── ProjectPreview.module.css
-|   |   |   |   |       └── ProjectPreview.tsx
+|   |   |   |   |   ├── ProjectPreview/
+|   |   |   |   |   |   ├── ProjectPreview.module.css
+|   |   |   |   |   |   └── ProjectPreview.tsx
 |   |   |   |   |   ├── ProjectCard.module.css
 |   |   |   |   |   └── ProjectCard.tsx
 |   |   |   |   └── ProjectSection/
@@ -71,8 +71,24 @@
 |   |   |   |       └── ProjectSection.tsx
 |   |   |   ├── data/
 |   |   |   |   └── projects.data.ts
+|   |   |   ├── hooks/
+|   |   |   |   └── useIsTouch.ts
 |   |   |   └── types/
 |   |   |       └── project.types.ts
+|   |   └── skills
+|   |   |   ├── components/
+|   |   |   ├── data/
+|   |   |   |   ├── asterism-layout.data.ts
+|   |   |   |   ├── constellations.data.ts
+|   |   |   |   └── skills.data.ts
+|   |   |   ├── types/
+|   |   |   |   ├── constellations.types.ts
+|   |   |   |   └── skills.types.ts
+|   |   |   ├── utils/
+|   |   |   |   ├── buildSkyMapData.ts
+|   |   |   |   ├── projectAsterism.ts
+|   |   |   |   ├── testSkyMap.ts
+|   |   |   |   └── validateConstellations.ts
 |   ├── styles/
 |   |   ├── global.css
 |   |   ├── reset.css

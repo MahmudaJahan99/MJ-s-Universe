@@ -1,0 +1,87 @@
+.skills {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  padding: var(--page-gutter);
+}
+
+/* Animated nebula */
+.skills::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background:
+    linear-gradient(to bottom,
+      rgba(8, 11, 14, 0.35),
+      rgba(8, 11, 14, 0.55) 50%,
+      rgba(8, 11, 14, 0.7)),
+    url("/images/skills_nebula.jpeg") center / cover no-repeat;
+
+  animation: nebulaDrift 20s ease-in-out infinite alternate;
+}
+
+@keyframes nebulaDrift {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(1.2);
+  }
+}
+
+/* Decorative stars */
+.starField {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.backgroundStar {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.7;
+  animation: twinkle ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.container {
+  position: relative;
+  width: 100%;
+  max-width: var(--container-width);
+  margin-inline: auto;
+}
+
+/* Section heading */
+.sectionTitle {
+  max-width: 550px;
+  margin-bottom: var(--space-5);
+
+  color: var(--color-accent-primary);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+
+  letter-spacing: 0.2em;
+  line-height: 1.8;
+}
+
+/* ==================== REDUCED MOTION ==================== */
+@media (prefers-reduced-motion: reduce) {
+
+  .skills::before,
+  .backgroundStar {
+    animation: none;
+  }
+
+}

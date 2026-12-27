@@ -1,0 +1,222 @@
+/* Main modal container covering the entire viewport */
+.modal {
+    width: 100%;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    overscroll-behavior: contain;
+
+    /* Cosmic background with a subtle teal glow and nebula gradient */
+    color: var(--color-text-primary);
+    background: transparent;
+}
+
+.modal::backdrop {
+    background: transparent;
+}
+
+/* Prevents the page behind the modal from scrolling */
+:global(html):has(.modal[open]) {
+    overflow: hidden;
+}
+
+/* Animated background layer covering the entire modal */
+.backdrop {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 20% 50%,
+            color-mix(in srgb, var(--color-deep-teal) 70%, transparent),
+            transparent 60%),
+        linear-gradient(135deg,
+            var(--color-void) 45%,
+            color-mix(in srgb, var(--color-nebula) 30%, var(--color-void)));
+}
+
+/* Back button */
+.backButton {
+    position: absolute;
+
+    top: clamp(1rem, 4vw, 3rem);
+    left: clamp(1rem, 4vw, 3rem);
+    z-index: var(--z-content);
+
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+
+    padding: var(--space-2) var(--space-4);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+
+    background: var(--color-void);
+    color: var(--color-text-primary);
+
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+
+    white-space: nowrap;
+    cursor: pointer;
+
+    transition:
+        background var(--duration-fast) var(--ease-standard),
+        border-color var(--duration-fast) var(--ease-standard),
+        color var(--duration-fast) var(--ease-standard);
+}
+
+.backButton:hover {
+    background-color: var(--color-graphite);
+    border-color: var(--color-champagne);
+    color: var(--color-champagne);
+}
+
+.backButton:active {
+    transform: scale(0.97);
+}
+
+.backButton:focus-visible {
+    outline: 2px solid var(--color-champagne);
+    outline-offset: 5px;
+}
+
+/* Main layout containing the constellation and its details panel */
+.layout {
+    box-sizing: border-box;
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+
+    height: 100%;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+}
+
+/* Centers the constellation and details within their respective sections */
+.constellation,
+.details {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-4);
+}
+
+/* Container for the constellation's animated figure */
+.figure {
+    max-width: 100%;
+}
+
+/* ==================== NAVIGATION ==================== */
+.page {
+    width: 100%;
+}
+
+.page>svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+/* Positions the pagination controls below the content */
+.pager {
+    position: absolute;
+    bottom: var(--space-4);
+    left: 50%;
+    transform-origin: center;
+    translate: -50% 0;
+
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+}
+
+/* Pagination navigation buttons */
+.pagerButton {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+
+    padding: var(--space-2) var(--space-4);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+
+    background: var(--color-void);
+    color: var(--color-text-primary);
+
+    white-space: nowrap;
+    cursor: pointer;
+
+    width: 48px;
+    height: 48px;
+
+    transition:
+        background var(--duration-fast) var(--ease-standard),
+        border-color var(--duration-fast) var(--ease-standard),
+        color var(--duration-fast) var(--ease-standard);
+}
+
+.pagerButton:hover {
+    border-color: var(--color-champagne);
+    color: var(--color-champagne);
+}
+
+.pagerButton:active {
+    transform: scale(0.97);
+}
+
+.pagerButton:focus-visible {
+    outline: 2px solid var(--color-champagne);
+    outline-offset: 5px;
+}
+
+/* Current page indicator */
+.counter {
+    color: var(--color-text-secondary);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+}
+
+/* Visually hidden content for screen readers */
+.srOnly {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 900px) {
+    .layout {
+        grid-template-columns: minmax(0, 1fr);
+        align-content: start;
+        padding-bottom: var(--space-8)
+    }
+
+    .constellation {
+        padding-top: 72px;
+    }
+}
+
+/* ==================== REDUCED MOTION ==================== */
+@media (prefers-reduced-motion: reduce) {
+
+    .backButton,
+    .pagerButton {
+        transition: none;
+    }
+    
+}

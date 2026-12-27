@@ -1,0 +1,51 @@
+/* Main SVG group representing an individual skill category */
+.asterism {
+    overflow: visible;
+}
+
+/* Invisible clickable area covering the entire asterism */
+.hitArea {
+    fill: transparent;
+    cursor: pointer;
+    outline: none;
+}
+
+.hitArea:focus-visible {
+    stroke: var(--color-champagne);
+    stroke-width: 1;
+}
+
+.identity {
+    pointer-events: none;
+}
+
+/* Skill category */
+.category {
+    fill: var(--color-champagne);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xxs);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: 0.2em;
+}
+
+/* Name of the asterism */
+.name {
+    fill: var(--color-starlight);
+    font-family: var(--font-display);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-regular);
+    letter-spacing: 0.2em;
+}
+
+/* Connecting lines */
+.connections line {
+    stroke: var(--color-slate);
+    stroke-width: 1;
+    stroke-opacity: 0.5;
+    stroke-linecap: round;
+}
+
+/* Container for individual skill stars and their tooltips */
+.stars {
+    overflow: visible;
+}

@@ -1,0 +1,146 @@
+.star {
+    color: var(--color-text-primary);
+    cursor: pointer;
+    outline: none;
+
+    transition:
+        opacity var(--duration-fast) var(--ease-standard),
+        filter var(--duration-fast) var(--ease-standard);
+}
+
+.halo {
+    fill: var(--color-champagne, #d6b987);
+    opacity: 0;
+    filter: blur(6px);
+    transform: scale(0.8);
+    pointer-events: none;
+
+    transition:
+        opacity var(--duration-fast) var(--ease-standard),
+        transform var(--duration-fast) var(--ease-standard);
+}
+
+.glow {
+    fill: var(--color-champagne);
+    opacity: 0.1;
+    filter: blur(6px);
+
+    transition:
+        opacity var(--duration-fast) var(--ease-standard),
+        filter var(--duration-fast) var(--ease-standard);
+}
+
+.starBody {
+    fill: var(--color-deep-teal);
+    stroke: var(--color-starlight);
+    stroke-width: 1.2;
+
+    transition:
+        stroke var(--duration-fast) var(--ease-standard),
+        stroke-width var(--duration-fast) var(--ease-standard),
+        fill var(--duration-fast) var(--ease-standard);
+}
+
+/* Star hover effects */
+.star:is(:hover, :focus-visible) {
+    filter: brightness(1.15);
+}
+
+.star:is(:hover, :focus-visible) .halo {
+    opacity: 0.35;
+    transform: scale(1.4);
+}
+
+.star:hover .glow {
+    opacity: 0.5;
+}
+
+.star:focus-visible .glow {
+    opacity: 0.6;
+}
+
+.star:is(:hover, :focus-visible) .starBody {
+    stroke: var(--color-champagne);
+    stroke-width: 1.8;
+}
+
+.star:focus-visible .starBody {
+    stroke-width: 2.5;
+}
+
+.star svg {
+    color: var(--color-text-primary);
+    overflow: visible;
+    pointer-events: none;
+}
+
+.fallback {
+    fill: var(--color-starlight);
+    font-family: var(--font-mono, monospace);
+    font-size: 7px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+    pointer-events: none;
+}
+
+/* Proficiency levels */
+.core .glow {
+    opacity: 0.4;
+}
+
+.core .starBody {
+    stroke-width: 1.8;
+}
+
+.comfortable .glow {
+    opacity: 0.2;
+}
+
+.comfortable .starBody {
+    stroke-width: 1.2;
+}
+
+.familiar .glow {
+    opacity: 0.1;
+}
+
+.familiar .starBody {
+    stroke-width: 0.9;
+}
+
+/* Selected state */
+.selected .starBody {
+    stroke: var(--color-champagne);
+    stroke-width: 2;
+}
+
+.star.selected .glow {
+    opacity: 0.7;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 900px) {
+    .name {
+        font-size: 16px;
+    }
+
+    .level {
+        font-size: 9px;
+    }
+}
+
+/* ==================== REDUCED MOTION ==================== */
+@media (prefers-reduced-motion: reduce) {
+
+    .star,
+    .glow,
+    .starBody {
+        transition: none;
+    }
+
+    .halo {
+        transform: scale(1.4);
+        transition: opacity 150ms linear;
+    }
+
+}

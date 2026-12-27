@@ -1,0 +1,66 @@
+.skyMapWrapper {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Displays a hint when the map becomes horizontally scrollable */
+.mapHint {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+
+  color: var(--color-text-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xxs);
+  letter-spacing: 0.1em;
+}
+
+.mapHint span {
+  font-size: var(--font-size-xs);
+}
+
+/* Map container */
+.mapContainer {
+  position: relative;
+  z-index: var(--z-base);
+  width: 100%;
+  overflow: visible;
+}
+
+.skyMap {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 900px) {
+  .mapContainer {
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .skyMap {
+    max-width: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .mapContainer {
+    margin-inline: -16px;
+    padding-inline: 16px;
+  }
+
+  .skyMap {
+    width: 665px;
+  }
+
+  .mapHint {
+    display: flex;
+  }
+}
