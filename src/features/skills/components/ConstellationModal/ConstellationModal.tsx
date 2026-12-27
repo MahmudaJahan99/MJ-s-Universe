@@ -25,7 +25,7 @@ const PAGE_OFFSET = 80;
 /** 1 = next, -1 = previous */
 export type Direction = 1 | -1;
 
-// `direction` is 0 when motion is reduced, which leaves only the fade
+// Defines the enter, center, and exit states for page transitions
 const pageVariants = {
   enter: (direction: number) => ({ x: direction * PAGE_OFFSET, opacity: 0 }),
   center: { x: 0, opacity: 1 },
@@ -72,7 +72,10 @@ const ConstellationModal = ({
   const { figureRef, reduceMotion, animateOpen, animateClose, modalScale } =
     useModalAnimation();
 
+  // Disables sliding transitions when reduced motion is preferred
   const pageDirection = reduceMotion ? 0 : direction;
+
+  // Shares the same transition settings between both modal pages
   const pageProps = {
     className: styles.page,
     custom: pageDirection,
@@ -102,6 +105,7 @@ const ConstellationModal = ({
     };
   }, [origin, animateOpen]);
 
+  // Handles page navigation and keeps focus within the pager
   const navigate = (step: Direction) => {
     if (isClosing) return;
 
@@ -120,6 +124,7 @@ const ConstellationModal = ({
     onClose();
   };
 
+  // Handles left and right arrow navigation
   const handleKeyDown = (event: KeyboardEvent<HTMLDialogElement>) => {
     // Leave browser shortcuts such as Alt + Left alone
     if (event.altKey || event.ctrlKey || event.metaKey) return;
@@ -147,6 +152,7 @@ const ConstellationModal = ({
     // Animates the constellation back to its original position
     const animated = await animateClose(destination);
 
+    // Fades out the dialog if the constellation animation cannot run
     if (!animated) {
       await animate(dialog, { opacity: 0 }, { duration: 0.2 });
     }
@@ -202,6 +208,7 @@ const ConstellationModal = ({
             className={styles.figure}
             style={{ width: origin.width * modalScale }}
           >
+            {/* Animates between constellation pages */}
             <AnimatePresence
               mode="wait"
               initial={false}
@@ -228,6 +235,7 @@ const ConstellationModal = ({
             ease: MODAL_EASE,
           }}
         >
+          {/* Animates the skill details when changing constellations */}
           <AnimatePresence mode="wait" initial={false} custom={pageDirection}>
             <motion.div key={pageKey} {...pageProps}>
               {details}
@@ -236,6 +244,7 @@ const ConstellationModal = ({
         </motion.div>
       </div>
 
+      {/* Provides previous and next constellation controls */}
       <ConstellationPager
         position={position}
         total={total}

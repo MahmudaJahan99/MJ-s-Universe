@@ -3,7 +3,7 @@
 }
 
 .connector {
-    stroke: var(--color-champagne, #d6b987);
+    stroke: var(--color-champagne);
     stroke-width: 0.8;
     stroke-opacity: 0.8;
     stroke-linecap: round;
@@ -13,30 +13,31 @@
 .name,
 .level {
     paint-order: stroke;
-    stroke: var(--color-void, #080b0e);
+    stroke: var(--color-void);
     stroke-width: 3;
     stroke-linejoin: round;
 }
 
 .name {
-    fill: var(--color-starlight, #e9e3d7);
-    font-family: var(--font-display, "Cormorant Garamond", serif);
-    font-size: 14px;
+    fill: var(--color-starlight);
+    font-family: var(--font-display);
+    font-size: var(--font-size-sm);
+
 }
 
 .level {
-    fill: var(--color-champagne, #d6b987);
-    font-family: var(--font-mono, "IBM Plex Mono", monospace);
-    font-size: 7px;
-    letter-spacing: 1.2px;
+    fill: var(--color-champagne);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xxs);
+    letter-spacing: 0.1em;
     text-transform: uppercase;
 }
 
 .filled {
-    fill: var(--color-champagne, #d6b987);
+    fill: var(--color-champagne);
 }
 
 .empty {
-    fill: var(--color-champagne, #d6b987);
+    fill: var(--color-champagne);
     opacity: 0.25;
 }

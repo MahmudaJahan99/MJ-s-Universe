@@ -37,7 +37,7 @@
             color-mix(in srgb, var(--color-nebula) 30%, var(--color-void)));
 }
 
-/* Back button positioned above the modal content */
+/* Back button */
 .backButton {
     position: absolute;
 
@@ -90,6 +90,7 @@
 
 /* Main layout containing the constellation and its details panel */
 .layout {
+    box-sizing: border-box;
     position: relative;
     display: grid;
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
@@ -105,7 +106,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: var(--space-5);
+    padding: var(--space-4);
 }
 
 /* Container for the constellation's animated figure */
@@ -125,12 +126,6 @@
     overflow: visible;
 }
 
-/* Keeps content clear of the pager */
-.layout {
-    box-sizing: border-box;
-    padding-bottom: 72px;
-}
-
 /* Positions the pagination controls below the content */
 .pager {
     position: absolute;
@@ -146,14 +141,30 @@
 
 /* Pagination navigation buttons */
 .pagerButton {
-    width: 44px;
-    height: 44px;
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+
+    padding: var(--space-2) var(--space-4);
 
     border: 1px solid var(--color-border);
     border-radius: var(--radius-full);
+
     background: var(--color-void);
     color: var(--color-text-primary);
+
+    white-space: nowrap;
     cursor: pointer;
+
+    width: 48px;
+    height: 48px;
+
+    transition:
+        background var(--duration-fast) var(--ease-standard),
+        border-color var(--duration-fast) var(--ease-standard),
+        color var(--duration-fast) var(--ease-standard);
 }
 
 .pagerButton:hover {
@@ -161,9 +172,13 @@
     color: var(--color-champagne);
 }
 
+.pagerButton:active {
+    transform: scale(0.97);
+}
+
 .pagerButton:focus-visible {
     outline: 2px solid var(--color-champagne);
-    outline-offset: 3px;
+    outline-offset: 5px;
 }
 
 /* Current page indicator */
@@ -188,9 +203,20 @@
     .layout {
         grid-template-columns: minmax(0, 1fr);
         align-content: start;
+        padding-bottom: var(--space-8)
     }
 
     .constellation {
         padding-top: 72px;
     }
+}
+
+/* ==================== REDUCED MOTION ==================== */
+@media (prefers-reduced-motion: reduce) {
+
+    .backButton,
+    .pagerButton {
+        transition: none;
+    }
+    
 }

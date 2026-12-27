@@ -91,6 +91,7 @@ const SkyMap = () => {
     setSelection({ categoryId, skillId, origin, direction: 1 });
   };
 
+  // Updates the selected constellation and resets the highlighted skill
   const handleNavigate = (direction: Direction) => {
     setSelection((current) => {
       if (!current) return current;
@@ -98,6 +99,7 @@ const SkyMap = () => {
       const index = positionedAsterisms.findIndex(
         (asterism) => asterism.id === current.categoryId,
       );
+
       // Adding the length keeps the result positive, so the list loops
       const count = positionedAsterisms.length;
       const next = positionedAsterisms[(index + direction + count) % count];

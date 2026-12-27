@@ -31,6 +31,7 @@
 .mapContainer:focus-visible {
   outline: 2px solid var(--color-champagne);
   outline-offset: 5px;
+  border-radius: var(--radius-lg);
 }
 
 .skyMap {
@@ -47,27 +48,11 @@
     overflow-y: hidden;
     overscroll-behavior-x: contain;
     scrollbar-width: thin;
-    scrollbar-color:
-      var(--color-nebula, #6d5c73) transparent;
     -webkit-overflow-scrolling: touch;
   }
 
   .skyMap {
-    width: 730px;
     max-width: none;
-  }
-
-  .mapContainer::-webkit-scrollbar {
-    height: 5px;
-  }
-
-  .mapContainer::-webkit-scrollbar-track {
-    background: transparent;
-  }
-
-  .mapContainer::-webkit-scrollbar-thumb {
-    border-radius: 10px;
-    background: var(--color-nebula, #6d5c73);
   }
 }
 

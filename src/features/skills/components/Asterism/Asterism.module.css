@@ -21,27 +21,27 @@
 
 /* Skill category */
 .category {
-    fill: var(--color-champagne, #d6b987);
-    font-family: var(--font-mono, monospace);
-    font-size: 8px;
-    font-weight: 500;
-    letter-spacing: 1.6px;
+    fill: var(--color-champagne);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xxs);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: 0.2em;
 }
 
 /* Name of the asterism */
 .name {
-    fill: var(--color-starlight, #e9e3d7);
-    font-family: var(--font-display, serif);
-    font-size: 16px;
-    font-weight: 400;
-    letter-spacing: 0.2px;
+    fill: var(--color-starlight);
+    font-family: var(--font-display);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-regular);
+    letter-spacing: 0.2em;
 }
 
 /* Connecting lines */
 .connections line {
-    stroke: var(--color-slate, #84918e);
-    stroke-width: 1.1;
-    stroke-opacity: 0.48;
+    stroke: var(--color-slate);
+    stroke-width: 1;
+    stroke-opacity: 0.5;
     stroke-linecap: round;
 }
 

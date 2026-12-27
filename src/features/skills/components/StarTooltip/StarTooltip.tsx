@@ -18,7 +18,7 @@ const SEGMENT_WIDTH = 8;
 const SEGMENT_STEP = 11; // segment + gap
 const INDICATOR_WIDTH = 30;
 
-// Entering: line first, then text. Leaving: text first, then line.
+// Animates the connector line before the text appears
 const lineVariants = {
   hidden: { pathLength: 0, opacity: 0 },
   visible: {
@@ -33,20 +33,21 @@ const lineVariants = {
   },
 };
 
+// Animates the tooltip text after the connector appears
 const textVariants = {
   hidden: { opacity: 0 },
   visible: { opacity: 1, transition: { duration: 0.2, delay: 0.15 } },
   exit: { opacity: 0, transition: { duration: 0.12 } },
 };
 
-// Reduced motion: a plain fade, with no drawing effect
+// Uses a simple fade instead of the drawing animation for reduced motion
 const fadeVariants = {
   hidden: { opacity: 0 },
   visible: { opacity: 1, transition: { duration: 0.15 } },
   exit: { opacity: 0, transition: { duration: 0.15 } },
 };
 
-// How many of the three segments each level fills
+// Maps each skill level to the number of filled indicator segments
 const levelRank: Record<SkillLevel, number> = {
   familiar: 1,
   comfortable: 2,
@@ -72,7 +73,7 @@ const StarTooltip = ({ star, skill, bounds, obstacles }: StarTooltipProps) => {
   const [width, setWidth] = useState<number | null>(null);
   const reduceMotion = useReducedMotion();
 
-  // Measure the real text before the browser paints
+  // Measures the rendered text to calculate the tooltip's width
   useLayoutEffect(() => {
     const name = nameRef.current;
     const level = levelRef.current;
@@ -87,6 +88,7 @@ const StarTooltip = ({ star, skill, bounds, obstacles }: StarTooltipProps) => {
     );
   }, [skill.id]);
 
+  // Calculates the tooltip position while avoiding nearby obstacles
   const { side, box, connector } = getLabelPlacement({
     star,
     size: { width: width ?? 0, height: LABEL_HEIGHT },
@@ -101,6 +103,7 @@ const StarTooltip = ({ star, skill, bounds, obstacles }: StarTooltipProps) => {
     indicatorX: (box.width - INDICATOR_WIDTH) / 2,
   };
 
+  // Aligns the text and indicator according to the tooltip's position
   const alignments: Record<LabelSide, Alignment> = {
     right: { anchor: "start", textX: 0, indicatorX: 0 },
     left: {
@@ -130,7 +133,7 @@ const StarTooltip = ({ star, skill, bounds, obstacles }: StarTooltipProps) => {
         variants={reduceMotion ? fadeVariants : lineVariants}
       />
 
-      {/* The outer group positions; the inner one animates */}
+      {/* Positions the tooltip separately from its animation */}
       <g transform={`translate(${box.x} ${box.y})`}>
         <motion.g variants={reduceMotion ? fadeVariants : textVariants}>
           <text
@@ -153,6 +156,7 @@ const StarTooltip = ({ star, skill, bounds, obstacles }: StarTooltipProps) => {
             {skillLevels.find((level) => level.id === skill.level)?.title}
           </text>
 
+          {/* Displays the skill level using three indicator segments */}
           {[0, 1, 2].map((index) => (
             <rect
               key={index}

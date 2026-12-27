@@ -23,12 +23,14 @@ const ConstellationPager = ({
   onNavigate,
 }: ConstellationPagerProps) => {
   return (
+    // Fades out the pager when the modal closes
     <motion.nav
       className={styles.pager}
       aria-label="Constellations"
       initial={{ opacity: 0 }}
       animate={{ opacity: isClosing ? 0 : 1 }}
     >
+      {/* Navigates to the previous constellation */}
       <button
         ref={previousRef}
         type="button"
@@ -39,11 +41,13 @@ const ConstellationPager = ({
         ←
       </button>
 
+      {/* Announces the current position and constellation name */}
       <span className={styles.counter} aria-live="polite" aria-atomic="true">
         {position} / {total}
         <span className={styles.srOnly}> {label}</span>
       </span>
 
+      {/* Navigates to the next constellation */}
       <button
         ref={nextRef}
         type="button"

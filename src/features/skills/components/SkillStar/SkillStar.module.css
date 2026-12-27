@@ -16,14 +16,14 @@
     pointer-events: none;
 
     transition:
-        opacity 350ms var(--ease-standard),
-        transform 350ms var(--ease-standard);
+        opacity var(--duration-fast) var(--ease-standard),
+        transform var(--duration-fast) var(--ease-standard);
 }
 
 .glow {
     fill: var(--color-champagne);
     opacity: 0.1;
-    filter: blur(8px);
+    filter: blur(6px);
 
     transition:
         opacity var(--duration-fast) var(--ease-standard),
