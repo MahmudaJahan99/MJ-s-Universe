@@ -1,10 +1,13 @@
 ```text
+|   dist/
 |   node_modules/
 |   public/
 |   ├── icons/
 |   |   └── logo.png
 |   ├── images/
-|   |   └── mj_editorial.png
+|   |   ├── projects/
+|   |   ├── mj_editorial.jpg
+|   |   └── skills_nebula.jpeg
 |   ├── videos/
 |   |   ├── universe-birth.mp4
 |   |   └── universe-loop.mp4
@@ -50,14 +53,26 @@
 |   |   |   |       ├── StardustTitle.module.css
 |   |   |   |       └── StardustTitle.tsx
 |   |   |   ├── hooks/
-|   |   |   |   └── useHeroReveal.ts
-|   |   |   └── types/
-|   |   |       └── hero.types.ts
+|   |   |   |   ├── useHeroReveal.ts
+|   |   |   |   └── usePrefersReducedMotion.ts
+|   |   |   ├── types/
+|   |   |   |   ├── hero.types.ts
+|   |   |   |   └── stardust.types.ts
+|   |   |   └── utils/
+|   |   |       └── particleUtils.ts
 |   |   ├── intro/
-|   |   |   └── components/
-|   |   |       └── IntroSequence/
-|   |   |           ├── IntroSequence.module.css
-|   |   |           └── IntroSequence.tsx
+|   |   |   ├── components/
+|   |   |   |   ├── IntroControls/
+|   |   |   |   |   └──IntroControls.tsx
+|   |   |   |   ├── IntroEntryScreen/
+|   |   |   |   |   └──IntroEntryScreen.tsx
+|   |   |   |   └── IntroSequence/
+|   |   |   |       ├── IntroSequence.module.css
+|   |   |   |       └── IntroSequence.tsx
+|   |   |   └── hooks/
+|   |   |       ├── useEscapeKey.ts
+|   |   |       ├── useIntroFocus.ts
+|   |   |       └── useIntroPlayback.ts
 |   |   ├── projects/
 |   |   |   ├── components/
 |   |   |   |   ├── ProjectCard/
@@ -77,16 +92,44 @@
 |   |   |       └── project.types.ts
 |   |   └── skills
 |   |   |   ├── components/
+|   |   |   |   ├── Asterism/
+|   |   |   |   |   ├── Asterism.module.css
+|   |   |   |   |   └── Asterism.tsx
+|   |   |   |   ├── ConstellationModal/
+|   |   |   |   |   ├── ConstellationModal.module.css
+|   |   |   |   |   ├── ConstellationModal.tsx
+|   |   |   |   |   └── ConstellationPager.tsx
+|   |   |   |   ├── SkillDetails/
+|   |   |   |   |   ├── SkillDetails.module.css
+|   |   |   |   |   └── SkillDetails.tsx
+|   |   |   |   ├── SkillsSection/
+|   |   |   |   |   ├── SkillsSection.module.css
+|   |   |   |   |   └── SkillsSection.tsx
+|   |   |   |   ├── SkillStar/
+|   |   |   |   |   ├── SkillStar.module.css
+|   |   |   |   |   └── SkillStar.tsx
+|   |   |   |   ├── SkyMap/
+|   |   |   |   |   ├── SkyMap.module.css
+|   |   |   |   |   └── SkyMap.tsx
+|   |   |   |   └── StarTooltip/
+|   |   |   |      ├── StarTooltip.module.css
+|   |   |   |      └── StarTooltip.tsx
 |   |   |   ├── data/
 |   |   |   |   ├── asterism-layout.data.ts
 |   |   |   |   ├── constellations.data.ts
 |   |   |   |   └── skills.data.ts
+|   |   |   ├── hooks/
+|   |   |   |   └── useModalAnimation.ts
 |   |   |   ├── types/
 |   |   |   |   ├── constellations.types.ts
 |   |   |   |   └── skills.types.ts
 |   |   |   ├── utils/
 |   |   |   |   ├── buildSkyMapData.ts
+|   |   |   |   ├── getAsterismViewBox.ts
+|   |   |   |   ├── getLabelPlacement.ts
+|   |   |   |   ├── getScreenRect.ts
 |   |   |   |   ├── projectAsterism.ts
+|   |   |   |   ├── skillIconMap.ts
 |   |   |   |   ├── testSkyMap.ts
 |   |   |   |   └── validateConstellations.ts
 |   ├── styles/
