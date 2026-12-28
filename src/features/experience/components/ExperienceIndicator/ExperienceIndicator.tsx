@@ -1,10 +1,10 @@
+import { useEffect, useRef } from "react";
 import {
+  animate,
   motion,
   useMotionValue,
   useMotionValueEvent,
-  useSpring,
   useTransform,
-  useVelocity,
   type MotionValue,
 } from "framer-motion";
 
@@ -24,20 +24,25 @@ const ExperienceIndicator = ({ scrollProgress }: ExperienceIndicatorProps) => {
     ["0%", "100%"],
   );
 
-  const velocity = useVelocity(scrollProgress);
-
-  // 1 while moving, 0 while still. The spring turns the switch into a fade.
-  const isMoving = useTransform(velocity, (v): number =>
-    Math.abs(v) > 0.01 ? 1 : 0,
-  );
-  const trailOpacity = useSpring(isMoving, { stiffness: 80, damping: 20 });
-
+  const trailOpacity = useMotionValue(0);
   // Flip the trail when scrolling up, and remember the direction when stopped
   const trailDirection = useMotionValue(1);
+  const hideTimer = useRef<number | undefined>(undefined);
 
-  useMotionValueEvent(velocity, "change", (v) => {
-    if (Math.abs(v) > 0.01) trailDirection.set(v > 0 ? 1 : -1);
+  useMotionValueEvent(scrollProgress, "change", (latest) => {
+    const previous = scrollProgress.getPrevious() ?? latest;
+    if (latest !== previous) trailDirection.set(latest > previous ? 1 : -1);
+
+    animate(trailOpacity, 1, { duration: 0.3 });
+
+    // Every movement restarts the 3-second countdown
+    window.clearTimeout(hideTimer.current);
+    hideTimer.current = window.setTimeout(() => {
+      animate(trailOpacity, 0, { duration: 0.6 });
+    }, 3000);
   });
+
+  useEffect(() => () => window.clearTimeout(hideTimer.current), []);
 
   return (
     <motion.div

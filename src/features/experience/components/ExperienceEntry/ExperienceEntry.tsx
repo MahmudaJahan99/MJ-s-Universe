@@ -30,7 +30,7 @@ const ExperienceEntry = ({ entry, index, state }: ExperienceEntryProps) => {
       </div>
 
       {/* Decorative milestone marker */}
-      <span className={styles.marker} data-journey-marker aria-hidden="true" />
+      <span className={styles.marker} data-experience-marker aria-hidden="true" />
     </li>
   );
 };

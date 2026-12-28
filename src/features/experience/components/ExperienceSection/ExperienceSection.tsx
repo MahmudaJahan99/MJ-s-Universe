@@ -15,7 +15,7 @@ const ExperienceSection = () => {
 
   const { scrollYProgress } = useScroll({
     target: timelineRef,
-    offset: ["start 80%", "end 20%"],
+    offset: ["start 80%", "end 80%"],
   });
 
   const { activeIndex, passedIndex } = useActiveExperienceEntry(
