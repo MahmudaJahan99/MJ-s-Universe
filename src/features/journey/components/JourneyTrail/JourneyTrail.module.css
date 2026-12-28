@@ -38,7 +38,7 @@
     transform-origin: top;
 }
 
-/* Mobile track position */
+/* ==================== RESPONSIVE ==================== */
 @media (max-width: 640px) {
     .track {
         left: 16px;
