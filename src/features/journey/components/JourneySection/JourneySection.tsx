@@ -34,6 +34,15 @@ const JourneySection = () => {
           A JOURNEY THROUGH THE UNKNOWN
         </h2>
 
+        <div className={styles.dust} aria-hidden="true">
+          <span className={`${styles.dustParticle} ${styles.dustOne}`} />
+          <span className={`${styles.dustParticle} ${styles.dustTwo}`} />
+          <span className={`${styles.dustParticle} ${styles.dustThree}`} />
+          <span className={`${styles.dustParticle} ${styles.dustFour}`} />
+          <span className={`${styles.dustParticle} ${styles.dustFive}`} />
+          <span className={`${styles.dustParticle} ${styles.dustSix}`} />
+        </div>
+
         <JourneyTrail
           containerRef={timelineRef}
           scrollProgress={scrollYProgress}
