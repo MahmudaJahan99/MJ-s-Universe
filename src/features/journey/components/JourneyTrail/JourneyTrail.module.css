@@ -1,0 +1,46 @@
+.container {
+    position: relative;
+    width: 100%;
+    max-width: 1000px;
+    margin-inline: auto;
+}
+
+/* Static golden track */
+.track {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    z-index: 0;
+
+    width: 1px;
+
+    background: rgb(214 185 135 / 18%);
+    transform: translateX(-50%);
+}
+
+/* Scroll-controlled illumination */
+.illuminatedTrail {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+
+    background: linear-gradient(to bottom,
+            var(--color-champagne),
+            var(--color-starlight));
+
+    box-shadow:
+        0 0 5px var(--color-champagne),
+        0 0 12px rgb(214 185 135 / 45%);
+
+    transform-origin: top;
+}
+
+/* Mobile track position */
+@media (max-width: 640px) {
+    .track {
+        left: 16px;
+    }
+}

@@ -1,5 +1,7 @@
 import { journeyEntries } from "../../data/journey.data";
+
 import JourneyEntry from "../JourneyEntry/JourneyEntry";
+import JourneyTrail from "../JourneyTrail/JourneyTrail";
 
 import styles from "./JourneySection.module.css";
 
@@ -21,11 +23,13 @@ const JourneySection = () => {
           </p>
         </header>
 
-        <ol className={styles.timeline}>
-          {journeyEntries.map((entry, index) => (
-            <JourneyEntry key={entry.id} entry={entry} index={index} />
-          ))}
-        </ol>
+        <JourneyTrail>
+          <ol className={styles.timeline}>
+            {journeyEntries.map((entry, index) => (
+              <JourneyEntry key={entry.id} entry={entry} index={index} />
+            ))}
+          </ol>
+        </JourneyTrail>
       </div>
     </section>
   );
