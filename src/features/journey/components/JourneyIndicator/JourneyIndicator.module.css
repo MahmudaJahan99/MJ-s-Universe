@@ -1,7 +1,7 @@
 .indicator {
     position: absolute;
     left: 50%;
-    z-index: 2;
+    z-index: var(--z-content);
 
     display: grid;
     place-items: center;
@@ -35,54 +35,9 @@
     height: 100%;
 }
 
-/* Fading light trail behind the star */
-.particleTrail {
+.trailFade {
     position: absolute;
-    bottom: calc(50% + 7px);
-    left: 50%;
-
-    width: 2px;
-    height: 32px;
-
-    background: linear-gradient(to top,
-            var(--color-champagne),
-            rgb(214 185 135 / 35%) 45%,
-            transparent);
-
-    transform: translateX(-50%);
-}
-
-/* Individual trailing particles */
-.particle {
-    position: absolute;
-    top: 35%;
-    left: 50%;
-
-    width: 3px;
-    height: 3px;
-
-    border-radius: 50%;
-    background: var(--color-starlight);
-    box-shadow: 0 0 6px var(--color-champagne);
-
-    opacity: 0.8;
-    transform: translateX(-50%);
-}
-
-.particleTwo {
-    top: 65%;
-    left: 25%;
-    width: 2px;
-    height: 2px;
-    opacity: 0.5;
-}
-
-.particleThree {
-    top: 85%;
-    left: 75%;
-    width: 2px;
-    height: 2px;
-    opacity: 0.35;
+    inset: 0;
 }
 
 /* Subtle autonomous visual movement */

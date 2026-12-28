@@ -1,0 +1,60 @@
+/* A zero-size point at the centre of the star, where sparks are born */
+.trail {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+}
+
+/* Soft tapering light behind the sparks */
+.trail::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: -7px;
+    width: 14px;
+    height: 130px;
+
+    background: linear-gradient(to top,
+            rgb(233 227 215 / 70%),
+            rgb(214 185 135 / 30%) 35%,
+            transparent);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    filter: blur(3px);
+}
+
+.spark {
+     max-width: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    overflow: visible;
+    opacity: 0;
+    filter: drop-shadow(0 0 3px currentColor);
+
+    animation: fly ease-out infinite;
+}
+
+@keyframes fly {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.4);
+    }
+
+    12% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform:
+            translate(-50%, -50%) translate(var(--drift), var(--rise)) rotate(var(--spin)) scale(0.15);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .trail {
+        display: none;
+    }
+}
