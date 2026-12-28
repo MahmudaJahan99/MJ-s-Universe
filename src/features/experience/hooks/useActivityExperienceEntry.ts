@@ -1,18 +1,18 @@
 import { useEffect, useState, type RefObject } from "react";
 import type { MotionValue } from "framer-motion";
 
-type ExperieceState = {
+type ExperienceState = {
   activeIndex: number | null;
   passedIndex: number;
 };
 
 const HIT_RADIUS = 24;
 
-const useActiveExperieceEntry = (
+const useActiveExperienceEntry = (
   timelineRef: RefObject<HTMLDivElement | null>,
   scrollProgress: MotionValue<number>,
 ) => {
-  const [experieceState, setExperieceState] = useState<ExperieceState>({
+  const [experienceState, setExperienceState] = useState<ExperienceState>({
     activeIndex: null,
     passedIndex: -1,
   });
@@ -69,7 +69,7 @@ const useActiveExperieceEntry = (
         // Activate only when the star is close enough to a marker.
         const activeIndex = closestDistance <= HIT_RADIUS ? closestIndex : null;
 
-        setExperieceState((previous) => {
+        setExperienceState((previous) => {
           if (
             previous.activeIndex === activeIndex &&
             previous.passedIndex === passedIndex
@@ -100,7 +100,7 @@ const useActiveExperieceEntry = (
     };
   }, [timelineRef, scrollProgress]);
 
-  return experieceState;
+  return experienceState;
 };
 
-export default useActiveExperieceEntry;
+export default useActiveExperienceEntry;

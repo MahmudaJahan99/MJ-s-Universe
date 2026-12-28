@@ -1,21 +1,21 @@
 import type { ReactNode, RefObject } from "react";
 import { motion, useTransform, type MotionValue } from "framer-motion";
 
-import ExperieceIndicator from "../ExperieceIndicator/ExperieceIndicator";
+import ExperienceIndicator from "../ExperienceIndicator/ExperienceIndicator";
 
-import styles from "./ExperieceTrail.module.css";
+import styles from "./ExperienceTrail.module.css";
 
-type ExperieceTrailProps = {
+type ExperienceTrailProps = {
   children: ReactNode;
   containerRef: RefObject<HTMLDivElement | null>;
   scrollProgress: MotionValue<number>;
 };
 
-const ExperieceTrail = ({
+const ExperienceTrail = ({
   children,
   containerRef,
   scrollProgress,
-}: ExperieceTrailProps) => {
+}: ExperienceTrailProps) => {
   const trailHeight = useTransform(scrollProgress, [0, 1], ["0%", "100%"]);
 
   return (
@@ -27,11 +27,11 @@ const ExperieceTrail = ({
         />
       </div>
 
-      <ExperieceIndicator scrollProgress={scrollProgress} />
+      <ExperienceIndicator scrollProgress={scrollProgress} />
 
       {children}
     </div>
   );
 };
 
-export default ExperieceTrail;
+export default ExperienceTrail;

@@ -10,13 +10,13 @@ import {
 
 import SparkTrail from "./SparkTrail/SparkTrail";
 
-import styles from "./ExperieceIndicator.module.css";
+import styles from "./ExperienceIndicator.module.css";
 
-type ExperieceIndicatorProps = {
+type ExperienceIndicatorProps = {
   scrollProgress: MotionValue<number>;
 };
 
-const ExperieceIndicator = ({ scrollProgress }: ExperieceIndicatorProps) => {
+const ExperienceIndicator = ({ scrollProgress }: ExperienceIndicatorProps) => {
   // Maps scroll progress to the indicator's vertical position
   const indicatorPosition = useTransform(
     scrollProgress,
@@ -69,4 +69,4 @@ const ExperieceIndicator = ({ scrollProgress }: ExperieceIndicatorProps) => {
   );
 };
 
-export default ExperieceIndicator;
+export default ExperienceIndicator;
