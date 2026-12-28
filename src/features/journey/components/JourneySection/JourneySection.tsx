@@ -11,7 +11,7 @@ import useActiveJourneyEntry from "../../hooks/useActivityJourneyEntry";
 import styles from "./JourneySection.module.css";
 
 const JourneySection = () => {
-  const timelineRef = useRef<HTMLOListElement>(null);
+  const timelineRef = useRef<HTMLDivElement>(null);
 
   const { scrollYProgress } = useScroll({
     target: timelineRef,
