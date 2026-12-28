@@ -44,6 +44,27 @@
 |   |   |   |       └── AboutVisualColumn.tsx
 |   |   |   └── data/
 |   |   |       └── about.data.ts
+|   |   ├── experience/
+|   |   |   ├── components/
+|   |   |   |   ├── ExperienceEntry/
+|   |   |   |   |   ├── ExperienceEntry.module.css
+|   |   |   |   |   └── ExperienceEntry.tsx
+|   |   |   |   ├── ExperienceIndicator/
+|   |   |   |   |   ├── SparkTrail
+|   |   |   |   |   |  ├── SparkTrail.module.css
+|   |   |   |   |   |  └── SparkTrail.tsx
+|   |   |   |   |   ├── ExperienceIndicator.module.css
+|   |   |   |   |   └── ExperienceIndicator.tsx
+|   |   |   |   ├── ExperienceSection/
+|   |   |   |   |   ├── ExperienceSection.module.css
+|   |   |   |   |   └── ExperienceSection.tsx
+|   |   |   |   └── ExperienceTrail/
+|   |   |   |       ├── ExperienceTrail.module.css
+|   |   |   |       └── ExperienceTrail.tsx
+|   |   |   ├── data/
+|   |   |   |   └── experience.data.ts
+|   |   |   └── hooks/
+|   |   |       └── useActivityExperienceEntry.ts
 |   |   ├── hero/
 |   |   |   ├── components/
 |   |   |   |   ├── HeroSection/

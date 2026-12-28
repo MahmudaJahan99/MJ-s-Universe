@@ -1,0 +1,158 @@
+.entry {
+    position: relative;
+    z-index: var(--z-background);
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr);
+    align-items: center;
+
+    min-height: 190px;
+}
+
+/* Positions the milestone content on the left */
+.left .content {
+    grid-column: 1;
+    text-align: right;
+}
+
+/* Positions the milestone content on the right */
+.right .content {
+    grid-column: 3;
+    text-align: left;
+}
+
+/* Default milestone appearance */
+.content {
+    padding: var(--space-4);
+    transition:
+        opacity var(--duration-medium-alt) var(--ease-cinematic),
+        filter var(--duration-medium-alt) var(--ease-cinematic);
+}
+
+/* Upcoming milestones */
+.upcoming .content {
+    opacity: 0.3;
+    filter: saturate(0.5);
+}
+
+/* Previously visited milestones */
+.visited .content {
+    opacity: 0.7;
+}
+
+/* Active milestone */
+.active .content {
+    opacity: 1;
+    filter: none;
+}
+
+/* Time Duration */
+.meta {
+    display: flex;
+    align-items: center;
+    margin: 0;
+
+    color: var(--color-accent-secondary);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    letter-spacing: 0.1em;
+}
+
+.left .meta {
+    justify-content: flex-end;
+}
+
+.title {
+    margin: var(--space-2) 0;
+    color: var(--color-text-primary);
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 2vw, 1.7rem);
+    font-weight: var(--font-weight-medium);
+}
+
+.place {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-family: var(--font-body);
+    font-size: var(--font-size-xs);
+}
+
+/* Central milestone marker */
+.marker {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: center;
+    z-index: var(--z-content);
+
+    width: 10px;
+    height: 10px;
+    border-radius: var(--radius-full);
+
+    background: var(--color-slate);
+    opacity: 0.35;
+
+    transition:
+        background var(--duration-medium-alt) var(--ease-cinematic),
+        opacity var(--duration-medium-alt) var(--ease-cinematic),
+        box-shadow var(--duration-medium-alt) var(--ease-cinematic);
+}
+
+/* Upcoming markers */
+.upcoming .marker {
+    background: var(--color-slate);
+    opacity: 0.35;
+    box-shadow: none;
+}
+
+/* Visited markers */
+.visited .marker {
+    background: var(--color-champagne);
+    opacity: 1;
+
+    box-shadow: 0 0 9px rgb(214 185 135 / 45%);
+}
+
+/* Active marker */
+.active .marker {
+    background: var(--color-starlight);
+    opacity: 1;
+
+    box-shadow:
+        0 0 6px var(--color-starlight),
+        0 0 14px 3px var(--color-champagne),
+        0 0 28px 5px rgb(214 185 135 / 20%);
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 640px) {
+    .entry {
+        grid-template-columns: 32px minmax(0, 1fr);
+        min-height: 160px;
+    }
+
+    .content,
+    .left .content,
+    .right .content {
+        grid-column: 2;
+        text-align: left;
+        padding-block: 0;
+    }
+
+    .left .meta {
+        justify-content: flex-start;
+    }
+
+    .marker {
+        grid-column: 1;
+    }
+}
+
+/* ==================== REDUCED MOTION ==================== */
+@media (prefers-reduced-motion: reduce) {
+
+    .content,
+    .marker {
+        transition: none;
+    }
+
+}

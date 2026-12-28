@@ -1,0 +1,275 @@
+.experience {
+  position: relative;
+  isolation: isolate;
+  padding: var(--page-gutter);
+  padding-bottom: max(var(--page-gutter), 20vh);
+}
+
+/* Subtle cosmic atmosphere */
+.experience::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+
+  background:
+    radial-gradient(ellipse 45% 35% at 8% 22%,
+      rgb(23 35 33 / 45%) 0%,
+      transparent 100%),
+    radial-gradient(ellipse 40% 35% at 92% 68%,
+      rgb(109 92 115 / 28%) 0%,
+      transparent 100%),
+    radial-gradient(ellipse 35% 30% at 50% 48%,
+      rgb(23 35 33 / 18%) 0%,
+      transparent 100%);
+}
+
+/* Sparse distant star field */
+.experience::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+
+  opacity: 0.55;
+
+  background-image:
+    radial-gradient(1px 1px at 12% 8%, var(--color-starlight) 50%, transparent 100%),
+    radial-gradient(1px 1px at 78% 14%, var(--color-starlight) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 91% 32%, var(--color-champagne) 50%, transparent 100%),
+    radial-gradient(1px 1px at 24% 38%, var(--color-starlight) 50%, transparent 100%),
+    radial-gradient(1px 1px at 67% 52%, var(--color-starlight) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 8% 69%, var(--color-champagne) 50%, transparent 100%),
+    radial-gradient(1px 1px at 84% 82%, var(--color-starlight) 50%, transparent 100%),
+    radial-gradient(1px 1px at 42% 93%, var(--color-starlight) 50%, transparent 100%);
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+
+  width: 100%;
+  max-width: var(--container-width);
+  margin-inline: auto;
+}
+
+.container>* {
+  position: relative;
+  z-index: 1;
+}
+
+
+.container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+
+  background-image:
+    radial-gradient(1.5px 1.5px at 18% 18%, var(--color-starlight) 50%, transparent 100%),
+    radial-gradient(1px 1px at 73% 35%, var(--color-champagne) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 88% 61%, var(--color-starlight) 50%, transparent 100%),
+    radial-gradient(1px 1px at 35% 77%, var(--color-starlight) 50%, transparent 100%);
+
+  opacity: 0.2;
+  animation: star-twinkle 5s ease-in-out infinite alternate;
+}
+
+@keyframes star-twinkle {
+  0% {
+    opacity: 0.12;
+  }
+
+  50% {
+    opacity: 0.4;
+  }
+
+  100% {
+    opacity: 0.18;
+  }
+}
+
+.sectionTitle {
+  text-align: center;
+  margin-bottom: var(--space-5);
+
+  color: var(--color-accent-primary);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+
+  letter-spacing: 0.2em;
+  line-height: 1.8;
+}
+
+/* Timeline layout */
+.timeline {
+  position: relative;
+
+  margin: 0;
+  padding: var(--space-5) 0;
+
+  list-style: none;
+}
+
+
+/* Individual floating cosmic dust particles */
+.dust {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.container>.dust {
+  position: absolute;
+  z-index: 0;
+}
+
+.dustParticle {
+  position: absolute;
+  display: block;
+
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+
+  background: var(--color-starlight);
+
+  box-shadow:
+    0 0 5px rgb(233 227 215 / 55%),
+    0 0 12px rgb(214 185 135 / 30%);
+
+  opacity: 0;
+  animation: dust-float 14s ease-in-out infinite;
+}
+
+.dustOne {
+  top: 12%;
+  left: 17%;
+  animation-duration: 18s;
+}
+
+.dustTwo {
+  top: 28%;
+  left: 83%;
+  width: 2px;
+  height: 2px;
+  animation-duration: 22s;
+  animation-delay: -6s;
+}
+
+.dustThree {
+  top: 46%;
+  left: 12%;
+  width: 4px;
+  height: 4px;
+  animation-duration: 20s;
+  animation-delay: -10s;
+}
+
+.dustFour {
+  top: 61%;
+  left: 88%;
+  width: 2px;
+  height: 2px;
+  animation-duration: 17s;
+  animation-delay: -4s;
+}
+
+.dustFive {
+  top: 78%;
+  left: 23%;
+  animation-duration: 23s;
+  animation-delay: -12s;
+}
+
+.dustSix {
+  top: 89%;
+  left: 76%;
+  width: 3px;
+  height: 3px;
+  animation-duration: 19s;
+  animation-delay: -8s;
+}
+
+@keyframes dust-float {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+  }
+
+  20% {
+    opacity: 0.55;
+  }
+
+  50% {
+    opacity: 0.7;
+    transform: translate3d(12px, -24px, 0);
+  }
+
+  80% {
+    opacity: 0.35;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(-8px, -42px, 0);
+  }
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 640px) {
+  .experience::before {
+    background:
+      radial-gradient(ellipse 85% 22% at 0% 18%,
+        rgb(23 35 33 / 30%) 0%,
+        transparent 100%),
+      radial-gradient(ellipse 80% 20% at 100% 78%,
+        rgb(109 92 115 / 12%) 0%,
+        transparent 100%),
+      radial-gradient(ellipse 90% 20% at 50% 48%,
+        rgb(23 35 33 / 12%) 0%,
+        transparent 100%);
+  }
+
+  .experience::after {
+    opacity: 0.35;
+  }
+
+  .container::before {
+    opacity: 0.12;
+    animation-duration: 7s;
+  }
+
+  .timeline {
+    padding-left: 0;
+  }
+
+  .dustParticle {
+    opacity: 0;
+    animation-duration: 26s;
+  }
+
+  .dustThree,
+  .dustFive {
+    display: none;
+  }
+}
+
+/* ==================== REDUCED MOTION ==================== */
+@media (prefers-reduced-motion: reduce) {
+  .container::before {
+    animation: none;
+    opacity: 0.2;
+  }
+
+  .dustParticle {
+    animation: none;
+    opacity: 0.3;
+  }
+}
