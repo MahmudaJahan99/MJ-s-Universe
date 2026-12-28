@@ -18,8 +18,8 @@
     position: relative;
     z-index: 1;
 
-    width: 22px;
-    height: 22px;
+    width: 24px;
+    height: 24px;
 
     filter:
         drop-shadow(0 0 4px var(--color-starlight)) drop-shadow(0 0 9px var(--color-champagne)) drop-shadow(0 0 17px rgb(214 185 135 / 55%));
@@ -65,15 +65,17 @@
         filter:
             drop-shadow(0 0 6px var(--color-starlight)) drop-shadow(0 0 13px var(--color-champagne)) drop-shadow(0 0 20px rgb(214 185 135 / 65%));
     }
+
 }
 
+/* ==================== RESPONSIVE ==================== */
 @media (max-width: 640px) {
     .indicator {
         left: 16px;
     }
 }
 
-/* Respect reduced-motion preferences */
+/* ==================== REDUCED MOTION ==================== */
 @media (prefers-reduced-motion: reduce) {
     .star {
         animation: none;

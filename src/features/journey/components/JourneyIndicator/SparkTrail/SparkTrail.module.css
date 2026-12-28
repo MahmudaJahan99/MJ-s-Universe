@@ -25,7 +25,7 @@
 }
 
 .spark {
-     max-width: none;
+    max-width: none;
     position: absolute;
     top: 0;
     left: 0;
@@ -53,6 +53,7 @@
     }
 }
 
+/* ==================== REDUCED MOTION ==================== */
 @media (prefers-reduced-motion: reduce) {
     .trail {
         display: none;
