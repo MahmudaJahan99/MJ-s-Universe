@@ -30,15 +30,9 @@ const JourneySection = () => {
       aria-labelledby="journey-title"
     >
       <div className={styles.container}>
-        <header className={styles.header}>
-          <h2 id="journey-title" className={styles.sectionTitle}>
-            A JOURNEY THROUGH THE UNKNOWN
-          </h2>
-
-          <p className={styles.subtitle}>
-            Every step forward reveals a new horizon.
-          </p>
-        </header>
+        <h2 id="journey-title" className={styles.sectionTitle}>
+          A JOURNEY THROUGH THE UNKNOWN
+        </h2>
 
         <JourneyTrail
           containerRef={timelineRef}
