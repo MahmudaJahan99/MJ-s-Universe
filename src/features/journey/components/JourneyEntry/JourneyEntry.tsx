@@ -10,13 +10,6 @@ type JourneyEntryProps = {
   state: JourneyEntryState;
 };
 
-const typeLabels = {
-  education: "Education",
-  work: "Work",
-  project: "Project",
-  milestone: "Milestone",
-};
-
 const JourneyEntry = ({ entry, index, state }: JourneyEntryProps) => {
   const positionClass = index % 2 === 0 ? styles.left : styles.right;
 
@@ -29,8 +22,6 @@ const JourneyEntry = ({ entry, index, state }: JourneyEntryProps) => {
       <div className={styles.content}>
         <p className={styles.meta}>
           <span>{entry.period}</span>
-          <span className={styles.separator}>·</span>
-          <span>{typeLabels[entry.type]}</span>
         </p>
 
         <h3 className={styles.title}>{entry.title}</h3>

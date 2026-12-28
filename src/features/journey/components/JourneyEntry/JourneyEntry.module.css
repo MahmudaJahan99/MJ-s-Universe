@@ -1,9 +1,11 @@
 .entry {
     position: relative;
-    z-index: 1;
+    z-index: var(--z-background);
+
     display: grid;
     grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr);
     align-items: center;
+
     min-height: 190px;
 }
 
@@ -23,13 +25,13 @@
 .content {
     padding: var(--space-4);
     transition:
-        opacity 600ms ease,
-        filter 600ms ease;
+        opacity var(--duration-medium-alt) var(--ease-cinematic),
+        filter var(--duration-medium-alt) var(--ease-cinematic);
 }
 
 /* Upcoming milestones */
 .upcoming .content {
-    opacity: 0.32;
+    opacity: 0.3;
     filter: saturate(0.5);
 }
 
@@ -44,20 +46,16 @@
     filter: none;
 }
 
-.active .title {
-    text-shadow: 0 0 24px rgb(214 185 135 / 15%);
-}
-
+/* Time Duration */
 .meta {
     display: flex;
     align-items: center;
-    gap: var(--space-2);
     margin: 0;
 
-    color: var(--color-champagne);
+    color: var(--color-accent-secondary);
     font-family: var(--font-mono);
     font-size: var(--font-size-xs);
-    letter-spacing: 0.08em;
+    letter-spacing: 0.1em;
 }
 
 .left .meta {
@@ -69,7 +67,7 @@
     color: var(--color-text-primary);
     font-family: var(--font-display);
     font-size: clamp(1.25rem, 2vw, 1.7rem);
-    font-weight: var(--font-weight-regular);
+    font-weight: var(--font-weight-medium);
 }
 
 .place {
@@ -79,29 +77,24 @@
     font-size: var(--font-size-xs);
 }
 
-.separator {
-    opacity: 0.6;
-}
-
 /* Central milestone marker */
 .marker {
     grid-column: 2;
     grid-row: 1;
     justify-self: center;
-    z-index: 1;
+    z-index: var(--z-content);
 
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
+    width: 10px;
+    height: 10px;
+    border-radius: var(--radius-full);
 
     background: var(--color-slate);
     opacity: 0.35;
 
     transition:
-        background 600ms ease,
-        opacity 600ms ease,
-        box-shadow 600ms ease,
-        transform 600ms ease;
+        background var(--duration-medium-alt) var(--ease-cinematic),
+        opacity var(--duration-medium-alt) var(--ease-cinematic),
+        box-shadow var(--duration-medium-alt) var(--ease-cinematic);
 }
 
 /* Upcoming markers */
@@ -114,16 +107,13 @@
 /* Visited markers */
 .visited .marker {
     background: var(--color-champagne);
-    opacity: 0.8;
+    opacity: 1;
 
     box-shadow: 0 0 9px rgb(214 185 135 / 45%);
 }
 
 /* Active marker */
 .active .marker {
-    width: 11px;
-    height: 11px;
-
     background: var(--color-starlight);
     opacity: 1;
 
@@ -131,22 +121,9 @@
         0 0 6px var(--color-starlight),
         0 0 14px 3px var(--color-champagne),
         0 0 28px 5px rgb(214 185 135 / 20%);
-
-    transform: scale(1.1);
 }
 
-/* .current .marker {
-    width: 11px;
-    height: 11px;
-
-    background: var(--color-starlight);
-    box-shadow:
-        0 0 6px var(--color-starlight),
-        0 0 14px 3px var(--color-champagne),
-        0 0 28px 5px rgb(214 185 135 / 20%);
-} */
-
-/* Mobile layout */
+/* ==================== RESPONSIVE ==================== */
 @media (max-width: 640px) {
     .entry {
         grid-template-columns: 32px minmax(0, 1fr);
@@ -158,7 +135,7 @@
     .right .content {
         grid-column: 2;
         text-align: left;
-        padding: var(--space-3) 0;
+        padding-block: 0;
     }
 
     .left .meta {
@@ -170,7 +147,7 @@
     }
 }
 
-/* Respect reduced-motion preferences */
+/* ==================== REDUCED MOTION ==================== */
 @media (prefers-reduced-motion: reduce) {
 
     .content,
