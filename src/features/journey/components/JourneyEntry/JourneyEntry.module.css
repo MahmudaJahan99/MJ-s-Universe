@@ -1,105 +1,111 @@
-
 .entry {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr);
-  align-items: center;
-  min-height: 190px;
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr);
+    align-items: center;
+    min-height: 190px;
 }
 
 /* Positions the milestone content on the left */
 .left .content {
-  grid-column: 1;
-  text-align: right;
+    grid-column: 1;
+    text-align: right;
 }
 
 /* Positions the milestone content on the right */
 .right .content {
-  grid-column: 3;
-  text-align: left;
+    grid-column: 3;
+    text-align: left;
 }
 
 .content {
-  padding: var(--space-4);
+    padding: var(--space-4);
 }
 
 .meta {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  margin: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin: 0;
 
-  color: var(--color-champagne);
-  font-family: var(--font-mono);
-  font-size: var(--font-size-xs);
-  letter-spacing: 0.08em;
+    color: var(--color-champagne);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    letter-spacing: 0.08em;
 }
 
 .left .meta {
-  justify-content: flex-end;
+    justify-content: flex-end;
 }
 
 .title {
-  margin: var(--space-2) 0;
-  color: var(--color-text-primary);
-  font-family: var(--font-display);
-  font-size: clamp(1.25rem, 2vw, 1.7rem);
-  font-weight: var(--font-weight-regular);
+    margin: var(--space-2) 0;
+    color: var(--color-text-primary);
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 2vw, 1.7rem);
+    font-weight: var(--font-weight-regular);
 }
 
 .place {
-  margin: 0;
-  color: var(--color-text-secondary);
-  font-family: var(--font-body);
-  font-size: var(--font-size-xs);
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-family: var(--font-body);
+    font-size: var(--font-size-xs);
 }
 
 .separator {
-  opacity: 0.6;
+    opacity: 0.6;
 }
 
 /* Central milestone marker */
 .marker {
-  grid-column: 2;
-  grid-row: 1;
-  justify-self: center;
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: center;
+    z-index: 1;
 
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
 
-  background: var(--color-starlight);
-  box-shadow: 0 0 8px var(--color-champagne);
+    background: var(--color-starlight);
+    box-shadow:
+        0 0 5px var(--color-starlight),
+        0 0 12px var(--color-champagne);
 }
 
 .current .marker {
-  width: 11px;
-  height: 11px;
+    width: 11px;
+    height: 11px;
 
-  background: var(--color-champagne);
-  box-shadow: 0 0 12px 3px var(--color-champagne);
+    background: var(--color-starlight);
+    box-shadow:
+        0 0 6px var(--color-starlight),
+        0 0 14px 3px var(--color-champagne),
+        0 0 28px 5px rgb(214 185 135 / 20%);
 }
+
 
 /* Mobile layout */
 @media (max-width: 640px) {
-  .entry {
-    grid-template-columns: 32px minmax(0, 1fr);
-    min-height: 160px;
-  }
+    .entry {
+        grid-template-columns: 32px minmax(0, 1fr);
+        min-height: 160px;
+    }
 
-  .content,
-  .left .content,
-  .right .content {
-    grid-column: 2;
-    text-align: left;
-    padding: var(--space-3) 0;
-  }
+    .content,
+    .left .content,
+    .right .content {
+        grid-column: 2;
+        text-align: left;
+        padding: var(--space-3) 0;
+    }
 
-  .left .meta {
-    justify-content: flex-start;
-  }
+    .left .meta {
+        justify-content: flex-start;
+    }
 
-  .marker {
-    grid-column: 1;
-  }
+    .marker {
+        grid-column: 1;
+    }
 }
