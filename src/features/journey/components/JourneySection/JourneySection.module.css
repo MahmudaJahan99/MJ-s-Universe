@@ -1,0 +1,70 @@
+.journey {
+  padding: var(--page-gutter);
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-width);
+  margin-inline: auto;
+}
+
+.header {
+  margin-bottom: var(--space-7);
+  text-align: center;
+}
+
+.sectionTitle {
+  margin: 0;
+
+  color: var(--color-accent-primary);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0.2em;
+}
+
+.subtitle {
+  margin: var(--space-3) 0 0;
+
+  color: var(--color-text-secondary);
+  font-family: var(--font-body);
+  font-size: var(--font-size-sm);
+}
+
+/* Timeline layout */
+.timeline {
+  position: relative;
+
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: var(--space-5) 0;
+
+  list-style: none;
+}
+
+/* Temporary static timeline trail */
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+
+  background: var(--color-border);
+  transform: translateX(-50%);
+}
+
+@media (max-width: 640px) {
+  .header {
+    text-align: left;
+  }
+
+  .timeline {
+    padding-left: 0;
+  }
+
+  .timeline::before {
+    left: 15px;
+  }
+}

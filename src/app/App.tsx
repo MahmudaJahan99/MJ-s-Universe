@@ -8,6 +8,7 @@ import HeroSection from "../features/hero/components/HeroSection/HeroSection";
 import AboutSection from "../features/about/components/AboutSection/AboutSection";
 import ProjectsSection from "../features/projects/components/ProjectsSection/ProjectsSection";
 import SkillsSection from "../features/skills/components/SkillsSection/SkillsSection";
+import JourneySection from "../features/journey/components/JourneySection/JourneySection";
 
 function App() {
   const [isIntroComplete, setIsIntroComplete] = useState(false);
@@ -28,6 +29,8 @@ function App() {
             <SkillsSection />
 
             <ProjectsSection />
+
+            <JourneySection />
           </main>
 
           <Footer />
