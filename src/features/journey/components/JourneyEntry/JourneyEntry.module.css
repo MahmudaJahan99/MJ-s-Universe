@@ -1,6 +1,6 @@
 .entry {
     position: relative;
-     z-index: 1;
+    z-index: 1;
     display: grid;
     grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr);
     align-items: center;
@@ -19,8 +19,33 @@
     text-align: left;
 }
 
+/* Default milestone appearance */
 .content {
     padding: var(--space-4);
+    transition:
+        opacity 600ms ease,
+        filter 600ms ease;
+}
+
+/* Upcoming milestones */
+.upcoming .content {
+    opacity: 0.32;
+    filter: saturate(0.5);
+}
+
+/* Previously visited milestones */
+.visited .content {
+    opacity: 0.7;
+}
+
+/* Active milestone */
+.active .content {
+    opacity: 1;
+    filter: none;
+}
+
+.active .title {
+    text-shadow: 0 0 24px rgb(214 185 135 / 15%);
 }
 
 .meta {
@@ -69,13 +94,48 @@
     height: 8px;
     border-radius: 50%;
 
-    background: var(--color-starlight);
-    box-shadow:
-        0 0 5px var(--color-starlight),
-        0 0 12px var(--color-champagne);
+    background: var(--color-slate);
+    opacity: 0.35;
+
+    transition:
+        background 600ms ease,
+        opacity 600ms ease,
+        box-shadow 600ms ease,
+        transform 600ms ease;
 }
 
-.current .marker {
+/* Upcoming markers */
+.upcoming .marker {
+    background: var(--color-slate);
+    opacity: 0.35;
+    box-shadow: none;
+}
+
+/* Visited markers */
+.visited .marker {
+    background: var(--color-champagne);
+    opacity: 0.8;
+
+    box-shadow: 0 0 9px rgb(214 185 135 / 45%);
+}
+
+/* Active marker */
+.active .marker {
+    width: 11px;
+    height: 11px;
+
+    background: var(--color-starlight);
+    opacity: 1;
+
+    box-shadow:
+        0 0 6px var(--color-starlight),
+        0 0 14px 3px var(--color-champagne),
+        0 0 28px 5px rgb(214 185 135 / 20%);
+
+    transform: scale(1.1);
+}
+
+/* .current .marker {
     width: 11px;
     height: 11px;
 
@@ -84,8 +144,7 @@
         0 0 6px var(--color-starlight),
         0 0 14px 3px var(--color-champagne),
         0 0 28px 5px rgb(214 185 135 / 20%);
-}
-
+} */
 
 /* Mobile layout */
 @media (max-width: 640px) {
@@ -109,4 +168,14 @@
     .marker {
         grid-column: 1;
     }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+
+    .content,
+    .marker {
+        transition: none;
+    }
+
 }

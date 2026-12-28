@@ -2,9 +2,12 @@ import type { JourneyEntry as JourneyEntryType } from "../../data/journey.data";
 
 import styles from "./JourneyEntry.module.css";
 
+type JourneyEntryState = "upcoming" | "active" | "visited";
+
 type JourneyEntryProps = {
   entry: JourneyEntryType;
   index: number;
+  state: JourneyEntryState;
 };
 
 const typeLabels = {
@@ -14,15 +17,14 @@ const typeLabels = {
   milestone: "Milestone",
 };
 
-const JourneyEntry = ({ entry, index }: JourneyEntryProps) => {
-  const isLeft = index % 2 === 0;
+const JourneyEntry = ({ entry, index, state }: JourneyEntryProps) => {
+  const positionClass = index % 2 === 0 ? styles.left : styles.right;
 
   return (
     <li
-      className={`${styles.entry} ${isLeft ? styles.left : styles.right} ${
-        entry.isCurrent ? styles.current : ""
-      }`}
-      aria-current={entry.isCurrent ? "step" : undefined}
+      className={`${styles.entry} ${positionClass} ${styles[state]}`}
+      data-journey-entry
+      aria-current={state === "active" ? "step" : undefined}
     >
       <div className={styles.content}>
         <p className={styles.meta}>
@@ -37,7 +39,7 @@ const JourneyEntry = ({ entry, index }: JourneyEntryProps) => {
       </div>
 
       {/* Decorative milestone marker */}
-      <span className={styles.marker} aria-hidden="true" />
+      <span className={styles.marker} data-journey-marker aria-hidden="true" />
     </li>
   );
 };

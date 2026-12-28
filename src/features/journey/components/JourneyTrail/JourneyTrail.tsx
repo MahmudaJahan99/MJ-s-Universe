@@ -1,5 +1,5 @@
-import { useRef, type ReactNode } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import type { ReactNode, RefObject } from "react";
+import { motion, useTransform, type MotionValue } from "framer-motion";
 
 import JourneyIndicator from "../JourneyIndicator/JourneyIndicator";
 
@@ -7,22 +7,19 @@ import styles from "./JourneyTrail.module.css";
 
 type JourneyTrailProps = {
   children: ReactNode;
+  containerRef: RefObject<HTMLDivElement | null>;
+  scrollProgress: MotionValue<number>;
 };
 
-const JourneyTrail = ({ children }: JourneyTrailProps) => {
-  const timelineRef = useRef<HTMLDivElement>(null);
-
-  // Tracks scroll progress relative to the timeline
-  const { scrollYProgress } = useScroll({
-    target: timelineRef,
-    offset: ["start 80%", "end 20%"],
-  });
-
-  // Maps scroll progress to the illuminated trail height
-  const trailHeight = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
+const JourneyTrail = ({
+  children,
+  containerRef,
+  scrollProgress,
+}: JourneyTrailProps) => {
+  const trailHeight = useTransform(scrollProgress, [0, 1], ["0%", "100%"]);
 
   return (
-    <div ref={timelineRef} className={styles.container}>
+    <div ref={containerRef} className={styles.container}>
       <div className={styles.track} aria-hidden="true">
         <motion.div
           className={styles.illuminatedTrail}
@@ -30,7 +27,7 @@ const JourneyTrail = ({ children }: JourneyTrailProps) => {
         />
       </div>
 
-      <JourneyIndicator scrollProgress={scrollYProgress} />
+      <JourneyIndicator scrollProgress={scrollProgress} />
 
       {children}
     </div>

@@ -112,6 +112,12 @@
     }
 }
 
+@media (max-width: 640px) {
+    .indicator {
+        left: 16px;
+    }
+}
+
 /* Respect reduced-motion preferences */
 @media (prefers-reduced-motion: reduce) {
     .star {

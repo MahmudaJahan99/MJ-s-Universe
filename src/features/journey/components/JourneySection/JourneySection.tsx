@@ -1,11 +1,28 @@
+import { useRef } from "react";
+import { useScroll } from "framer-motion";
+
 import { journeyEntries } from "../../data/journey.data";
 
 import JourneyEntry from "../JourneyEntry/JourneyEntry";
 import JourneyTrail from "../JourneyTrail/JourneyTrail";
 
+import useActiveJourneyEntry from "../../hooks/useActivityJourneyEntry";
+
 import styles from "./JourneySection.module.css";
 
 const JourneySection = () => {
+  const timelineRef = useRef<HTMLOListElement>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ["start 80%", "end 20%"],
+  });
+
+  const { activeIndex, passedIndex } = useActiveJourneyEntry(
+    timelineRef,
+    scrollYProgress,
+  );
+
   return (
     <section
       id="journey"
@@ -23,11 +40,28 @@ const JourneySection = () => {
           </p>
         </header>
 
-        <JourneyTrail>
+        <JourneyTrail
+          containerRef={timelineRef}
+          scrollProgress={scrollYProgress}
+        >
           <ol className={styles.timeline}>
-            {journeyEntries.map((entry, index) => (
-              <JourneyEntry key={entry.id} entry={entry} index={index} />
-            ))}
+            {journeyEntries.map((entry, index) => {
+              const state =
+                index === activeIndex
+                  ? "active"
+                  : index <= passedIndex
+                    ? "visited"
+                    : "upcoming";
+
+              return (
+                <JourneyEntry
+                  key={entry.id}
+                  entry={entry}
+                  index={index}
+                  state={state}
+                />
+              );
+            })}
           </ol>
         </JourneyTrail>
       </div>
