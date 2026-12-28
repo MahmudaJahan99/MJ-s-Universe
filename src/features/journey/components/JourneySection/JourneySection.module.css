@@ -1,8 +1,33 @@
 .journey {
+  position: relative;
+  isolation: isolate;
   padding: var(--page-gutter);
 }
 
+/* Subtle cosmic atmosphere */
+.journey::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+
+  background:
+    radial-gradient(ellipse 45% 35% at 8% 22%,
+      rgb(23 35 33 / 45%) 0%,
+      transparent 100%),
+    radial-gradient(ellipse 40% 35% at 92% 68%,
+      rgb(109 92 115 / 28%) 0%,
+      transparent 100%),
+    radial-gradient(ellipse 35% 30% at 50% 48%,
+      rgb(23 35 33 / 18%) 0%,
+      transparent 100%);
+}
+
 .container {
+  position: relative;
+  z-index: 1;
+
   width: 100%;
   max-width: var(--container-width);
   margin-inline: auto;
@@ -31,13 +56,25 @@
   list-style: none;
 }
 
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 640px) {
+  .journey::before {
+    background:
+      radial-gradient(ellipse 85% 22% at 0% 18%,
+        rgb(23 35 33 / 30%) 0%,
+        transparent 100%),
+      radial-gradient(ellipse 80% 20% at 100% 78%,
+        rgb(109 92 115 / 12%) 0%,
+        transparent 100%),
+      radial-gradient(ellipse 90% 20% at 50% 48%,
+        rgb(23 35 33 / 12%) 0%,
+        transparent 100%);
+  }
+}
+
+/* ==================== REDUCED MOTION ==================== */
 @media (max-width: 640px) {
   .timeline {
     padding-left: 0;
-  }
-
-  .timeline::before,
-  .timeline::after {
-    left: 16px;
   }
 }
