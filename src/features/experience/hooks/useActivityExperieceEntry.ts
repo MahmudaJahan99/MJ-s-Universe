@@ -1,18 +1,18 @@
 import { useEffect, useState, type RefObject } from "react";
 import type { MotionValue } from "framer-motion";
 
-type JourneyState = {
+type ExperieceState = {
   activeIndex: number | null;
   passedIndex: number;
 };
 
 const HIT_RADIUS = 24;
 
-const useActiveJourneyEntry = (
+const useActiveExperieceEntry = (
   timelineRef: RefObject<HTMLDivElement | null>,
   scrollProgress: MotionValue<number>,
 ) => {
-  const [journeyState, setJourneyState] = useState<JourneyState>({
+  const [experieceState, setExperieceState] = useState<ExperieceState>({
     activeIndex: null,
     passedIndex: -1,
   });
@@ -35,7 +35,7 @@ const useActiveJourneyEntry = (
           timelineRect.top + scrollProgress.get() * timelineRect.height;
 
         const entries = timeline.querySelectorAll<HTMLElement>(
-          "[data-journey-entry]",
+          "[data-experience-entry]",
         );
 
         let closestIndex: number | null = null;
@@ -44,7 +44,7 @@ const useActiveJourneyEntry = (
 
         entries.forEach((entry, index) => {
           const marker = entry.querySelector<HTMLElement>(
-            "[data-journey-marker]",
+            "[data-experience-marker]",
           );
 
           if (!marker) return;
@@ -69,7 +69,7 @@ const useActiveJourneyEntry = (
         // Activate only when the star is close enough to a marker.
         const activeIndex = closestDistance <= HIT_RADIUS ? closestIndex : null;
 
-        setJourneyState((previous) => {
+        setExperieceState((previous) => {
           if (
             previous.activeIndex === activeIndex &&
             previous.passedIndex === passedIndex
@@ -100,7 +100,7 @@ const useActiveJourneyEntry = (
     };
   }, [timelineRef, scrollProgress]);
 
-  return journeyState;
+  return experieceState;
 };
 
-export default useActiveJourneyEntry;
+export default useActiveExperieceEntry;

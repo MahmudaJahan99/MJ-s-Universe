@@ -1,16 +1,16 @@
 import { useRef } from "react";
 import { useScroll } from "framer-motion";
 
-import { journeyEntries } from "../../data/journey.data";
+import { experieceEntries } from "../../data/experiece.data";
 
-import JourneyEntry from "../JourneyEntry/JourneyEntry";
-import JourneyTrail from "../JourneyTrail/JourneyTrail";
+import ExperieceEntry from "../ExperieceEntry/ExperieceEntry";
+import ExperieceTrail from "../ExperieceTrail/ExperieceTrail";
 
-import useActiveJourneyEntry from "../../hooks/useActivityJourneyEntry";
+import useActiveExperieceEntry from "../../hooks/useActivityExperieceEntry";
 
-import styles from "./JourneySection.module.css";
+import styles from "./ExperieceSection.module.css";
 
-const JourneySection = () => {
+const ExperieceSection = () => {
   const timelineRef = useRef<HTMLDivElement>(null);
 
   const { scrollYProgress } = useScroll({
@@ -18,19 +18,19 @@ const JourneySection = () => {
     offset: ["start 80%", "end 20%"],
   });
 
-  const { activeIndex, passedIndex } = useActiveJourneyEntry(
+  const { activeIndex, passedIndex } = useActiveExperieceEntry(
     timelineRef,
     scrollYProgress,
   );
 
   return (
     <section
-      id="journey"
-      className={styles.journey}
-      aria-labelledby="journey-title"
+      id="experiece"
+      className={styles.experiece}
+      aria-labelledby="experiece-title"
     >
       <div className={styles.container}>
-        <h2 id="journey-title" className={styles.sectionTitle}>
+        <h2 id="experiece-title" className={styles.sectionTitle}>
           A JOURNEY THROUGH THE UNKNOWN
         </h2>
 
@@ -43,12 +43,12 @@ const JourneySection = () => {
           <span className={`${styles.dustParticle} ${styles.dustSix}`} />
         </div>
 
-        <JourneyTrail
+        <ExperieceTrail
           containerRef={timelineRef}
           scrollProgress={scrollYProgress}
         >
           <ol className={styles.timeline}>
-            {journeyEntries.map((entry, index) => {
+            {experieceEntries.map((entry, index) => {
               const state =
                 index === activeIndex
                   ? "active"
@@ -57,7 +57,7 @@ const JourneySection = () => {
                     : "upcoming";
 
               return (
-                <JourneyEntry
+                <ExperieceEntry
                   key={entry.id}
                   entry={entry}
                   index={index}
@@ -66,10 +66,10 @@ const JourneySection = () => {
               );
             })}
           </ol>
-        </JourneyTrail>
+        </ExperieceTrail>
       </div>
     </section>
   );
 };
 
-export default JourneySection;
+export default ExperieceSection;

@@ -1,22 +1,22 @@
-import type { JourneyEntry as JourneyEntryType } from "../../data/journey.data";
+import type { ExperieceEntry as ExperieceEntryType } from "../../data/experiece.data";
 
-import styles from "./JourneyEntry.module.css";
+import styles from "./ExperieceEntry.module.css";
 
-type JourneyEntryState = "upcoming" | "active" | "visited";
+type ExperieceEntryState = "upcoming" | "active" | "visited";
 
-type JourneyEntryProps = {
-  entry: JourneyEntryType;
+type ExperieceEntryProps = {
+  entry: ExperieceEntryType;
   index: number;
-  state: JourneyEntryState;
+  state: ExperieceEntryState;
 };
 
-const JourneyEntry = ({ entry, index, state }: JourneyEntryProps) => {
+const ExperieceEntry = ({ entry, index, state }: ExperieceEntryProps) => {
   const positionClass = index % 2 === 0 ? styles.left : styles.right;
 
   return (
     <li
       className={`${styles.entry} ${positionClass} ${styles[state]}`}
-      data-journey-entry
+      data-experiece-entry
       aria-current={state === "active" ? "step" : undefined}
     >
       <div className={styles.content}>
@@ -35,4 +35,4 @@ const JourneyEntry = ({ entry, index, state }: JourneyEntryProps) => {
   );
 };
 
-export default JourneyEntry;
+export default ExperieceEntry;

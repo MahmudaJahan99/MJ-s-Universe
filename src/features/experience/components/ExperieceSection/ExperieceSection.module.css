@@ -1,11 +1,11 @@
-.journey {
+.experience {
   position: relative;
   isolation: isolate;
   padding: var(--page-gutter);
 }
 
 /* Subtle cosmic atmosphere */
-.journey::before {
+.experience::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -25,7 +25,7 @@
 }
 
 /* Sparse distant star field */
-.journey::after {
+.experience::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -223,7 +223,7 @@
 
 /* ==================== RESPONSIVE ==================== */
 @media (max-width: 640px) {
-  .journey::before {
+  .experience::before {
     background:
       radial-gradient(ellipse 85% 22% at 0% 18%,
         rgb(23 35 33 / 30%) 0%,
@@ -236,7 +236,7 @@
         transparent 100%);
   }
 
-  .journey::after {
+  .experience::after {
     opacity: 0.35;
   }
 

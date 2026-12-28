@@ -1,17 +1,17 @@
-export type JourneyType = "education" | "work" | "project" | "milestone";
+export type ExperieceType = "education" | "work" | "project" | "milestone";
 
-export interface JourneyEntry {
+export interface ExperieceEntry {
   id: string;
   period: string;
   title: string;
   place: string;
-  type: JourneyType;
+  type: ExperieceType;
   description?: string;
   isCurrent?: boolean;
 }
 
 // Ordered from oldest to newest
-export const journeyEntries: JourneyEntry[] = [
+export const experieceEntries: ExperieceEntry[] = [
   {
     id: "igcse",
     period: "2016",
