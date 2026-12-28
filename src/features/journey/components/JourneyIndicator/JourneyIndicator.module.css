@@ -1,0 +1,120 @@
+.indicator {
+    position: absolute;
+    left: 50%;
+    z-index: 2;
+
+    display: grid;
+    place-items: center;
+
+    width: 40px;
+    height: 40px;
+
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+}
+
+/* Eight-pointed star */
+.star {
+    position: relative;
+    z-index: 1;
+
+    width: 22px;
+    height: 22px;
+
+    filter:
+        drop-shadow(0 0 4px var(--color-starlight)) drop-shadow(0 0 9px var(--color-champagne)) drop-shadow(0 0 17px rgb(214 185 135 / 55%));
+
+    animation:
+        star-rotation 18s linear infinite,
+        star-shimmer 3s ease-in-out infinite;
+}
+
+.star svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* Fading light trail behind the star */
+.particleTrail {
+    position: absolute;
+    bottom: calc(50% + 7px);
+    left: 50%;
+
+    width: 2px;
+    height: 32px;
+
+    background: linear-gradient(to top,
+            var(--color-champagne),
+            rgb(214 185 135 / 35%) 45%,
+            transparent);
+
+    transform: translateX(-50%);
+}
+
+/* Individual trailing particles */
+.particle {
+    position: absolute;
+    top: 35%;
+    left: 50%;
+
+    width: 3px;
+    height: 3px;
+
+    border-radius: 50%;
+    background: var(--color-starlight);
+    box-shadow: 0 0 6px var(--color-champagne);
+
+    opacity: 0.8;
+    transform: translateX(-50%);
+}
+
+.particleTwo {
+    top: 65%;
+    left: 25%;
+    width: 2px;
+    height: 2px;
+    opacity: 0.5;
+}
+
+.particleThree {
+    top: 85%;
+    left: 75%;
+    width: 2px;
+    height: 2px;
+    opacity: 0.35;
+}
+
+/* Subtle autonomous visual movement */
+@keyframes star-rotation {
+    from {
+        rotate: 0deg;
+    }
+
+    to {
+        rotate: 360deg;
+    }
+}
+
+@keyframes star-shimmer {
+
+    0%,
+    100% {
+        opacity: 0.85;
+        filter:
+            drop-shadow(0 0 4px var(--color-starlight)) drop-shadow(0 0 9px var(--color-champagne));
+    }
+
+    50% {
+        opacity: 1;
+        filter:
+            drop-shadow(0 0 6px var(--color-starlight)) drop-shadow(0 0 13px var(--color-champagne)) drop-shadow(0 0 20px rgb(214 185 135 / 65%));
+    }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .star {
+        animation: none;
+    }
+}

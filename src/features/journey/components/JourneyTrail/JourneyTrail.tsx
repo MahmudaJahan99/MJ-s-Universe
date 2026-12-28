@@ -1,6 +1,8 @@
 import { useRef, type ReactNode } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 
+import JourneyIndicator from "../JourneyIndicator/JourneyIndicator";
+
 import styles from "./JourneyTrail.module.css";
 
 type JourneyTrailProps = {
@@ -27,6 +29,8 @@ const JourneyTrail = ({ children }: JourneyTrailProps) => {
           style={{ height: trailHeight }}
         />
       </div>
+
+      <JourneyIndicator scrollProgress={scrollYProgress} />
 
       {children}
     </div>
