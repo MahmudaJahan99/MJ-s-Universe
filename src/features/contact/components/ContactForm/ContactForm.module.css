@@ -20,10 +20,13 @@
 }
 
 .heading {
-    max-width: 520px;
+    margin-bottom: var(--space-4);
+    
     color: var(--color-text-primary);
+    font-family: var(--font-display);
     font-size: clamp(1.5rem, 2.5vw, 2.25rem);
-    line-height: 1.25;
+    font-weight: var(--font-weight-regular);
+    text-align: center;
 }
 
 .form {
