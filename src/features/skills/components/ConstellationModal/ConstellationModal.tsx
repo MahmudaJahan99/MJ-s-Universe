@@ -6,6 +6,7 @@ import {
   type ReactNode,
 } from "react";
 import { animate, AnimatePresence, motion } from "framer-motion";
+import { FiArrowLeft } from "react-icons/fi";
 
 import type { ScreenRect } from "../../utils/getScreenRect";
 
@@ -197,7 +198,10 @@ const ConstellationModal = ({
         animate={{ opacity: isClosing ? 0 : 1 }}
         aria-label="Close constellation details"
       >
-        <span aria-hidden="true">←</span> Back
+        <span aria-hidden="true">
+          <FiArrowLeft className={styles.backIcon} aria-hidden="true" />
+        </span>
+        Back
       </motion.button>
 
       {/* Prevents further interaction with the modal content while it is closing */}
