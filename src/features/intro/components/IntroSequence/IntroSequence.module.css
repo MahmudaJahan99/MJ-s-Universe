@@ -32,6 +32,9 @@
     position: absolute;
     inset: 0;
 
+     height: 100vh;
+    height: 100lvh; 
+
     z-index: var(--z-background);
     pointer-events: none;
 }
