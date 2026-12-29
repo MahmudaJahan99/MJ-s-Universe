@@ -1,6 +1,5 @@
-import { useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import {
-  animate,
   motion,
   useMotionValue,
   useMotionValueEvent,
@@ -17,6 +16,8 @@ type ExperienceIndicatorProps = {
 };
 
 const ExperienceIndicator = ({ scrollProgress }: ExperienceIndicatorProps) => {
+  const [isMoving, setIsMoving] = useState(false);
+
   // Maps scroll progress to the indicator's vertical position
   const indicatorPosition = useTransform(
     scrollProgress,
@@ -24,7 +25,6 @@ const ExperienceIndicator = ({ scrollProgress }: ExperienceIndicatorProps) => {
     ["0%", "100%"],
   );
 
-  const trailOpacity = useMotionValue(0);
   // Flip the trail when scrolling up, and remember the direction when stopped
   const trailDirection = useMotionValue(1);
   const hideTimer = useRef<number | undefined>(undefined);
@@ -33,13 +33,9 @@ const ExperienceIndicator = ({ scrollProgress }: ExperienceIndicatorProps) => {
     const previous = scrollProgress.getPrevious() ?? latest;
     if (latest !== previous) trailDirection.set(latest > previous ? 1 : -1);
 
-    animate(trailOpacity, 1, { duration: 0.3 });
-
-    // Every movement restarts the 3-second countdown
+    setIsMoving(true);
     window.clearTimeout(hideTimer.current);
-    hideTimer.current = window.setTimeout(() => {
-      animate(trailOpacity, 0, { duration: 0.6 });
-    }, 3000);
+    hideTimer.current = window.setTimeout(() => setIsMoving(false), 3000);
   });
 
   useEffect(() => () => window.clearTimeout(hideTimer.current), []);
@@ -54,8 +50,11 @@ const ExperienceIndicator = ({ scrollProgress }: ExperienceIndicatorProps) => {
     >
       {/* Fading particle trail */}
       <motion.div
-        className={styles.trailFade}
-        style={{ opacity: trailOpacity, scaleY: trailDirection }}
+        className={`${styles.trailFade} ${isMoving ? "" : styles.paused}`}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: isMoving ? 1 : 0 }}
+        transition={{ duration: isMoving ? 0.3 : 0.6 }}
+        style={{ scaleY: trailDirection }}
       >
         <SparkTrail />
       </motion.div>

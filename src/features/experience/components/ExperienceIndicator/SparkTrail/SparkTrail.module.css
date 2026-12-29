@@ -21,7 +21,6 @@
             rgb(214 185 135 / 30%) 35%,
             transparent);
     clip-path: polygon(50% 0, 100% 100%, 0 100%);
-    filter: blur(3px);
 }
 
 .spark {
@@ -31,7 +30,6 @@
     left: 0;
     overflow: visible;
     opacity: 0;
-    filter: drop-shadow(0 0 3px currentColor);
 
     animation: fly ease-out infinite;
 }

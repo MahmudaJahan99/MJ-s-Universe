@@ -40,6 +40,10 @@
     inset: 0;
 }
 
+.paused * {
+    animation-play-state: paused;
+}
+
 /* Subtle autonomous visual movement */
 @keyframes star-rotation {
     from {
@@ -56,16 +60,11 @@
     0%,
     100% {
         opacity: 0.85;
-        filter:
-            drop-shadow(0 0 4px var(--color-starlight)) drop-shadow(0 0 9px var(--color-champagne));
     }
 
     50% {
         opacity: 1;
-        filter:
-            drop-shadow(0 0 6px var(--color-starlight)) drop-shadow(0 0 13px var(--color-champagne)) drop-shadow(0 0 20px rgb(214 185 135 / 65%));
     }
-
 }
 
 /* ==================== RESPONSIVE ==================== */

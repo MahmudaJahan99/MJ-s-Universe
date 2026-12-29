@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { useScroll } from "framer-motion";
+import { useReducedMotion, useScroll, useSpring } from "framer-motion";
 
 import { experienceEntries } from "../../data/experience.data";
 
@@ -18,9 +18,19 @@ const ExperienceSection = () => {
     offset: ["start 80%", "end 80%"],
   });
 
+  const reduceMotion = useReducedMotion();
+
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 100,
+    damping: 30,
+    restDelta: 0.001,
+  });
+
+  const progress = reduceMotion ? scrollYProgress : smoothProgress;
+
   const { activeIndex, passedIndex } = useActiveExperienceEntry(
     timelineRef,
-    scrollYProgress,
+    progress,
   );
 
   return (
@@ -45,7 +55,7 @@ const ExperienceSection = () => {
 
         <ExperienceTrail
           containerRef={timelineRef}
-          scrollProgress={scrollYProgress}
+          scrollProgress={progress}
         >
           <ol className={styles.timeline}>
             {experienceEntries.map((entry, index) => {

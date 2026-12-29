@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 
 import styles from "./SparkTrail.module.css";
 
-const SPARK_COUNT = 32;
+const SPARK_COUNT = 24;
 
 const COLORS = [
   "var(--color-champagne, #d6b987)",
