@@ -35,7 +35,7 @@ const ContactForm = () => {
       message: String(formData.get("message") ?? ""),
     };
 
-    const endpoint = import.meta.env.FORMSPREE_ENDPOINT;
+    const endpoint = import.meta.env.VITE_FORMSPREE_ENDPOINT;
 
     if (!endpoint) {
       setStatus("error");
