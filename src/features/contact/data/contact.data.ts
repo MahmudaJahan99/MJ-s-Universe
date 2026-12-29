@@ -17,16 +17,19 @@ export const contactInfo = {
   links: [
     {
       label: "Email",
+      fullLabel: "Email me",
       href: "mailto:mj.mjahan045@gmail.com",
       icon: LuMail,
     },
     {
       label: "LinkedIn",
+      fullLabel: "Connect with me",
       href: "https://linkedin.com/in/mahmuda-jahan-6bb639224",
       icon: LuLinkedin,
     },
     {
       label: "GitHub",
+      fullLabel: "Explore my work",
       href: "https://github.com/MahmudaJahan99",
       icon: LuGithub,
     },

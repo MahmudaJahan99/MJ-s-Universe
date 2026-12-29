@@ -1,3 +1,4 @@
+import SocialLink from "../../../../components/layout/ui/SocialLink/SocialLink";
 import { contactInfo } from "../../data/contact.data";
 import styles from "./ContactCard.module.css";
 
@@ -15,17 +16,14 @@ const ContactCard = () => {
       <p className={styles.description}>{contactInfo.description}</p>
 
       <nav className={styles.links} aria-label="Contact links">
-        {contactInfo.links.map(({ label, href, icon: Icon }) => (
-          <a
+        {contactInfo.links.map(({ label, fullLabel, href, icon }) => (
+          <SocialLink
             key={label}
             href={href}
-            className={styles.link}
-            target={label === "Email" ? undefined : "_blank"}
-            rel={label === "Email" ? undefined : "noopener noreferrer"}
-          >
-            <Icon aria-hidden="true" />
-            <span>{label}</span>
-          </a>
+            fullLabel={fullLabel}
+            shortLabel={label}
+            icon={icon}
+          />
         ))}
       </nav>
     </article>

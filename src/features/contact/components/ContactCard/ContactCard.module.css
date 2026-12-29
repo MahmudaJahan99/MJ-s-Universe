@@ -1,4 +1,6 @@
 .card {
+    --social-hover-bg: var(--color-deep-teal);
+
     display: flex;
     flex-direction: column;
     gap: var(--space-5);
@@ -49,27 +51,6 @@
     margin-top: auto;
     padding-top: var(--space-4);
     border-top: var(--border-width) solid var(--color-border);
-}
-
-.link {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-
-    color: var(--color-text-secondary);
-    font-size: var(--font-size-xs);
-    text-decoration: none;
-
-    transition: color var(--duration-fast) var(--ease-standard);
-}
-
-.link:hover {
-    color: var(--color-accent-secondary);
-}
-
-.link svg {
-    width: 16px;
-    height: 16px;
 }
 
 @media (max-width: 480px) {
