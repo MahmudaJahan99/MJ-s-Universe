@@ -3,12 +3,12 @@
     overflow: hidden;
     vertical-align: middle;
     height: 1.2em;
-    line-height: 1.2em;
+    line-height: 1.2;
 }
 
 .word {
     display: block;
-    line-height: 1.2em;
+    line-height: 1.2;
     color: var(--color-accent-primary);
     animation: wordEnter 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
