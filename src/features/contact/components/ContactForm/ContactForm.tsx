@@ -35,7 +35,7 @@ const ContactForm = () => {
       message: String(formData.get("message") ?? ""),
     };
 
-    const endpoint = import.meta.env.VITE_FORMSPREE_ENDPOINT;
+    const endpoint = import.meta.env.FORMSPREE_ENDPOINT;
 
     if (!endpoint) {
       setStatus("error");
@@ -54,22 +54,13 @@ const ContactForm = () => {
         body: JSON.stringify(data),
       });
 
-      const result = await response.json();
-
-      console.log("Formspree response:", response.status, result);
-
       if (!response.ok) {
-        throw new Error(
-          result?.errors
-            ?.map((error: { message: string }) => error.message)
-            .join(", ") || "Message submission failed.",
-        );
+        throw new Error("Message submission failed.");
       }
 
       form.reset();
       setStatus("success");
-    } catch (error) {
-      console.error("Contact form error:", error);
+    } catch {
       setStatus("error");
     }
   };
