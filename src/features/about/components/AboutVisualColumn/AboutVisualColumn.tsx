@@ -1,5 +1,7 @@
 import { LuGithub, LuLinkedin } from "react-icons/lu";
 
+import SocialLink from "../../../../components/layout/ui/SocialLink/SocialLink";
+
 import styles from "./AboutVisualColumn.module.css";
 
 const AboutVisualColumn = () => {
@@ -19,44 +21,20 @@ const AboutVisualColumn = () => {
       </figure>
 
       {/* Social links */}
+      {/* Social links */}
       <div className={styles.socialLinks}>
-        <div className={styles.socialLinkWrapper}>
-          <a
-            href="https://github.com/MahmudaJahan99"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.socialLink}
-            aria-label="Explore my GitHub"
-          >
-            <span className={styles.socialLinkFull}>Explore my GitHub</span>
-            <span className={styles.socialLinkShort} aria-hidden="true">
-              GitHub
-            </span>
-          </a>
-
-          <span className={styles.socialIcon} aria-hidden="true">
-            <LuGithub size={18} />
-          </span>
-        </div>
-
-        <div className={styles.socialLinkWrapper}>
-          <a
-            href="https://linkedin.com/in/mahmuda-jahan-6bb639224"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.socialLink}
-            aria-label="Connect on LinkedIn"
-          >
-            <span className={styles.socialLinkFull}>Connect on LinkedIn</span>
-            <span className={styles.socialLinkShort} aria-hidden="true">
-              LinkedIn
-            </span>
-          </a>
-
-          <span className={styles.socialIcon} aria-hidden="true">
-            <LuLinkedin size={18} />
-          </span>
-        </div>
+        <SocialLink
+          href="https://github.com/MahmudaJahan99"
+          fullLabel="Explore my GitHub"
+          shortLabel="GitHub"
+          icon={LuGithub}
+        />
+        <SocialLink
+          href="https://linkedin.com/in/mahmuda-jahan-6bb639224"
+          fullLabel="Connect on LinkedIn"
+          shortLabel="LinkedIn"
+          icon={LuLinkedin}
+        />
       </div>
     </div>
   );
