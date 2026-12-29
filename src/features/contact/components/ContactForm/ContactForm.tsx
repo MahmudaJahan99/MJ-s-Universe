@@ -54,13 +54,22 @@ const ContactForm = () => {
         body: JSON.stringify(data),
       });
 
+      const result = await response.json();
+
+      console.log("Formspree response:", response.status, result);
+
       if (!response.ok) {
-        throw new Error("Message submission failed.");
+        throw new Error(
+          result?.errors
+            ?.map((error: { message: string }) => error.message)
+            .join(", ") || "Message submission failed.",
+        );
       }
 
       form.reset();
       setStatus("success");
-    } catch {
+    } catch (error) {
+      console.error("Contact form error:", error);
       setStatus("error");
     }
   };
