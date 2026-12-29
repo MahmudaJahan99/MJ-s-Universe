@@ -24,11 +24,14 @@
 |   |       |   ├── RotatingText.module.css
 |   |       |   └── RotatingText.tsx
 |   |       └── ui/
-|   |           └── CosmicButton/
-|   |               ├── CosmicButton.module.css
-|   |               └── CosmicButton.tsx
+|   |           ├── CosmicButton/
+|   |           |   ├── CosmicButton.module.css
+|   |           |   └── CosmicButton.tsx
+|   |           └── SocialLink/
+|   |               ├── SocialLink.module.css
+|   |               └── SocialLink.tsx
 |   ├── features/
-    |   ├── about/
+|   |   ├── about/
 |   |   |   ├── components/
 |   |   |   |   ├── AboutFactCard/
 |   |   |   |   |   ├── AboutFactCard.module.css
@@ -44,6 +47,19 @@
 |   |   |   |       └── AboutVisualColumn.tsx
 |   |   |   └── data/
 |   |   |       └── about.data.ts
+|   |   ├── contact/
+|   |   |   ├── components/
+|   |   |   |   ├── ContactCard/
+|   |   |   |   |   ├── ContactCard.module.css
+|   |   |   |   |   └── ContactCard.tsx
+|   |   |   |   ├── ContactForm/
+|   |   |   |   |   ├── ContactForm.module.css
+|   |   |   |   |   └── ContactForm.tsx
+|   |   |   |   └── ContactSection/
+|   |   |   |       ├── ContactSection.module.css
+|   |   |   |       └── ContactSection.tsx
+|   |   |   └── data/
+|   |   |       └── contact.data.ts
 |   |   ├── experience/
 |   |   |   ├── components/
 |   |   |   |   ├── ExperienceEntry/
@@ -111,6 +127,13 @@
 |   |   |   |   └── useIsTouch.ts
 |   |   |   └── types/
 |   |   |       └── project.types.ts
+|   |   ├── quotes/
+|   |   |   ├── components/
+|   |   |   |   └── QuoteSection/
+|   |   |   |       ├── QuoteSection.module.css
+|   |   |   |       └── QuoteSection.tsx
+|   |   |   └── data/
+|   |   |       └── quote.data.ts
 |   |   └── skills
 |   |   |   ├── components/
 |   |   |   |   ├── Asterism/
@@ -159,6 +182,7 @@
 |   |   └── variables.css
 |   ├── index.css
 |   └── main.tsx
+├── .env
 ├── .gitignore
 ├── eslint.config.js
 ├── index.html
