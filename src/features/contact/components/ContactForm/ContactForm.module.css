@@ -6,22 +6,13 @@
     padding: var(--space-6);
 
     background: var(--color-deep-teal);
-    border: var(--border-width) solid var(--color-border);
+    border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
-
-    transition:
-        border-color var(--duration-medium) var(--ease-standard),
-        box-shadow var(--duration-medium) var(--ease-standard);
-}
-
-.card:hover {
-    border-color: rgb(214 185 135 / 30%);
-    box-shadow: 0 0 24px rgb(214 185 135 / 5%);
 }
 
 .heading {
     margin-bottom: var(--space-4);
-    
+
     color: var(--color-text-primary);
     font-family: var(--font-display);
     font-size: clamp(1.5rem, 2.5vw, 2.25rem);
@@ -33,12 +24,13 @@
     display: flex;
     flex-direction: column;
     gap: var(--space-4);
+    font-family: var(--font-body);
 }
 
 .field {
     display: flex;
     flex-direction: column;
-    gap: var(--space-2);
+    gap: var(--space-1);
 }
 
 .field label {
@@ -53,8 +45,8 @@
     width: 100%;
     padding: 0.85rem 1rem;
 
-    background: var(--color-graphite);
-    border: var(--border-width) solid var(--color-border);
+    background: var(--color-void);
+    border: 1px solid var(--color-void);
     border-radius: var(--radius-md);
 
     color: var(--color-text-primary);
@@ -71,14 +63,15 @@
 .field input::placeholder,
 .field textarea::placeholder {
     color: var(--color-slate);
-    opacity: 0.75;
+    opacity: 0.7;
+    font-weight: var(--font-weight-medium);
 }
 
 .field input:focus,
 .field select:focus,
 .field textarea:focus {
     border-color: var(--color-lavender);
-    box-shadow: 0 0 0 3px rgb(184 169 201 / 12%);
+    box-shadow: 0 0 8px 5px rgb(184 169 201 / 12%);
 }
 
 .field select {
@@ -86,11 +79,11 @@
 }
 
 .field select:invalid {
-    color: var(--color-slate);
+    color: var(--color-lavender);
 }
 
 .field select option {
-    background: var(--color-graphite);
+    background: var(--color-void);
     color: var(--color-text-primary);
 }
 
@@ -99,58 +92,33 @@
     resize: vertical;
 }
 
-.submitButton {
+.form .submitButton {
+    align-self: stretch;
+    margin-block: var(--space-4) 0;
+}
+
+.submitLabel {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
     gap: var(--space-2);
-
-    width: 100%;
-    padding: 0.95rem 1.5rem;
-
-    background: var(--color-champagne);
-    border: var(--border-width) solid var(--color-champagne);
-    border-radius: var(--radius-md);
-
-    color: var(--color-void);
-    font-family: var(--font-mono);
-    font-size: var(--font-size-xs);
-    font-weight: var(--font-weight-semibold);
-    letter-spacing: 0.1em;
-
-    cursor: pointer;
-
-    transition:
-        background-color var(--duration-fast) var(--ease-standard),
-        box-shadow var(--duration-fast) var(--ease-standard),
-        transform var(--duration-fast) var(--ease-standard);
 }
 
-.submitButton:hover {
-    background: var(--color-starlight);
-    border-color: var(--color-starlight);
-    box-shadow: 0 0 18px rgb(214 185 135 / 20%);
-    transform: translateY(-2px);
-}
-
-.submitButton:focus-visible {
-    outline: 2px solid var(--color-lavender);
-    outline-offset: 4px;
-}
-
+/* ==================== RESPONSIVE ==================== */
 @media (max-width: 480px) {
+
     .card {
         padding: var(--space-4);
     }
 }
 
+/* ==================== REDUCED MOTION ==================== */
 @media (prefers-reduced-motion: reduce) {
 
     .card,
     .field input,
     .field select,
-    .field textarea,
-    .submitButton {
+    .field textarea {
         transition: none;
     }
+
 }

@@ -1,15 +1,22 @@
+import { LuSend } from "react-icons/lu";
 import { contactSubjects } from "../../data/contact.data";
+
+import CosmicButton from "../../../../components/layout/ui/CosmicButton/CosmicButton";
+
 import styles from "./ContactForm.module.css";
 
 const ContactForm = () => {
   return (
     <article className={styles.card}>
+      {/* Form heading */}
       <h3 className={styles.heading}>
         Every journey leads somewhere. Perhaps ours leads to something
         extraordinary.
       </h3>
 
+      {/* Form */}
       <form className={styles.form}>
+        {/* Name field */}
         <div className={styles.field}>
           <label htmlFor="contact-name">Your Name</label>
           <input
@@ -22,6 +29,7 @@ const ContactForm = () => {
           />
         </div>
 
+        {/* Email field */}
         <div className={styles.field}>
           <label htmlFor="contact-email">Email Address</label>
           <input
@@ -34,6 +42,7 @@ const ContactForm = () => {
           />
         </div>
 
+        {/* Subject field */}
         <div className={styles.field}>
           <label htmlFor="contact-subject">Subject</label>
           <select id="contact-subject" name="subject" defaultValue="" required>
@@ -49,6 +58,7 @@ const ContactForm = () => {
           </select>
         </div>
 
+        {/* Message field */}
         <div className={styles.field}>
           <label htmlFor="contact-message">Your Message</label>
           <textarea
@@ -60,9 +70,17 @@ const ContactForm = () => {
           />
         </div>
 
-        <button type="submit" className={styles.submitButton}>
-          SEND MESSAGE
-        </button>
+        {/* Send button */}
+        <CosmicButton
+          type="submit"
+          className={styles.submitButton}
+          showArrow={false}
+        >
+          <span className={styles.submitLabel}>
+            Send Message
+            <LuSend size={16} aria-hidden="true" />
+          </span>
+        </CosmicButton>
       </form>
     </article>
   );
