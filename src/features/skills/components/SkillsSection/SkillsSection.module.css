@@ -64,7 +64,6 @@
 
 /* Section heading */
 .sectionTitle {
-  max-width: 550px;
   margin-bottom: var(--space-5);
 
   color: var(--color-accent-primary);
@@ -73,7 +72,6 @@
   font-weight: var(--font-weight-medium);
 
   letter-spacing: 0.2em;
-  line-height: 1.8;
 }
 
 /* ==================== REDUCED MOTION ==================== */

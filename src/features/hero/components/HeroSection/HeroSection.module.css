@@ -64,7 +64,6 @@
     font-weight: var(--font-weight-medium);
 
     letter-spacing: 0.2em;
-    line-height: 1.8;
 }
 
 /* Role */
@@ -79,7 +78,6 @@
     font-weight: var(--font-weight-medium);
 
     text-align: center;
-    line-height: 1.8;
 }
 
 /* Reveal animation states */

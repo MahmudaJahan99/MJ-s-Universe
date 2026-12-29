@@ -16,7 +16,6 @@
 
     color: var(--color-text-secondary);
     font-size: var(--font-size-base);
-    line-height: 1.8;
 }
 
 .story p+p {
