@@ -157,6 +157,32 @@
     }
 }
 
+@media (max-width: 360px) {
+    .footer {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--space-3);
+    }
+
+    .signature {
+        display: none;
+    }
+
+    .socials {
+        order: 1;
+    }
+
+    .socials a {
+        width: 32px;
+        height: 32px;
+    }
+
+    .copyright {
+        order: 2;
+    }
+}
+
 /* ==================== REDUCED MOTION ==================== */
 @media (prefers-reduced-motion: reduce) {
     .socials a::before {
