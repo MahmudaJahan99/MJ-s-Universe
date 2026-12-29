@@ -1,0 +1,56 @@
+.card {
+    --social-hover-bg: var(--color-deep-teal);
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+
+    padding: var(--space-5);
+
+    background: var(--color-deep-teal);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+}
+
+.portraitWrapper {
+    width: 100%;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+}
+
+.portrait {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: center;
+}
+
+.description {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    line-height: 1.8;
+}
+
+.links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+
+    margin-top: auto;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 480px) {
+    .card {
+        padding: var(--space-4);
+    }
+}
+
+/* ==================== PHONE HOVER ==================== */
+@media (hover: none) {
+    .links {
+        column-gap: calc(var(--space-4) * 1.5);
+    }
+}

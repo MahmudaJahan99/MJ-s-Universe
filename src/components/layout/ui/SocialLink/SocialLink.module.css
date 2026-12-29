@@ -179,3 +179,67 @@
     }
 
 }
+
+/* ==================== ICON-ONLY VARIANT ==================== */
+.socialLinkWrapper.iconOnly {
+    flex: 1 1 170px;
+    /* room for the longer labels */
+}
+
+.restIcon {
+    display: flex;
+    transition: opacity var(--duration-medium-alt) var(--ease-cinematic);
+}
+
+.iconOnly .socialLinkShort {
+    display: none;
+}
+
+.iconOnly .socialLinkFull {
+    opacity: 0;
+}
+
+/* ==================== ICONS HOVER ==================== */
+@media (hover: hover) {
+    .socialLinkWrapper.iconOnly:hover .socialLinkFull {
+        opacity: 1;
+    }
+
+    .socialLinkWrapper.iconOnly:hover .restIcon {
+        opacity: 0;
+    }
+
+    .socialLinkWrapper.iconOnly:hover .socialIcon {
+        background: transparent;
+    }
+}
+
+.socialLinkWrapper.iconOnly:active .restIcon,
+.socialLinkWrapper.iconOnly:has(.socialLink:focus) .restIcon {
+    opacity: 0;
+}
+
+/* ==================== REDUCED MOTION ==================== */
+@media (prefers-reduced-motion: reduce) {
+    .restIcon {
+        transition: none;
+    }
+}
+
+/* ==================== PHONE HOVER ==================== */
+@media (hover: none) {
+    .socialLinkWrapper.iconOnly {
+        flex: 1 1 0;
+        width: auto;
+    }
+
+    .socialLinkWrapper.iconOnly:active .restIcon,
+    .socialLinkWrapper.iconOnly:has(.socialLink:focus) .restIcon {
+        opacity: 1;
+    }
+
+    .socialLinkWrapper.iconOnly:active .socialLinkFull,
+    .socialLinkWrapper.iconOnly:has(.socialLink:focus) .socialLinkFull {
+        opacity: 0;
+    }
+}

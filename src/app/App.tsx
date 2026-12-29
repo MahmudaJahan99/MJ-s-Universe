@@ -9,6 +9,7 @@ import AboutSection from "../features/about/components/AboutSection/AboutSection
 import ProjectsSection from "../features/projects/components/ProjectsSection/ProjectsSection";
 import SkillsSection from "../features/skills/components/SkillsSection/SkillsSection";
 import ExperienceSection from "../features/experience/components/ExperienceSection/ExperienceSection";
+import ContactSection from "../features/contact/components/ContactSection/ContactSection";
 
 function App() {
   const [isIntroComplete, setIsIntroComplete] = useState(false);
@@ -31,6 +32,8 @@ function App() {
             <ProjectsSection />
 
             <ExperienceSection />
+
+            <ContactSection />
           </main>
 
           <Footer />

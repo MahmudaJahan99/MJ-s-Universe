@@ -1,0 +1,26 @@
+.contact {
+    position: relative;
+    background: var(--color-void);
+
+    padding: var(--page-gutter);
+}
+
+.container {
+    width: 100%;
+    max-width: var(--container-width);
+    margin-inline: auto;
+}
+
+.mainGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: clamp(2.5rem, 6vw, 6rem);
+    align-items: stretch;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 768px) {
+    .mainGrid {
+        grid-template-columns: 1fr;
+    }
+}
