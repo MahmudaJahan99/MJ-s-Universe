@@ -21,7 +21,6 @@ const AboutVisualColumn = () => {
       </figure>
 
       {/* Social links */}
-      {/* Social links */}
       <div className={styles.socialLinks}>
         <SocialLink
           href="https://github.com/MahmudaJahan99"

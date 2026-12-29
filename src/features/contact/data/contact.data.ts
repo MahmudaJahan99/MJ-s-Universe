@@ -1,19 +1,6 @@
-
-import {
-  LuMail,
-  LuGithub,
-  LuLinkedin,
-} from "react-icons/lu";
+import { LuMail, LuGithub, LuLinkedin } from "react-icons/lu";
 
 export const contactInfo = {
-  headline:
-    "Every journey leads somewhere. Perhaps ours leads to something extraordinary.",
-
-  description:
-    "Whether you have an opportunity, an idea, or a challenge worth exploring, I'd love to connect and discover what we could create. Let's see what we can make happen together.",
-
-  portrait: "/images/mj_portrait.jpeg",
-
   links: [
     {
       label: "Email",

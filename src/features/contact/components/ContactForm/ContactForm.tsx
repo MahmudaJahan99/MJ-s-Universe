@@ -1,10 +1,13 @@
-import { contactInfo, contactSubjects } from "../../data/contact.data";
+import { contactSubjects } from "../../data/contact.data";
 import styles from "./ContactForm.module.css";
 
 const ContactForm = () => {
   return (
     <article className={styles.card}>
-      <h3 className={styles.heading}>{contactInfo.headline}</h3>
+      <h3 className={styles.heading}>
+        Every journey leads somewhere. Perhaps ours leads to something
+        extraordinary.
+      </h3>
 
       <form className={styles.form}>
         <div className={styles.field}>

@@ -6,16 +6,22 @@ const ContactCard = () => {
   return (
     <article className={styles.card}>
       {/* Portrait */}
-      <div className={styles.portraitWrapper}>
+      <figure className={styles.portraitWrapper}>
         <img
-          src={contactInfo.portrait}
-          alt="Mahmuda Jahan"
+          src="./images/mj_portrait.jpeg"
+          alt="Portrait of Mahmuda Jahan"
+          loading="lazy"
+          decoding="async"
           className={styles.portrait}
         />
-      </div>
+      </figure>
 
       {/* Text content */}
-      <p className={styles.description}>{contactInfo.description}</p>
+      <p className={styles.description}>
+        Whether you have an opportunity, an idea, or a challenge worth
+        exploring, I'd love to connect and discover what we could create. Let's
+        see what we can make happen together.
+      </p>
 
       {/* Socials link */}
       <nav className={styles.links} aria-label="Contact links">
