@@ -24,7 +24,7 @@
 |   |       |   ├── RotatingText.module.css
 |   |       |   └── RotatingText.tsx
 |   |       └── ui/
-|   |           └── CTAButton/
+|   |           └── CosmicButton/
 |   |               ├── CosmicButton.module.css
 |   |               └── CosmicButton.tsx
 |   ├── features/

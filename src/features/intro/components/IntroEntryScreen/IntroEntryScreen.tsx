@@ -1,4 +1,4 @@
-import CosmicButton from "../../../../components/layout/ui/CTAButton/CosmicButton";
+import CosmicButton from "../../../../components/layout/ui/CosmicButton/CosmicButton";
 
 import styles from "../IntroSequence/IntroSequence.module.css";
 
