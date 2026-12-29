@@ -46,7 +46,7 @@
     right: 0;
     z-index: var(--z-background);
 
-    height: var(--border-width);
+    height: 1px;
     pointer-events: none;
 
     background: linear-gradient(90deg,
