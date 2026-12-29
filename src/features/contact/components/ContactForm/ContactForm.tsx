@@ -64,7 +64,7 @@ const ContactForm = () => {
           <textarea
             id="contact-message"
             name="message"
-            placeholder="Tell me what's on your mind..."
+            placeholder="Tell me about your ideas, project, or just say hi!"
             rows={5}
             required
           />
