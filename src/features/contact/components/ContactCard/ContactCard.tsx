@@ -5,6 +5,7 @@ import styles from "./ContactCard.module.css";
 const ContactCard = () => {
   return (
     <article className={styles.card}>
+      {/* Portrait */}
       <div className={styles.portraitWrapper}>
         <img
           src={contactInfo.portrait}
@@ -13,8 +14,10 @@ const ContactCard = () => {
         />
       </div>
 
+      {/* Text content */}
       <p className={styles.description}>{contactInfo.description}</p>
 
+      {/* Socials link */}
       <nav className={styles.links} aria-label="Contact links">
         {contactInfo.links.map(({ label, fullLabel, href, icon }) => (
           <SocialLink
@@ -23,6 +26,7 @@ const ContactCard = () => {
             fullLabel={fullLabel}
             shortLabel={label}
             icon={icon}
+            iconOnly
           />
         ))}
       </nav>

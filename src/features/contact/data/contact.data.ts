@@ -23,7 +23,7 @@ export const contactInfo = {
     },
     {
       label: "LinkedIn",
-      fullLabel: "Connect with me",
+      fullLabel: "Let's connect",
       href: "https://linkedin.com/in/mahmuda-jahan-6bb639224",
       icon: LuLinkedin,
     },
