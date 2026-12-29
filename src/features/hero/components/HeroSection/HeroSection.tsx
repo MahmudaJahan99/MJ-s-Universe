@@ -1,5 +1,5 @@
 import StardustTitle from "../StardustTitle/StardustTitle";
-import CosmicButton from "../../../../components/layout/ui/CTAButton/CosmicButton";
+import CosmicButton from "../../../../components/layout/ui/CosmicButton/CosmicButton";
 
 import useHeroReveal from "../../hooks/useHeroReveal";
 
