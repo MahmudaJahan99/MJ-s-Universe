@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 
 import usePrefersReducedMotion from "../../../hero/hooks/usePrefersReducedMotion";
 import useEscapeKey from "../../hooks/useEscapeKey";
@@ -24,6 +24,9 @@ function IntroSequence({
   const skipButtonRef = useRef<HTMLButtonElement>(null);
 
   const prefersReducedMotion = usePrefersReducedMotion();
+  const skipIntro = new URLSearchParams(window.location.search).has(
+    "skipIntro",
+  );
 
   const {
     status,
@@ -36,6 +39,10 @@ function IntroSequence({
     introVideoHandlers,
     loopVideoHandlers,
   } = useIntroPlayback({ onComplete, prefersReducedMotion, sectionRef });
+
+  useEffect(() => {
+    if (skipIntro) skip(); // Run only once, on page load
+  }, []);
 
   // The three old flags are now derived from one status value.
   const hasStarted = status !== "idle";
@@ -67,7 +74,7 @@ function IntroSequence({
         src="/videos/universe-birth.mp4"
         muted
         playsInline
-        preload={prefersReducedMotion ? "none" : "auto"}
+        preload={prefersReducedMotion || skipIntro ? "none" : "auto"}
         aria-hidden="true"
         {...introVideoHandlers}
       />
